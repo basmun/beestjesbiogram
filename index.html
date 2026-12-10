@@ -6,13 +6,13 @@
 <title>Antibiogram Naslag</title>
 <style>
 :root{
-  color-scheme:dark;
-  --bg:#3b3b3b; --surface:#434343; --surface2:#4b4b4b; --text:#f3f3f3; --muted:#c2c2c2; --line:#5a5a5a;
-  --accent:#80b1d3; --accent-soft:rgba(128,177,211,.18);
-  --S:#b3de69; --S-bg:rgba(179,222,105,.24); --V:#ffffb3; --V-bg:rgba(255,255,179,.18); --R:#fb8072; --R-bg:rgba(251,128,114,.2); --K-bg:rgba(251,128,114,.09); --I:#ffb3a9; --I-bg:rgba(251,128,114,.4); --N-bg:rgba(255,255,255,.03); --N:#7d7d7d;
-  --gpos:#80b1d3; --gneg:#fb8072; --nonf:#fdb462; --gnegc:#bc80bd; --anae:#c9956b; --atyp:#8dd3c7;
-  --warn-bg:rgba(253,180,98,.12); --warn-line:#fdb462; --warn-text:#fde2c0;
-  --shadow:none;
+  color-scheme:light;
+  --bg:#f6f6f3; --surface:#ffffff; --surface2:#f0f0ec; --text:#1f2328; --muted:#5d636b; --line:#dddcd5;
+  --accent:#2f6f9f; --accent-soft:rgba(47,111,159,.10);
+  --S:#3f6b10; --S-bg:#dcf0bb; --V:#6f6400; --V-bg:#fff7b8; --R:#a8321f; --R-bg:#fdd8d2; --K-bg:#fff0ec; --I:#7a1c10; --I-bg:#f7aea4; --N-bg:#fafaf8; --N:#a3a7ad;
+  --gpos:#3f7fb5; --gneg:#cc4e3a; --nonf:#cf7f16; --gnegc:#8b5598; --anae:#946539; --atyp:#25907f;
+  --warn-bg:#fff6e3; --warn-line:#efb54f; --warn-text:#5f420c;
+  --shadow:0 1px 2px rgba(20,20,20,.05);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
@@ -42,7 +42,7 @@ section{padding:28px 0 8px}
 .small{font-size:.85rem}
 button,.btn{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--surface);color:var(--text);padding:6px 12px;border-radius:8px;cursor:pointer}
 button:hover{border-color:var(--accent);color:var(--accent)}
-button.on{background:var(--accent);color:#1e1e1e;border-color:var(--accent)}
+button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 input[type=search]{font:inherit;padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--text);min-width:0;width:240px;max-width:100%}
 
 /* legend */
@@ -78,7 +78,7 @@ td.c.S span{background:var(--S-bg);color:var(--S)}
 td.c.V span{background:var(--V-bg);color:var(--V)}
 td.c.R span{background:var(--R-bg);color:var(--R)}
 td.c.I span{background:repeating-linear-gradient(135deg,var(--I-bg) 0 5px,var(--R-bg) 5px 10px);color:var(--I)}
-td.c.K span{background:var(--K-bg);color:var(--R);box-shadow:inset 0 0 0 1px rgba(251,128,114,.45)}
+td.c.K span{background:var(--K-bg);color:var(--R);box-shadow:inset 0 0 0 1px rgba(168,50,31,.35)}
 td.c.N span{background:var(--N-bg);color:var(--N);font-weight:400}
 td.c.first span::before{content:"★";font-size:.55rem;margin-right:1px;position:relative;top:-5px;opacity:.9}
 td.c.note span::after{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.55;position:relative;top:-7px;left:1px}
@@ -97,7 +97,7 @@ tr.dim td.c span{opacity:.18}
 .drawer .close{position:absolute;right:10px;top:10px}
 .drawer h3{margin-right:40px}
 .pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.78rem;font-weight:700;margin-right:6px}
-.pill.S{background:var(--S-bg);color:var(--S)}.pill.V{background:var(--V-bg);color:var(--V)}.pill.R{background:var(--R-bg);color:var(--R)}.pill.K{background:var(--K-bg);color:var(--R);box-shadow:inset 0 0 0 1px rgba(251,128,114,.45)}.pill.I{background:var(--I-bg);color:var(--I)}.pill.N{background:var(--N-bg);color:var(--muted)}
+.pill.S{background:var(--S-bg);color:var(--S)}.pill.V{background:var(--V-bg);color:var(--V)}.pill.R{background:var(--R-bg);color:var(--R)}.pill.K{background:var(--K-bg);color:var(--R);box-shadow:inset 0 0 0 1px rgba(168,50,31,.35)}.pill.I{background:var(--I-bg);color:var(--I)}.pill.N{background:var(--N-bg);color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
 .chips span{border-radius:6px;padding:2px 8px;font-size:.82rem}
 
@@ -169,8 +169,8 @@ ol.src li{margin:.3em 0}
 <header class="hero">
   <div class="wrap">
     <h1>Antibiogram &amp; naslag: <span>welk middel, welke verwekker en waarom</span></h1>
-    <p>Interactief overzicht van de verwachte activiteit van veelgebruikte antibiotica tegen klinisch relevante verwekkers, met per middelgroep uitleg over werkingsmechanisme, resistentie en weefselpenetratie. Toegespitst op de Nederlandse situatie (SWAB, NethMap 2025).</p>
-    <div class="badges"><span>25 verwekkers</span><span>28 middelen</span><span>15 middelgroepen</span><span>NethMap 2025 (data 2024)</span></div>
+    <p>Interactief overzicht van de verwachte activiteit van veelgebruikte antibiotica tegen klinisch relevante verwekkers, met per middelgroep uitleg over werkingsmechanisme, resistentie en weefselpenetratie. Toegespitst op de Nederlandse situatie (SWAB, NethMap 2026).</p>
+    <div class="badges"><span>34 verwekkers</span><span>46 middelen</span><span>17 middelgroepen</span><span>NethMap 2026 (data 2025)</span></div>
   </div>
 </header>
 
@@ -213,7 +213,7 @@ ol.src li{margin:.3em 0}
     </div>
     <div class="qorgs small" id="qOrgs" hidden></div>
     <div class="mx-scroll"><table class="mx" id="mx"></table></div>
-    <p class="small muted" style="margin-top:8px">CoNS = coagulase-negatieve stafylokokken. ESCPM/AmpC-groep = <i>Enterobacter</i>, <i>Klebsiella aerogenes</i>, <i>Serratia</i>, <i>Citrobacter freundii</i>, <i>Morganella</i>, <i>Hafnia</i> (chromosomaal induceerbaar AmpC). ESBL-kolom = ESBL-producerende <i>E. coli</i>/<i>Klebsiella</i>. β-hemolytische strep = groep A/B/C/G. Mondanaeroben = "boven het diafragma" (Prevotella, Fusobacterium, Peptostreptococcus). De fosfomycine-rij gaat over de orale vorm. Samengevoegde rijen (bv. meropenem/imipenem): klik op het middel voor de onderlinge verschillen.</p>
+    <p class="small muted" style="margin-top:8px">CoNS = coagulase-negatieve stafylokokken. <i>Enterobacter</i> = <i>E. cloacae</i>-complex en <i>Klebsiella aerogenes</i>; samen met <i>Citrobacter freundii</i>, <i>Serratia</i> en <i>Morganella</i> (incl. <i>Providencia</i>) hebben ze chromosomaal AmpC (vroeger "ESCPM"). ESBL-kolom = ESBL-producerende <i>E. coli</i>/<i>Klebsiella</i>. CPE-kolom = carbapenemaseproducerende Enterobacterales; de werkzaamheid van de nieuwe middelen hangt af van het type carbapenemase (zie de β-lactamasetabel). Reservemiddelen (bv. ceftazidim-avibactam, cefiderocol) staan op + als ze werken: ze horen alleen bij multiresistentie en na overleg met de arts-microbioloog. β-hemolytische strep = groep A/B/C/G. Mondanaeroben = "boven het diafragma" (Prevotella, Fusobacterium, Peptostreptococcus). De fosfomycine-rij gaat over de orale vorm. Samengevoegde rijen (bv. meropenem/imipenem): klik op het middel voor de onderlinge verschillen.</p>
   </section>
 
   <!-- ================= CLASSES ================= -->
@@ -266,7 +266,7 @@ ol.src li{margin:.3em 0}
 
     <h3 style="margin-top:22px">Welk β-lactam overleeft welk β-lactamase?</h3>
     <div class="tbl-scroll"><table class="t" id="blTable"></table></div>
-    <p class="small muted">Ambler-classificatie. + = middel doorgaans nog actief, ± = wisselend/afhankelijk van variant of inoculum, − = gehydrolyseerd. Vereenvoudigd; combinaties van mechanismen (bijv. ESBL + porineverlies) komen vaak voor. Aztreonam werkt alleen tegen Gram-negatieven; bij OXA-48 en metallo-β-lactamasen zit er vaak een ESBL of AmpC bij die aztreonam wél afbreekt, vandaar de combinatie met avibactam.</p>
+    <p class="small muted">Ambler-classificatie. + = middel doorgaans nog actief, ± = wisselend/afhankelijk van variant of inoculum, − = gehydrolyseerd. Vereenvoudigd; combinaties van mechanismen (bijv. ESBL + porineverlies) komen vaak voor. Aztreonam werkt alleen tegen Gram-negatieven; bij OXA-48 en metallo-β-lactamasen zit er vaak een ESBL of AmpC bij die aztreonam wél afbreekt, vandaar de combinatie met avibactam. Temocilline: stabiel tegen ESBL en AmpC, niet tegen OXA-48 (een hoge temocilline-MIC is juist een aanwijzing voor OXA-48). Tabel gebaseerd op de SWAB-plaatsbepaling "Alternatieven voor carbapenems" (2022, update januari 2025) en IDSA 2024.</p>
   </section>
 
   <!-- ================= INTRINSIC ================= -->
@@ -305,33 +305,36 @@ ol.src li{margin:.3em 0}
   <section id="nl">
     <h2>Nederlandse context</h2>
     <p>Nederland heeft in internationaal perspectief lage resistentiepercentages, dankzij terughoudend voorschrijven, het "search and destroy"-beleid voor MRSA en actieve BRMO-screening. Daardoor zijn smalspectrum middelen (amoxicilline, feneticilline, flucloxacilline, nitrofurantoïne) hier vaak nog de standaardkeuze, waar andere landen breder moeten starten.</p>
-    <h3>Kerncijfers NethMap 2025 (resistentie in 2024)</h3>
+    <h3>Kerncijfers NethMap 2026 (resistentie in 2025)</h3>
     <div class="stat">
       <div><b>≤2%</b><small><i>E. coli</i> nitrofurantoïne en fosfomycine (huisarts)</small></div>
-      <div><b>26%</b><small><i>E. coli</i> amoxicilline-clavulaanzuur (huisarts); 29% polikliniek</small></div>
-      <div><b>19%</b><small><i>E. coli</i> cotrimoxazol (huisarts); trimethoprim 21%</small></div>
-      <div><b>10–23%</b><small><i>E. coli</i> ciprofloxacine (huisarts tot urologie)</small></div>
-      <div><b>7–11%</b><small><i>E. coli</i> 3e generatie cefalosporine (kliniek tot IC)</small></div>
+      <div><b>26%</b><small><i>E. coli</i> amoxicilline-clavulaanzuur (huisarts); 30% polikliniek</small></div>
+      <div><b>19%</b><small><i>E. coli</i> cotrimoxazol (huisarts); trimethoprim 22%</small></div>
+      <div><b>10–22%</b><small><i>E. coli</i> ciprofloxacine (huisarts tot urologie)</small></div>
+      <div><b>7–13%</b><small><i>E. coli</i> 3e generatie cefalosporine (kliniek tot IC)</small></div>
       <div><b>10–17%</b><small><i>K. pneumoniae</i> 3e generatie cefalosporine (kliniek tot IC)</small></div>
-      <div><b>0,2%</b><small><i>K. pneumoniae</i> carbapenem-resistent (alle settings); IC 2%</small></div>
-      <div><b>14% / 9%</b><small><i>P. aeruginosa</i> IC: piperacilline-tazobactam / ceftazidim</small></div>
+      <div><b>0,3%</b><small><i>K. pneumoniae</i> carbapenem-resistent (alle settings); IC 3%</small></div>
+      <div><b>11% / 10%</b><small><i>P. aeruginosa</i> IC: piperacilline-tazobactam / ceftazidim</small></div>
       <div><b>2–4%</b><small>MRSA als aandeel van <i>S. aureus</i> (overall 3%)</small></div>
-      <div><b>&lt;1%</b><small>Vancomycine-resistente <i>E. faecium</i> (IC 1,2%)</small></div>
+      <div><b>&lt;1%</b><small>Vancomycine-resistente <i>E. faecium</i> (0,7%; IC 0,8%)</small></div>
     </div>
-    <h3>Overige verwekkers, ook NethMap 2025 (resistentie in 2024)</h3>
+    <h3>Overige verwekkers, ook NethMap 2026 (resistentie in 2025)</h3>
     <div class="stat">
-      <div><b>14–18%</b><small><i>S. aureus</i> clindamycine, incl. induceerbaar (huisarts tot ziekenhuis); zonder induceerbaar 2–3%</small></div>
-      <div><b>6% / 19%</b><small>Streptokokken groep A / groep B: clindamycine (ziekenhuis)</small></div>
-      <div><b>&lt;1%</b><small><i>S. pneumoniae</i> penicilline-resistent; 9% categorie I</small></div>
-      <div><b>10–13%</b><small><i>S. pneumoniae</i> doxycycline; macroliden 9–17%</small></div>
-      <div><b>29% / 11%</b><small><i>H. influenzae</i> amoxicilline / amoxicilline-clavulaanzuur (huisarts)</small></div>
-      <div><b>59% / 22%</b><small>Gonokokken ciprofloxacine / azitromycine; ceftriaxon 0%</small></div>
-      <div><b>23%</b><small><i>Salmonella</i> ciprofloxacine (<i>Campylobacter</i> 62%)</small></div>
-      <div><b>~1% / 12%</b><small><i>Bacteroides</i> metronidazol / meropenem (stijgend)</small></div>
-      <div><b>4–10%</b><small>ESBL bij <i>E. coli</i> (huisarts tot IC); <i>K. pneumoniae</i> 6–15%</small></div>
-      <div><b>1,2%</b><small><i>Acinetobacter</i> carbapenem-resistent (kliniek 4%)</small></div>
+      <div><b>14–19%</b><small><i>S. aureus</i> clindamycine, incl. induceerbaar (huisarts tot ziekenhuis); zonder induceerbaar 2–3%</small></div>
+      <div><b>10% / 18%</b><small>Streptokokken groep A / groep B: clindamycine incl. induceerbaar (ziekenhuis)</small></div>
+      <div><b>~1%</b><small><i>S. pneumoniae</i> penicilline-resistent (0,5–1,2%); 8–10% categorie I</small></div>
+      <div><b>8–9%</b><small><i>S. pneumoniae</i> doxycycline; erytromycine 9–11%</small></div>
+      <div><b>28% / 11%</b><small><i>H. influenzae</i> amoxicilline / amoxicilline-clavulaanzuur (huisarts)</small></div>
+      <div><b>~1%</b><small><i>M. catarrhalis</i> amoxicilline-clavulaanzuur; erytromycine 5–7%</small></div>
+      <div><b>60% / 22%</b><small>Gonokokken ciprofloxacine / azitromycine; ceftriaxon: eerste resistente stam in 2025 (import)</small></div>
+      <div><b>32% / 69%</b><small>Ciprofloxacine: <i>Salmonella</i> / <i>Campylobacter</i></small></div>
+      <div><b>30% / 55%</b><small><i>Shigella</i>: 3e generatie cefalosporine / cotrimoxazol (amoxicilline 70%)</small></div>
+      <div><b>1% / 6%</b><small><i>Bacteroides</i> metronidazol / meropenem; clindamycine 40%</small></div>
+      <div><b>5–13%</b><small>ESBL bij <i>E. coli</i> (huisarts tot IC); <i>K. pneumoniae</i> 5–16%</small></div>
+      <div><b>812</b><small>CPE-isolaten ingestuurd in 2025; OXA-48(-achtig) en NDM het vaakst. 43% was nog meropenem-gevoelig</small></div>
+      <div><b>2%</b><small><i>Acinetobacter</i> carbapenem-resistent (kliniek 5%, IC 6%)</small></div>
     </div>
-    <p class="small muted">Afgeronde waarden uit NethMap 2025, RIVM-rapport 2025-0122 (samenvatting in hoofdstuk 2, tabellen in hoofdstuk 5 en 6; ISIS-AR en gerichte surveillance). Alle cijfers op deze pagina zijn tegen dat rapport gecontroleerd. Raadpleeg het rapport voor exacte percentages per setting en betrouwbaarheidsintervallen. Lokale cijfers kunnen sterk afwijken: gebruik het antibiogram van je eigen ziekenhuis.</p>
+    <p class="small muted">Afgeronde waarden uit NethMap One Health 2026, RIVM-rapport 2026-0124 (data 2025; samenvatting en tabellen per setting uit ISIS-AR en gerichte surveillance, o.a. gonokokken, CPE, enteropathogenen en anaeroben). Raadpleeg het rapport voor exacte percentages per setting en betrouwbaarheidsintervallen. Lokale cijfers kunnen sterk afwijken: gebruik het antibiogram van je eigen ziekenhuis.</p>
 
     <h3>Nederlandse praktijkpunten</h3>
     <div class="grid">
@@ -348,12 +351,14 @@ ol.src li{margin:.3em 0}
     <ol class="src">
       <li>SWAB – Stichting Werkgroep Antibioticabeleid. Richtlijnen (o.a. sepsis, CAP, urineweginfecties, MRSA, antibiotica-allergie). <a href="https://swab.nl" target="_blank" rel="noopener">swab.nl</a></li>
       <li>SWAB-ID – Nationaal Antibioticaboekje (empirische therapie, doseringen). <a href="https://swabid.nl" target="_blank" rel="noopener">swabid.nl</a></li>
-      <li>RIVM/SWAB. NethMap 2025: Consumption of antimicrobial agents and antimicrobial resistance among medically important bacteria in the Netherlands (data 2024). <a href="https://www.rivm.nl/publicaties/nethmap-one-health-2025" target="_blank" rel="noopener">rivm.nl – NethMap One Health 2025</a> · <a href="https://www.rivm.nl/bibliotheek/rapporten/2025-0122.pdf" target="_blank" rel="noopener">volledig rapport (PDF)</a></li>
+      <li>RIVM/SWAB. NethMap One Health 2026: Consumption of antimicrobial agents and antimicrobial resistance in the Netherlands (data 2025). RIVM-rapport 2026-0124. <a href="https://www.rivm.nl/publicaties/nethmap-one-health-2026" target="_blank" rel="noopener">rivm.nl – NethMap One Health 2026</a>. Bron van alle resistentiepercentages.</li>
+      <li>SWAB. Plaatsbepaling "Alternatieven voor carbapenems en behandelopties bij carbapenemresistentie" (mei 2022, update 29 januari 2025): temocilline, ceftazidim-avibactam, ceftolozaan-tazobactam, meropenem-vaborbactam, imipenem-relebactam, aztreonam-avibactam en cefiderocol. <a href="https://swab.nl" target="_blank" rel="noopener">swab.nl</a></li>
+      <li>SWAB. Richtlijn Acute infectieuze diarree en <i>Clostridioides difficile</i>-infectie (2023). Basis voor <i>Campylobacter</i>, <i>Salmonella</i>, <i>Shigella</i> en <i>C. difficile</i>. <a href="https://swab.nl" target="_blank" rel="noopener">swab.nl</a></li>
+      <li>RIVM/SWAB. NethMap 2025 (data 2024). Alleen gebruikt om trends ten opzichte van het voorgaande jaar te controleren. <a href="https://www.rivm.nl/bibliotheek/rapporten/2025-0122.pdf" target="_blank" rel="noopener">rapport (PDF)</a></li>
       <li>RIVM. ISIS-AR, overzichten van resistentiegegevens. <a href="https://www.rivm.nl/isis-ar/overzichten-van-gegevens/nethmap" target="_blank" rel="noopener">rivm.nl/isis-ar</a></li>
       <li>EUCAST. Clinical Breakpoint Tables v16.1 (2026). Gebruikt om de gevoeligheidstabel te controleren (breekpunten, '–' en IE). <a href="https://www.eucast.org/clinical_breakpoints" target="_blank" rel="noopener">eucast.org/clinical_breakpoints</a></li>
       <li>EUCAST. Expected Resistant Phenotypes v1.2 (2023). Basis voor de IR-markering. <a href="https://www.eucast.org/expert_rules_and_expected_phenotypes/expected_phenotypes" target="_blank" rel="noopener">eucast.org/expected_phenotypes</a></li>
       <li>Berends MS et al. AMR – An R package for working with antimicrobial resistance data. <i>J Stat Softw</i> 2022;104(3). Machineleesbare versie van bovenstaande EUCAST-tabellen, gebruikt voor de cel-voor-cel-controle. <a href="https://github.com/msberends/AMR" target="_blank" rel="noopener">github.com/msberends/AMR</a></li>
-      <li>RIVM/SWAB. NethMap 2024 (data 2023). Alleen nog gebruikt voor de vergelijking met het voorgaande jaar (azitromycine bij gonokokken, meropenem bij <i>Bacteroides</i>). <a href="https://www.rivm.nl/bibliotheek/rapporten/2024-0117.pdf" target="_blank" rel="noopener">rapport (PDF)</a></li>
       <li>Tamma PD et al. IDSA 2024 Guidance on the Treatment of Antimicrobial-Resistant Gram-Negative Infections (ESBL, AmpC, CRE, DTR-<i>Pseudomonas</i>, CRAB, <i>Stenotrophomonas</i>). <i>Clin Infect Dis</i> 2024. <a href="https://www.idsociety.org/practice-guideline/amr-guidance/" target="_blank" rel="noopener">idsociety.org</a></li>
       <li>Paul M et al. ESCMID guidelines for the treatment of infections caused by multidrug-resistant Gram-negative bacilli. <i>Clin Microbiol Infect</i> 2022;28:521–547.</li>
       <li>van de Beek D et al. ESCMID guideline: diagnosis and treatment of acute bacterial meningitis. <i>Clin Microbiol Infect</i> 2016;22:S37–S62. Nederlandse richtlijn Bacteriële meningitis: <a href="https://richtlijnendatabase.nl/richtlijn/bacteriele_meningitis/" target="_blank" rel="noopener">richtlijnendatabase.nl</a></li>
@@ -364,11 +369,11 @@ ol.src li{margin:.3em 0}
     </ol>
     <div class="disclaimer">
       <strong>Nogmaals: alleen educatief.</strong>
-      De activiteitsinschattingen in dit document zijn generalisaties op basis van bovenstaande bronnen en algemene microbiologische kennis; ze zijn niet gevalideerd voor individuele behandelbeslissingen. Gebruik voor patiëntenzorg de kweekuitslag, het lokale antibiogram, SWAB-ID en overleg met de arts-microbioloog. Laatste inhoudelijke update: november 2026.
+      De activiteitsinschattingen in dit document zijn generalisaties op basis van bovenstaande bronnen en algemene microbiologische kennis; ze zijn niet gevalideerd voor individuele behandelbeslissingen. Gebruik voor patiëntenzorg de kweekuitslag, het lokale antibiogram, SWAB-ID en overleg met de arts-microbioloog. Laatste inhoudelijke update: december 2026.
     </div>
   </section>
 </main>
-<footer><div class="wrap">Antibiogram-naslag · educatief overzicht · gebaseerd op publieke bronnen (SWAB, NethMap 2025, EUCAST v16.1, IDSA, ESCMID, NHG).</div></footer>
+<footer><div class="wrap">Antibiogram-naslag · educatief overzicht · gebaseerd op publieke bronnen (SWAB, NethMap 2026, EUCAST v16.1, IDSA, ESCMID, NHG).</div></footer>
 
 <div class="drawer" id="drawer" aria-live="polite"><div class="inner"><div class="card" id="drawerCard">
   <button type="button" class="close" id="drawerClose" aria-label="Sluiten">✕</button>
@@ -386,92 +391,129 @@ const GROUPS = [
   {id:'atyp', label:'Atypisch', color:'var(--atyp)'}
 ];
 const ORGS = [
-  {id:'mssa', g:'gpos', label:'MSSA', plain:1, full:'Methicilline-gevoelige Staphylococcus aureus', d:'Huid/weke delen, bot/gewricht, endocarditis, lijninfecties. De grote meerderheid produceert penicillinase (blaZ), daarom flucloxacilline en geen penicilline.'},
-  {id:'mrsa', g:'gpos', label:'MRSA', plain:1, full:'Methicilline-resistente Staphylococcus aureus', d:'mecA-gen → PBP2a. In NL 2–4% van S. aureus (search and destroy). Resistent tegen vrijwel alle β-lactams.'},
-  {id:'cons', g:'gpos', label:'CoNS', plain:1, full:'Coagulase-negatieve stafylokokken (o.a. S. epidermidis)', d:'Huidflora; vaak contaminant in bloedkweken, maar echte verwekker bij lijn-, prothese- en pacemakerinfecties. In ziekenhuizen vaak methicilline-resistent (mecA). S. lugdunensis gedraagt zich als S. aureus.'},
-  {id:'strep', g:'gpos', label:'β-hemol. strep', full:'β-hemolytische streptokokken (groep A/B/C/G)', d:'S. pyogenes, S. agalactiae, S. dysgalactiae. Bij S. pyogenes is penicilline-resistentie nooit aangetoond (bij groep B zeer zeldzaam verminderde gevoeligheid). Macrolide- en clindamycine-resistentie komen wel voor: groep A ~6–10%, groep B ~17–24% (NethMap 2025). Ook tetracycline-resistentie is frequent (groep A ~25%, groep B ~75%).'},
-  {id:'pneu', g:'gpos', label:'S. pneumoniae', full:'Streptococcus pneumoniae', d:'CAP, otitis, sinusitis, meningitis. In NL zelden penicilline-resistent (<1%), wel ~9% verminderd gevoelig (categorie I: hogere dosis nodig; NethMap 2025). Mechanisme: mozaïek-PBP\'s.'},
-  {id:'virid', g:'gpos', label:'Viridans-strep', plain:1, full:'Viridans-streptokokken (o.a. S. mitis, S. oralis, S. anginosus-groep)', d:'Mondflora. Endocarditis, abcessen (S. anginosus-groep), bacteriëmie bij neutropenie. Verminderde penicillinegevoeligheid komt voor: bij endocarditis altijd MIC bepalen.'},
-  {id:'efc', g:'gpos', label:'E. faecalis', full:'Enterococcus faecalis', d:'UWI, endocarditis, intra-abdominaal. Vrijwel altijd amoxicilline-gevoelig; intrinsiek resistent tegen cefalosporines.'},
-  {id:'efm', g:'gpos', label:'E. faecium', full:'Enterococcus faecium', d:'Nosocomiaal, meestal amoxicilline-resistent (PBP5). VRE (vanA/vanB) in NL <1%.'},
-  {id:'list', g:'gpos', label:'Listeria', full:'Listeria monocytogenes', d:'Meningitis/sepsis bij ouderen, zwangeren, immuungecompromitteerden, neonaten. Intrinsiek resistent tegen cefalosporines.'},
-  {id:'ecoli', g:'gneg', label:'E. coli', full:'Escherichia coli', d:'Meest voorkomende verwekker van UWI, urosepsis, intra-abdominale infecties.'},
-  {id:'kleb', g:'gneg', label:'Klebsiella', full:'Klebsiella pneumoniae / oxytoca', d:'UWI, pneumonie, galweginfecties. Chromosomaal SHV-1 (K. pneumoniae) of OXY (K. oxytoca) → amoxicilline-resistent.'},
-  {id:'prot', g:'gneg', label:'P. mirabilis', full:'Proteus mirabilis', d:'UWI (ureasevormer → struvietstenen). Geen AmpC, maar intrinsiek resistent tegen nitrofurantoïne, tetracyclines, colistine.'},
-  {id:'ampc', g:'gneg', label:'ESCPM/AmpC', plain:1, full:'AmpC-groep: Enterobacter, K. aerogenes, Serratia, C. freundii, Morganella, Hafnia', d:'Chromosomaal induceerbaar AmpC. Tijdens therapie met een 3e generatie cefalosporine kunnen mutanten worden geselecteerd die AmpC continu aanmaken. Dat risico is groot bij Enterobacter cloacae-complex, K. aerogenes en C. freundii, en klein bij Serratia, Morganella en Providencia (IDSA 2024). De tabel gaat uit van de hoog-risicogroep.'},
-  {id:'esbl', g:'gneg', label:'ESBL-producent', plain:1, full:'ESBL-producerende E. coli / Klebsiella', d:'BRMO. Plasmide-gecodeerd (meestal CTX-M). Vaak co-resistent tegen ciprofloxacine, cotrimoxazol en aminoglycosiden.'},
-  {id:'salm', g:'gneg', label:'Salmonella/Shigella', full:'Salmonella (non-typhi en typhi) en Shigella', d:'Enterale pathogenen; gastro-enteritis, bacteriëmie, buiktyfus. Intracellulair: in vitro activiteit van aminoglycosiden en 1e/2e generatie cefalosporines voorspelt geen klinisch effect. Reisanamnese: verminderde ciprofloxacinegevoeligheid (Azië).'},
-  {id:'pseu', g:'nonf', label:'P. aeruginosa', full:'Pseudomonas aeruginosa', d:'Nosocomiale pneumonie, brandwonden, CF, neutropenie. Lage membraanpermeabiliteit, efflux, AmpC, OprD-verlies.'},
-  {id:'acin', g:'nonf', label:'Acinetobacter', full:'Acinetobacter baumannii-complex', d:'Nosocomiaal (IC, beademing, brandwonden). In NL meestal nog goed gevoelig, maar wereldwijd vaak carbapenem-resistent (OXA-23): let op bij overplaatsing uit buitenlands ziekenhuis.'},
-  {id:'steno', g:'nonf', label:'Stenotrophomonas', full:'Stenotrophomonas maltophilia', d:'Opportunist bij IC-patiënten, CF, hematologie; vaak kolonisatie. Intrinsiek resistent tegen vrijwel alle β-lactams (L1-metallo- en L2-β-lactamase) en aminoglycosiden; cotrimoxazol is eerste keus.'},
-  {id:'hinf', g:'gnegc', label:'H. influenzae', full:'Haemophilus influenzae (en Moraxella catarrhalis)', d:'Luchtweginfecties, COPD-exacerbatie, otitis. In NL ~28–29% amoxicilline-resistent, meestal door β-lactamase (Moraxella vrijwel altijd); ~11–12% ook resistent tegen amoxicilline-clavulaanzuur door veranderd PBP3 (NethMap 2025).'},
-  {id:'gono', g:'gnegc', label:'N. gonorrhoeae', full:'Neisseria gonorrhoeae', d:'Soa. Veel resistentie tegen penicilline, tetracycline, ciprofloxacine (~59%) en azitromycine (~22%; NethMap 2025). Ceftriaxon is eerste keus; in NL nog geen resistentie.'},
-  {id:'meni', g:'gnegc', label:'N. meningitidis', full:'Neisseria meningitidis', d:'Meningitis/sepsis. Gevoelig voor penicilline en 3e generatie cefalosporines.'},
-  {id:'anaO', g:'anae', label:'Mondanaeroben', plain:1, full:'Anaeroben boven het diafragma', d:'Prevotella, Fusobacterium, Peptostreptococcus: aspiratie, tandabces, longabces. Deel van Prevotella produceert β-lactamase.'},
-  {id:'bfrag', g:'anae', label:'B. fragilis', full:'Bacteroides fragilis-groep', d:'Onder het diafragma: intra-abdominale abcessen, peritonitis. β-lactamase-producent.'},
-  {id:'atyp', g:'atyp', label:'Mycoplasma e.a.', plain:1, full:'Mycoplasma pneumoniae, Chlamydia/Chlamydophila', d:'Mycoplasma heeft geen celwand; Chlamydia is obligaat intracellulair.'},
-  {id:'legi', g:'atyp', label:'Legionella', full:'Legionella pneumophila', d:'Intracellulair in alveolaire macrofagen → middelen nodig die de cel in gaan.'}
+  {id:"mssa", g:"gpos", label:"MSSA", full:"Methicilline-gevoelige Staphylococcus aureus", d:"Huid/weke delen, bot/gewricht, endocarditis, lijninfecties. De grote meerderheid produceert penicillinase (blaZ), daarom flucloxacilline en geen penicilline.", plain:1},
+  {id:"mrsa", g:"gpos", label:"MRSA", full:"Methicilline-resistente Staphylococcus aureus", d:"mecA-gen → PBP2a. In NL ~3% van S. aureus (2–4% per setting; NethMap 2026), dankzij het search-and-destroybeleid. Resistent tegen vrijwel alle β-lactams; ceftaroline is de uitzondering.", plain:1},
+  {id:"cons", g:"gpos", label:"CoNS", full:"Coagulase-negatieve stafylokokken (o.a. S. epidermidis)", d:"Huidflora; vaak contaminant in bloedkweken, maar echte verwekker bij lijn-, prothese- en pacemakerinfecties. In ziekenhuizen vaak methicilline-resistent (mecA). S. lugdunensis gedraagt zich als S. aureus.", plain:1},
+  {id:"strep", g:"gpos", label:"β-hemol. strep", full:"β-hemolytische streptokokken (groep A/B/C/G)", d:"S. pyogenes, S. agalactiae, S. dysgalactiae. Bij S. pyogenes is penicilline-resistentie nooit aangetoond (bij groep B zeer zeldzaam verminderde gevoeligheid). Macrolide- en clindamycine-resistentie komen wel voor: erytromycine ~12–14% bij groep A en ~22–25% bij groep B (NethMap 2026). Tetracycline-resistentie is frequent (groep A ~26–36%, groep B ~75%)."},
+  {id:"pneu", g:"gpos", label:"S. pneumoniae", full:"Streptococcus pneumoniae", d:"CAP, otitis, sinusitis, meningitis. In NL zelden penicilline-resistent (0,5% huisarts, 1,2% ziekenhuis), wel ~8–10% verminderd gevoelig (categorie I: hogere dosis nodig; NethMap 2026). Mechanisme: mozaïek-PBP's."},
+  {id:"virid", g:"gpos", label:"Viridans-strep", full:"Viridans-streptokokken (o.a. S. mitis, S. oralis, S. anginosus-groep)", d:"Mondflora. Endocarditis, abcessen (S. anginosus-groep), bacteriëmie bij neutropenie. Verminderde penicillinegevoeligheid komt voor, vooral in de S. mitis-groep (~5% penicilline-resistent; S. anginosus-groep <1%; NethMap 2026): bij endocarditis altijd MIC bepalen.", plain:1},
+  {id:"efc", g:"gpos", label:"E. faecalis", full:"Enterococcus faecalis", d:"UWI, endocarditis, intra-abdominaal. Vrijwel altijd amoxicilline-gevoelig; intrinsiek resistent tegen cefalosporines."},
+  {id:"efm", g:"gpos", label:"E. faecium", full:"Enterococcus faecium", d:"Nosocomiaal, ~86–89% amoxicilline-resistent (PBP5). VRE (vanA/vanB) ~0,7% en licht stijgend (NethMap 2026). Bij vanB blijft teicoplanine meestal actief."},
+  {id:"list", g:"gpos", label:"Listeria", full:"Listeria monocytogenes", d:"Meningitis/sepsis bij ouderen, zwangeren, immuungecompromitteerden, neonaten. Intrinsiek resistent tegen cefalosporines."},
+  {id:"ecoli", g:"gneg", label:"E. coli", full:"Escherichia coli", d:"Meest voorkomende verwekker van UWI, urosepsis, intra-abdominale infecties."},
+  {id:"kleb", g:"gneg", label:"Klebsiella", full:"Klebsiella pneumoniae / oxytoca", d:"UWI, pneumonie, galweginfecties. Chromosomaal SHV-1 (K. pneumoniae) of OXY (K. oxytoca) → amoxicilline-resistent."},
+  {id:"prot", g:"gneg", label:"P. mirabilis", full:"Proteus mirabilis", d:"UWI (ureasevormer → struvietstenen), vooral bij katheter. Geen AmpC, maar intrinsiek resistent tegen nitrofurantoïne, tetracyclines/tigecycline en colistine; imipenem werkt minder goed. NethMap 2026: amoxicilline ~18–26% en trimethoprim ~26–33% resistent, cefuroxim en ceftriaxon <2%."},
+  {id:"pvul", g:"gneg", label:"P. vulgaris", full:"Proteus vulgaris / P. penneri", d:"Minder vaak dan P. mirabilis (UWI, wonden). Chromosomaal klasse A-cefuroximase (CumA): verwacht resistent tegen amoxicilline, cefazoline en cefuroxim (EUCAST); clavulaanzuur remt dit enzym. Verder dezelfde intrinsieke resistentie als P. mirabilis. NethMap rapporteert geen aparte cijfers: de indeling volgt EUCAST en het mechanisme."},
+  {id:"entb", g:"gneg", label:"Enterobacter", full:"Enterobacter cloacae-complex en Klebsiella aerogenes", d:"Chromosomaal induceerbaar AmpC met een hoog risico op derepressie tijdens therapie met een 3e generatie cefalosporine (IDSA 2024). NethMap 2026 (E. cloacae-complex): ciprofloxacine ~3–4%, gentamicine/tobramycine ~2–3%, cotrimoxazol ~7% en carbapenems ~0,3–0,6% resistent. Na E. coli en Klebsiella de vaakst gevonden CPE in NL (8%)."},
+  {id:"cfreu", g:"gneg", label:"C. freundii", full:"Citrobacter freundii-complex", d:"UWI, intra-abdominaal, nosocomiaal. Chromosomaal induceerbaar AmpC met hoog derepressierisico, zoals Enterobacter (IDSA 2024). Vierde soort bij CPE in NL (3%; NethMap 2026). Let op: C. koseri heeft géén AmpC (wel amoxicilline-resistent) en gedraagt zich meer als Klebsiella."},
+  {id:"serr", g:"gneg", label:"Serratia", full:"Serratia marcescens", d:"Nosocomiaal (IC, beademing, lijnen). Chromosomaal AmpC met een laag derepressierisico (IDSA 2024). EUCAST: verwacht resistent tegen amoxicilline(-clavulaanzuur), cefazoline, cefuroxim, colistine en nitrofurantoïne. Chromosomaal AAC(6')-Ic maakt tobramycine en amikacine minder betrouwbaar; gentamicine blijft de keus."},
+  {id:"morg", g:"gneg", label:"Morganella", full:"Morganella morganii (en Providencia)", d:"UWI bij katheter, wondinfecties. Chromosomaal AmpC met laag derepressierisico. EUCAST: verwacht resistent tegen amoxicilline(-clavulaanzuur), cefazoline, colistine, nitrofurantoïne, tetracyclines en tigecycline; imipenem werkt minder goed. Providencia lijkt erop; P. stuartii is daarnaast vaak minder gevoelig voor gentamicine en tobramycine."},
+  {id:"esbl", g:"gneg", label:"ESBL-producent", full:"ESBL-producerende E. coli / Klebsiella", d:"BRMO. Plasmide-gecodeerd (meestal CTX-M). NethMap 2026: ESBL bij ~5% (huisarts) tot ~13% (IC) van E. coli en ~5–16% van K. pneumoniae, stijgend. Vaak co-resistent tegen ciprofloxacine, cotrimoxazol en aminoglycosiden.", plain:1},
+  {id:"cpe", g:"gneg", label:"CPE", full:"Carbapenemase-producerende Enterobacterales (OXA-48, NDM, KPC, VIM)", d:"BRMO, meldplichtig. In 2025 812 CPE-isolaten in NL (stijgend), vooral E. coli (49%) en K. pneumoniae (33%). Meest gevonden: OXA-48-achtig (31%), NDM-5 (22%), OXA-48 (16%), NDM-1 (11%); KPC is zeldzaam (NethMap 2026). Welk reservemiddel werkt, hangt af van het type carbapenemase: altijd overleg met de arts-microbioloog.", plain:1},
+  {id:"salm", g:"gneg", label:"Salmonella", full:"Salmonella (non-tyfeus)", d:"Gastro-enteritis, soms bacteriëmie of focale infectie. Intracellulair: in vitro activiteit van aminoglycosiden en 1e/2e generatie cefalosporines voorspelt geen klinisch effect. NethMap 2026: ciprofloxacine ~32% resistent (S. Enteritidis ~49%), amoxicilline ~18%, cotrimoxazol ~4%, ceftriaxon ~1%. Buiktyfus (S. Typhi/Paratyphi) is reisgerelateerd en vaak ciprofloxacine-resistent."},
+  {id:"shig", g:"gneg", label:"Shigella", full:"Shigella sonnei / S. flexneri", d:"Bacillaire dysenterie; reizigers en MSM. NethMap 2026: amoxicilline ~70%, cotrimoxazol ~55%, ciprofloxacine ~37% en ceftriaxon ~30% resistent (bij MSM ceftriaxon ~48%). Milde shigellose hoeft niet behandeld te worden (SWAB 2023)."},
+  {id:"pseu", g:"nonf", label:"P. aeruginosa", full:"Pseudomonas aeruginosa", d:"Nosocomiale pneumonie, brandwonden, CF, neutropenie. Lage membraanpermeabiliteit, efflux, AmpC, OprD-verlies. NethMap 2026: ~4% carbapenem-resistent (IC 5%), multiresistent ~1%."},
+  {id:"acin", g:"nonf", label:"Acinetobacter", full:"Acinetobacter baumannii-complex", d:"Nosocomiaal (IC, beademing, brandwonden). In NL ~2% carbapenem-resistent, maar stijgend in de kliniek (~5–6%; NethMap 2026); wereldwijd veel vaker (OXA-23). Let op bij overplaatsing uit een buitenlands ziekenhuis."},
+  {id:"steno", g:"nonf", label:"Stenotrophomonas", full:"Stenotrophomonas maltophilia", d:"Opportunist bij IC-patiënten, CF, hematologie; vaak kolonisatie. Intrinsiek resistent tegen vrijwel alle β-lactams (L1-metallo- en L2-β-lactamase) en aminoglycosiden; cotrimoxazol is eerste keus."},
+  {id:"hinf", g:"gnegc", label:"H. influenzae", full:"Haemophilus influenzae", d:"Luchtweginfecties, COPD-exacerbatie, otitis. NethMap 2026: ~28% amoxicilline-resistent, meestal door β-lactamase; ~11% (huisarts) tot ~14% (ziekenhuis) ook resistent tegen amoxicilline-clavulaanzuur door een veranderd PBP3 (BLNAR)."},
+  {id:"morax", g:"gnegc", label:"M. catarrhalis", full:"Moraxella catarrhalis", d:"Otitis, sinusitis, COPD-exacerbatie. Vrijwel altijd β-lactamase (BRO): amoxicilline is onbetrouwbaar, amoxicilline-clavulaanzuur wel actief (~1% resistent). NethMap 2026: erytromycine ~5–7%, cotrimoxazol ~3–5% en doxycycline ≤1,4% resistent."},
+  {id:"gono", g:"gnegc", label:"N. gonorrhoeae", full:"Neisseria gonorrhoeae", d:"Soa. Veel resistentie tegen penicilline, tetracycline (~57%), ciprofloxacine (~60%) en azitromycine (~22%; NethMap 2026). Ceftriaxon is eerste keus. In 2025 werd voor het eerst een ceftriaxon-resistente stam in NL gevonden (opgelopen in Zuidoost-Azië)."},
+  {id:"meni", g:"gnegc", label:"N. meningitidis", full:"Neisseria meningitidis", d:"Meningitis/sepsis. Gevoelig voor ceftriaxon; penicilline-MIC >0,25 mg/L bij ~2% van de invasieve stammen (NethMap 2026)."},
+  {id:"campy", g:"gnegc", label:"Campylobacter", full:"Campylobacter jejuni / C. coli", d:"Meest gemelde bacteriële verwekker van gastro-enteritis in NL. NethMap 2026: ciprofloxacine ~69% en tetracycline ~52% resistent, erytromycine ~4% (C. jejuni ~1%, C. coli ~21%). Meestal zelflimiterend; zo nodig azitromycine (SWAB 2023)."},
+  {id:"anaO", g:"anae", label:"Mondanaeroben", full:"Anaeroben boven het diafragma", d:"Prevotella, Fusobacterium, Peptostreptococcus: aspiratie, tandabces, longabces. Deel van Prevotella produceert β-lactamase.", plain:1},
+  {id:"bfrag", g:"anae", label:"B. fragilis", full:"Bacteroides fragilis-groep", d:"Onder het diafragma: intra-abdominale abcessen, peritonitis. β-lactamase-producent. NethMap 2026: metronidazol ~1%, meropenem ~6% en clindamycine ~40% resistent (anaerobensurveillance)."},
+  {id:"cdif", g:"anae", label:"C. difficile", full:"Clostridioides difficile", d:"Antibiotica-geassocieerde diarree en colitis. Behandeling: oraal vancomycine of fidaxomicine; metronidazol alleen bij een eerste, niet-ernstige episode thuis bij een niet-kwetsbare patiënt (SWAB 2023). Vrijwel elk ander antibioticum is juist een risicofactor. NethMap 2026: geen resistentie tegen vancomycine, metronidazol of fidaxomicine gevonden."},
+  {id:"atyp", g:"atyp", label:"Mycoplasma e.a.", full:"Mycoplasma pneumoniae, Chlamydia/Chlamydophila", d:"Mycoplasma heeft geen celwand; Chlamydia is obligaat intracellulair.", plain:1},
+  {id:"legi", g:"atyp", label:"Legionella", full:"Legionella pneumophila", d:"Intracellulair in alveolaire macrofagen → middelen nodig die de cel in gaan."}
 ];
-// order: mssa mrsa strep pneu efc efm list | ecoli kleb prot ampc esbl | pseu | hinf gono meni | anaO bfrag | atyp legi
+// kolomvolgorde van de waarden = volgorde van ORGS
 const CLASSES = [
- {id:'pen', name:'Penicillines', color:'#80b1d3', abx:[
-  {id:'penG', name:'Benzylpenicilline / feneticilline', v:'R R S S V R S I I I I I I R R S V R R R'},
-  {id:'fluclox', name:'Flucloxacilline', v:'S R S R R R R R R R R R R R - - R R R R'},
-  {id:'amox', name:'Amoxicilline', v:'R R S S S R S V I V I R I V R S V R R R'},
-  {id:'amoxclav', name:'Amoxicilline-clavulaanzuur', v:'S R S S S R S V V S I R I S - - S V R R'},
-  {id:'piptazo', name:'Piperacilline-tazobactam', v:'S R S S S R - S V S V V V S - - S S R R'}]},
- {id:'ceph', name:'Cefalosporines', color:'#d9d9d9', abx:[
-  {id:'cefaz', name:'Cefazoline (1e gen.)', v:'S R S V I I I V V V I R I R - K R R R R'},
-  {id:'cefur', name:'Cefuroxim (2e gen.)', v:'S R S S I I I V V S R R I S - K R R R R'},
-  {id:'ceftri', name:'Ceftriaxon / cefotaxim (3e gen.)', v:'V R S S I I I S V S V R I S S S V R R R'},
-  {id:'ceftaz', name:'Ceftazidim (3e gen., anti-Pseudomonas)', v:'I I I I I I I S V S V R S R - - R R R R'},
-  {id:'cefep', name:'Cefepim (4e gen.)', v:'V R S S I I I S V S S R S S - - R R R R'},
-  {id:'cza', name:'Ceftazidim-avibactam (reserve)', v:'R R R R I I I S S S S S S R - - R R R R'}]},
- {id:'carb', name:'Carbapenems', color:'#fccde5', abx:[
-  {id:'mero', name:'Meropenem / imipenem', v:'S R S S V R V S S S S S S S - S S S R R'},
-  {id:'erta', name:'Ertapenem', v:'S R S S R R R S S S S S I S - - S S R R'}]},
- {id:'mono', name:'Monobactam', color:'#ffed6f', abx:[
-  {id:'aztreo', name:'Aztreonam', v:'I I I I I I I S V S V R V V - - R R R R'}]},
- {id:'ag', name:'Aminoglycosiden', color:'#fdb462', abx:[
-  {id:'gent', name:'Gentamicine / tobramycine / amikacine', v:'V V I I I I V S S S S V S - - - R R R K'}]},
- {id:'fq', name:'Fluorochinolonen', color:'#b3de69', abx:[
-  {id:'cipro', name:'Ciprofloxacine', v:'V V R R V V R V V V V R V S R S R R V S'},
-  {id:'levo', name:'Levofloxacine', v:'V V V S V V R V V V V R V S R - R R S S'},
-  {id:'moxi', name:'Moxifloxacine', v:'V V S S R R R V V R V R R S R - V R S S'}]},
- {id:'mac', name:'Macroliden', color:'#ffffb3', abx:[
-  {id:'azi', name:'Azitromycine / claritromycine', v:'V V V V I I V I I I I I I V R - R R S S'}]},
- {id:'linc', name:'Lincosamiden', color:'#8dd3c7', abx:[
-  {id:'clinda', name:'Clindamycine', v:'V V V V I R R I I I I I I I I I V R R R'}]},
- {id:'tet', name:'Tetracyclines', color:'#fb8072', abx:[
-  {id:'doxy', name:'Doxycycline', v:'S V V V R R R R R I R R I S R - R R S V'}]},
- {id:'gly', name:'Glycopeptiden', color:'#bebada', abx:[
-  {id:'vanco', name:'Vancomycine', v:'S S S S S S K I I I I I I I I I V R R R'}]},
- {id:'oxa', name:'Oxazolidinonen', color:'#bc80bd', abx:[
-  {id:'linez', name:'Linezolid', v:'S S S S S S V I I I I I I I I I R R R R'}]},
- {id:'fol', name:'Folaatantagonisten', color:'#ccebc5', abx:[
-  {id:'cotrim', name:'Cotrimoxazol (trimethoprim-sulfamethoxazol)', v:'S S V V K K S V V V V R R V R - R R R V'}]},
- {id:'uri', name:'Urineweg-specifieke middelen', color:'#e5c494', abx:[
-  {id:'nitrof', name:'Nitrofurantoïne (alleen cystitis)', v:'- - - - S R - S R I R V R - - - - - - -'},
-  {id:'fosfo', name:'Fosfomycine (oraal, alleen cystitis)', v:'- - - - R R - S R R R V R - - - - - - -'}]},
- {id:'nitro', name:'Nitro-imidazolen', color:'#c9956b', abx:[
-  {id:'metro', name:'Metronidazol', v:'R R R R R R R R R R R R R R R R S S R R'}]},
- {id:'poly', name:'Polymyxinen', color:'#f4a3a8', abx:[
-  {id:'colist', name:'Colistine (reserve)', v:'I I I I I I I V V I V V V R R R R R R R'}]}
-];
-
-// extra verwekkers: cons virid salm acin steno
-const EXTRA = {
- penG:'R V I I I', fluclox:'V R R R R', amox:'R V V I I', amoxclav:'V V V I I', piptazo:'V V S R I',
- cefaz:'V V K I I', cefur:'V V K I I', ceftri:'V S S I I', ceftaz:'I I S R R', cefep:'V S S R R', cza:'R R S R R',
- mero:'V S S S I', erta:'V S S I I', aztreo:'I I S I I', gent:'V I K S I',
- cipro:'V R V S V', levo:'V V V S V', moxi:'V S V R V', azi:'V V S I I', clinda:'V V I I I', doxy:'V R R I V',
- vanco:'S S I I I', linez:'S V I I I', cotrim:'V R V V S', nitrof:'V - - - -', fosfo:'R - - I I', metro:'R R R R R', colist:'I I V V R'
-};
-// Toelichting per cel (sleutel = middel.verwekker). Eén toelichting per cel; gecontroleerd met EUCAST Clinical Breakpoint Tables v16.1 en Expected Resistant Phenotypes v1.2.
+ {id:"pen", name:"Penicillines", color:"#5b8fc2", abx:[
+  {id:"penG", name:"Benzylpenicilline (IV)", v:"R R R S S V V R S I I I I I I I I I I I I I I I R R R S - V R R R R"},
+  {id:"phe", name:"Feneticilline (oraal)", v:"R R R S V V R R R R R R R R R R R R R R R R R R R R R R - V R R R R"},
+  {id:"fluclox", name:"Flucloxacilline", v:"S R V S R R R R R R R R R R R R R R R R R R R R R R - - - R R R R R"},
+  {id:"amox", name:"Amoxicilline", v:"R R R S S V S R S V I V I I I I I R R V R I I I V R R S - V R R R R"},
+  {id:"amoxclav", name:"Amoxicilline-clavulaanzuur", v:"S R V S S V S R S V V S V I I I I R R V V I I I S S - - - S V R R R"},
+  {id:"piptazo", name:"Piperacilline-tazobactam", v:"S R V S S V S R - S V S S V V S S V R S - V R I S - - - - S S R R R"},
+  {id:"temo", name:"Temocilline (reserve, import)", v:"I I I I I I I I I V V V - - - - - V R - - R R - - - - R - - - I I -"}
+ ]},
+ {id:"ceph", name:"Cefalosporines", color:"#8c8c8c", abx:[
+  {id:"cefaz", name:"Cefazoline (1e gen.)", v:"S R V S V V I I I V V V I I I I I R R K K I I I R R - K - R R R R R"},
+  {id:"cefur", name:"Cefuroxim (2e gen.)", v:"S R V S S V I I I V V S I R R I R R R K K I I I S S - K - R R R R R"},
+  {id:"ceftri", name:"Ceftriaxon (3e gen.)", v:"V R V S S S I I I S V S S V V S S R R S V I I I S S S S - V R R R R"},
+  {id:"cotax", name:"Cefotaxim (3e gen.)", v:"V R V S S S I I I S V S S V V S S R R S V I I I S S V S - V R R R R"},
+  {id:"ceftaz", name:"Ceftazidim (3e gen., anti-Pseudomonas)", v:"I I I I I I I I I S V S S V V S S R R S V S R R R R - - - R R R R R"},
+  {id:"cefep", name:"Cefepim (4e gen.)", v:"V R V S S S I I I S V S S S S S S R R S V S R R S S - - - R R R R R"},
+  {id:"ceftar", name:"Ceftaroline (anti-MRSA, reserve)", v:"S S - S S R I I I S V S S V V V V R R - - R R - S - R R - - - R R R"},
+  {id:"cza", name:"Ceftazidim-avibactam (reserve)", v:"R R R R R R I I I S S S S S S S S S V S - S R R R R - - - R R R R R"},
+  {id:"czt", name:"Ceftolozaan-tazobactam (reserve)", v:"R R R - - - I I I S S S S V V V V S R - - S R - - - R R - R R R R R"},
+  {id:"fdc", name:"Cefiderocol (reserve)", v:"R R R R R R I I I S S S S S S S S S V - - S V V - - - - - R R R R R"}
+ ]},
+ {id:"carb", name:"Carbapenems", color:"#d36fa6", abx:[
+  {id:"mero", name:"Meropenem", v:"S R V S S S V R V S S S S S S S S S R S S S S I S S - S - S S R R R"},
+  {id:"imi", name:"Imipenem-cilastatine", v:"S R V S S S V R - S S V V S S S V S R S S S S I S S - - - S S R R R"},
+  {id:"erta", name:"Ertapenem", v:"S R V S S S R R R S S S S S S S S S R S S I I I S S - - - S S R R R"},
+  {id:"mev", name:"Meropenem-vaborbactam (reserve)", v:"- - - - - - R R - S S S S S S S S S V - - V - - - - - - - - - R R R"},
+  {id:"imr", name:"Imipenem-relebactam (reserve)", v:"- - - - - - R R - S S - - S S S - S V - - V - - - - - - - - - R R R"}
+ ]},
+ {id:"mono", name:"Monobactams", color:"#c7a400", abx:[
+  {id:"aztreo", name:"Aztreonam", v:"I I I I I I I I I S V S S V V S S R R S - V I I V - - - - R R I R R"},
+  {id:"aza", name:"Aztreonam-avibactam (reserve)", v:"R R R R R R R R R S S S S S S S S S S - - V R V - - - - - R R R R R"}
+ ]},
+ {id:"ag", name:"Aminoglycosiden", color:"#e8892b", abx:[
+  {id:"gent", name:"Gentamicine", v:"V V V I I I I I V S S S S S S S S V V K K R S I - - - - - R R R R K"},
+  {id:"tobra", name:"Tobramycine", v:"V V V I I I I I V S S S S S S V S V V K K S S I - - - - - R R R R K"},
+  {id:"amik", name:"Amikacine", v:"V V V I I I I I - S S S S S S V S S V K K S S I - - - - - R R R R K"}
+ ]},
+ {id:"fq", name:"Fluorochinolonen", color:"#6aa84f", abx:[
+  {id:"cipro", name:"Ciprofloxacine", v:"V V V R R R V V R V V V V S V V V R V V V V S V S S R S R R R R V S"},
+  {id:"levo", name:"Levofloxacine", v:"V V V V S V V V R V V V V S V V V R V V V V S V S S R - - R R R S S"},
+  {id:"moxi", name:"Moxifloxacine", v:"V V V S S S R R R V V R R V V R R R V V - R R V S S R - - V R R S S"}
+ ]},
+ {id:"mac", name:"Macroliden", color:"#b8a42e", abx:[
+  {id:"azi", name:"Azitromycine", v:"V V V V V V I I V I I I I I I I I I I S V I I I V S R - S R R - S S"},
+  {id:"clari", name:"Claritromycine", v:"V V V V V V I I V I I I I I I I I I I I I I I I V S R - V R R - S S"}
+ ]},
+ {id:"linc", name:"Lincosamiden", color:"#3aa59a", abx:[
+  {id:"clinda", name:"Clindamycine", v:"V V V V V V I R R I I I I I I I I I I I I I I I I I I I I V R R R R"}
+ ]},
+ {id:"tet", name:"Tetracyclines", color:"#e06666", abx:[
+  {id:"doxy", name:"Doxycycline", v:"S V V V V R R R R R R I I R R R I R R R R I I V S S R - R R R - S V"},
+  {id:"tige", name:"Tigecycline (reserve)", v:"V V V V - - V V - V V I I V V V I V V - - I V V - - - - - - - - - -"}
+ ]},
+ {id:"gly", name:"Glycopeptiden", color:"#8e7cc3", abx:[
+  {id:"vanco", name:"Vancomycine", v:"S S S S S S S S K I I I I I I I I I I I I I I I I I I I I V R S R R"},
+  {id:"teico", name:"Teicoplanine", v:"S S V S S S S S K I I I I I I I I I I I I I I I I I I I I V R - R R"}
+ ]},
+ {id:"lipo", name:"Lipopeptiden", color:"#6d9eeb", abx:[
+  {id:"dapto", name:"Daptomycine", v:"S S S S K - V V - R R R R R R R R R R R R R R R R R R R - - R - R R"}
+ ]},
+ {id:"oxa", name:"Oxazolidinonen", color:"#a64d79", abx:[
+  {id:"linez", name:"Linezolid", v:"S S S S S V S S V I I I I I I I I I I I I I I I I I I I I R R - R R"}
+ ]},
+ {id:"fol", name:"Folaatantagonisten", color:"#7fb77e", abx:[
+  {id:"cotrim", name:"Cotrimoxazol (trimethoprim-sulfamethoxazol)", v:"S S V V V R K K S V V V V S V V V R R S R R V S V S R - I R R - R V"},
+  {id:"tmp", name:"Trimethoprim", v:"- - V - - - K K - V V R R - - - - R R - - I I I - I I I I R R - R -"}
+ ]},
+ {id:"uri", name:"Urineweg-specifieke middelen", color:"#b9935a", abx:[
+  {id:"nitrof", name:"Nitrofurantoïne (alleen cystitis)", v:"- - V - - - S R - S R I I R R I I V V - - R - - - - - - - - - - - -"},
+  {id:"fosfo", name:"Fosfomycine (oraal, alleen cystitis)", v:"- - R - - - R R - S R R R R R R R V V - - R I I - - - - - - - - - -"}
+ ]},
+ {id:"nitro", name:"Nitro-imidazolen", color:"#a0704a", abx:[
+  {id:"metro", name:"Metronidazol", v:"R R R R R R R R R R R R R R R R R R R R R R R R R R R R - S S V R R"}
+ ]},
+ {id:"poly", name:"Polymyxinen", color:"#d9737b", abx:[
+  {id:"colist", name:"Colistine (reserve)", v:"I I I I I I I I I V V I I V V I I V V V V V V R R R R R - R R I R R"}
+ ]},
+ {id:"rif", name:"Rifamycinen", color:"#cc5a2e", abx:[
+  {id:"rifam", name:"Rifampicine (nooit alleen)", v:"V V V V V - R R - I I I I I I I I I I I I I I I V R R V - - - - - -"}
+ ]}
+]; 
+// Toelichting per cel (sleutel = middel.verwekker). Eén toelichting per cel; gecontroleerd met EUCAST Clinical Breakpoint Tables v16.1, Expected Resistant Phenotypes v1.2, NethMap 2026 en SWAB.
 const NOTES = {
  "penG.mssa": "De grote meerderheid van S. aureus maakt penicillinase (blaZ), een β-lactamase dat de β-lactamring van penicilline openknipt. Alleen bruikbaar bij een bewezen penicilline-gevoelige stam.",
- "penG.pneu": "NethMap 2025: <1% penicilline-resistent, maar ~9% valt in categorie I (gevoelig bij verhoogde dosering) en dat aandeel stijgt. Bij meningitis gelden strengere breekpunten (MIC), daarom daar empirisch ceftriaxon.",
- "penG.virid": "Verminderde penicillinegevoeligheid komt voor; bij endocarditis altijd de MIC laten bepalen.",
+ "penG.pneu": "NethMap 2026: 0,5% (huisarts) tot 1,2% (ziekenhuis) penicilline-resistent, en ~8–10% valt in categorie I (gevoelig bij verhoogde dosering), met een stijgende trend in het ziekenhuis. Bij meningitis gelden strengere breekpunten (MIC), daarom daar empirisch ceftriaxon.",
+ "penG.virid": "Verminderde penicillinegevoeligheid komt voor: NethMap 2026 meldt ~5% resistentie in de S. mitis-groep en <1% in de S. anginosus-groep. Bij endocarditis altijd de MIC laten bepalen.",
  "penG.efc": "In vitro actief, maar de MIC ligt hoger dan die van amoxicilline: amoxicilline heeft de voorkeur. EUCAST geeft voor benzylpenicilline geen eigen breekpunt ('–'); de gevoeligheid wordt afgeleid van ampicilline/amoxicilline.",
  "penG.efm": "Vrijwel alle ziekenhuis-E. faecium zijn penicilline/amoxicilline-resistent door PBP5 met lage affiniteit.",
  "penG.list": "Actief; amoxicilline is in NL de gebruikelijke keus.",
@@ -481,6 +523,12 @@ const NOTES = {
  "penG.bfrag": "B. fragilis-groep produceert β-lactamase (o.a. cepA).",
  "penG.atyp": "Mycoplasma heeft geen celwand, dus geen peptidoglycaan en geen PBP als doelwit. Chlamydia leeft in de gastheercel en heeft nauwelijks peptidoglycaan: β-lactams doden haar niet. EUCAST behandelt deze verwekkers niet in de fenotypelijst, daarom − en geen IR.",
  "penG.legi": "Intracellulaire verwekker: β-lactams bereiken de bacterie in de macrofaag niet.",
+ "phe.mssa": "Penicillinase (blaZ) breekt feneticilline af, net als benzylpenicilline.",
+ "phe.strep": "Orale penicilline voor milde streptokokkeninfecties, zoals faryngitis (NHG) of erysipelas. Bij ernstige of invasieve infecties benzylpenicilline IV.",
+ "phe.pneu": "Actief, maar de orale spiegels zijn laag: alleen bij milde infecties. Bij pneumonie heeft amoxicilline (betere absorptie, hogere spiegels) de voorkeur (SWAB/NVALT 2024, NHG).",
+ "phe.virid": "Alleen bij gevoelige stammen en milde infecties; niet bij endocarditis.",
+ "phe.meni": "Werkzaam in vitro, maar de orale spiegels zijn veel te laag voor meningitis of sepsis. Geen plaats.",
+ "phe.anaO": "Mondanaeroben zijn meestal gevoelig; β-lactamase-producerende Prevotella niet.",
  "fluclox.mssa": "Eerste keus bij MSSA in NL. De omvangrijke zijketen schermt de β-lactamring sterisch af tegen stafylokokken-penicillinase.",
  "fluclox.mrsa": "mecA codeert PBP2a, met lage affiniteit voor vrijwel alle β-lactams.",
  "fluclox.cons": "Veel ziekenhuis-CoNS zijn methicilline-resistent (mecA). Beoordeel eerst of het een contaminant is (één van meerdere flessen positief?).",
@@ -494,32 +542,61 @@ const NOTES = {
  "amox.ecoli": "Een groot deel (orde 30–40%) is resistent door plasmide-TEM-1 penicillinase. Niet empirisch gebruiken.",
  "amox.kleb": "Intrinsiek resistent door chromosomaal SHV-1 (K. pneumoniae) of OXY (K. oxytoca) β-lactamase.",
  "amox.prot": "P. mirabilis vaak gevoelig (geen chromosomaal β-lactamase), maar verworven TEM-1 komt voor.",
- "amox.ampc": "Chromosomaal AmpC hydrolyseert aminopenicillines: intrinsiek resistent.",
- "amox.hinf": "NethMap 2025: ~28–29% amoxicilline-resistent. Meestal door TEM-1 β-lactamase (wordt geremd door clavulaanzuur), soms door een veranderd PBP3 (BLNAR; dan helpt clavulaanzuur niet). Moraxella maakt vrijwel altijd β-lactamase.",
+ "amox.pvul": "EUCAST: verwacht resistent (chromosomaal klasse A-cefuroximase CumA).",
+ "amox.entb": "Chromosomaal AmpC hydrolyseert aminopenicillines: intrinsiek resistent.",
+ "amox.cfreu": "Chromosomaal AmpC hydrolyseert aminopenicillines: intrinsiek resistent.",
+ "amox.serr": "Chromosomaal AmpC hydrolyseert aminopenicillines: intrinsiek resistent.",
+ "amox.morg": "Chromosomaal AmpC hydrolyseert aminopenicillines: intrinsiek resistent.",
+ "amox.salm": "NethMap 2026: ~18% resistent.",
+ "amox.shig": "NethMap 2026: ~70% resistent.",
+ "amox.hinf": "NethMap 2026: ~28% amoxicilline-resistent. Meestal door TEM-1 β-lactamase (wordt geremd door clavulaanzuur), soms door een veranderd PBP3 (BLNAR; dan helpt clavulaanzuur niet).",
+ "amox.morax": "Vrijwel alle stammen maken BRO-β-lactamase. EUCAST: geen breekpunt voor amoxicilline alleen.",
  "amox.meni": "Gevoelig; in de praktijk wordt bij meningitis ceftriaxon of penicilline gebruikt.",
  "amoxclav.mssa": "Clavulaanzuur remt stafylokokken-penicillinase; actief tegen MSSA.",
- "amoxclav.ecoli": "NethMap 2025: ~26% resistent (huisarts), ~29% (polikliniek), ~30% (verpleeghuis).",
- "amoxclav.kleb": "NethMap 2025: ~14% (huisarts) tot ~18% (polikliniek) resistent.",
- "amoxclav.ampc": "Clavulaanzuur remt AmpC (Ambler klasse C) niet en induceert het zelfs: intrinsiek resistent.",
+ "amoxclav.ecoli": "NethMap 2026: ~26% resistent (huisarts), ~29% (verpleeghuis) en ~30% (polikliniek), volgens het IV-breekpunt.",
+ "amoxclav.kleb": "NethMap 2026: ~15% (huisarts) tot ~17% (polikliniek) resistent, op de IC ~24%.",
+ "amoxclav.pvul": "Clavulaanzuur remt het chromosomale klasse A-cefuroximase van P. vulgaris; amoxicilline-clavulaanzuur is daarom vaak actief, anders dan bij de AmpC-groep. Geen NL-cijfers: laten testen.",
+ "amoxclav.entb": "Clavulaanzuur remt AmpC (Ambler klasse C) niet en induceert het zelfs: intrinsiek resistent.",
+ "amoxclav.cfreu": "Clavulaanzuur remt AmpC (Ambler klasse C) niet en induceert het zelfs: intrinsiek resistent.",
+ "amoxclav.serr": "Clavulaanzuur remt AmpC (Ambler klasse C) niet en induceert het zelfs: intrinsiek resistent.",
+ "amoxclav.morg": "Clavulaanzuur remt AmpC (Ambler klasse C) niet en induceert het zelfs: intrinsiek resistent.",
  "amoxclav.esbl": "In vitro remt clavulaanzuur ESBL, maar klinisch onbetrouwbaar (inoculumeffect, co-β-lactamasen zoals OXA-1).",
- "amoxclav.hinf": "Clavulaanzuur remt de TEM-1 β-lactamase van H. influenzae en de BRO-β-lactamase van Moraxella. NethMap 2025: ~11–12% resistent, door veranderd PBP3 (BLNAR) waar een remmer niets aan verandert.",
- "amoxclav.bfrag": "Meestal gevoelig. NethMap 2025: ~8% resistent bij het B. fragilis-complex in ziekenhuisisolaten; in de anaerobensurveillance (alle Bacteroides-soorten samen) ~20%.",
- "piptazo.kleb": "NethMap 2025: ~13% resistent in de kliniek, hoger op de IC en de urologie-afdeling (~18%).",
- "piptazo.ampc": "Tazobactam remt AmpC slecht en piperacilline wordt door AmpC gehydrolyseerd. IDSA (2024) raadt het af bij ernstige infecties met Enterobacter, K. aerogenes of C. freundii; cefepim of een carbapenem heeft de voorkeur.",
+ "amoxclav.shig": "Geen NL-cijfers; bij ~70% amoxicilline-resistentie geen empirische keus.",
+ "amoxclav.hinf": "Clavulaanzuur remt de TEM-1 β-lactamase van H. influenzae. NethMap 2026: ~11% (huisarts) tot ~14% (ziekenhuis) toch resistent, door veranderd PBP3 (BLNAR) waar een remmer niets aan verandert.",
+ "amoxclav.morax": "Clavulaanzuur remt BRO-β-lactamase. NethMap 2026: ~1% resistent.",
+ "amoxclav.bfrag": "Meestal gevoelig. NethMap 2026: ~9–11% resistent bij het B. fragilis-complex in ziekenhuisisolaten; in de anaerobensurveillance (alle Bacteroides-soorten samen) ~16%.",
+ "amoxclav.cdif": "Breedspectrumpenicillines zijn een risicofactor voor CDI.",
+ "piptazo.kleb": "NethMap 2026: ~13% resistent in de kliniek, ~16–17% op de urologie en de IC.",
+ "piptazo.entb": "Tazobactam remt AmpC slecht en piperacilline wordt door AmpC gehydrolyseerd. IDSA (2024) raadt het af bij ernstige infecties met Enterobacter, K. aerogenes of C. freundii; cefepim of een carbapenem heeft de voorkeur.",
+ "piptazo.cfreu": "Tazobactam remt AmpC slecht en piperacilline wordt door AmpC gehydrolyseerd. IDSA (2024) raadt het af bij ernstige infecties met Enterobacter, K. aerogenes of C. freundii; cefepim of een carbapenem heeft de voorkeur.",
+ "piptazo.serr": "Laag AmpC-derepressierisico: bij een gevoelige stam bruikbaar.",
+ "piptazo.morg": "Laag AmpC-derepressierisico: bij een gevoelige stam bruikbaar.",
  "piptazo.esbl": "Tazobactam remt ESBL in vitro, maar bij hoge bacteriedichtheid en bij co-β-lactamasen (OXA-1) schiet dat tekort. MERINO-trial: inferieur aan meropenem bij bacteriëmie. IDSA (2024) raadt het af bij ESBL buiten de blaas; ESCMID (2022) laat het toe bij niet-ernstige, laag-risico-infecties. Alleen na overleg.",
- "piptazo.pseu": "Anti-pseudomonaal. NethMap 2025: ~14% resistent op de IC.",
+ "piptazo.pseu": "Anti-pseudomonaal. NethMap 2026: ~6% resistent in de kliniek, ~11% op de IC.",
  "piptazo.acin": "Onbetrouwbaar (EUCAST geeft geen breekpunt). Bijzonder: sulbactam bindt zelf aan de PBP's van Acinetobacter; een sulbactam-bevattend schema is bij carbapenem-resistente stammen de voorkeur (IDSA 2024).",
  "piptazo.steno": "EUCAST: verwacht resistent.",
+ "temo.mssa": "Temocilline heeft geen werkzame binding aan Gram-positieve PBP's: alleen Gram-negatief spectrum (EUCAST: verwacht resistent).",
+ "temo.ecoli": "Temocilline is een penicilline met een methoxygroep die het bestand maakt tegen ESBL en AmpC. Alleen een EUCAST-breekpunt voor UWI. In Nederland niet geregistreerd: alleen via een importvergunning (IGJ).",
+ "temo.kleb": "EUCAST-breekpunt alleen voor UWI. In NL alleen via een importvergunning.",
+ "temo.esbl": "SWAB (plaatsbepaling carbapenemsparende middelen, update 2025) noemt temocilline als empirische en gerichte optie bij een ESBL-UWI met systemische verschijnselen, om carbapenems te sparen. Niet geregistreerd in NL: import via de IGJ.",
+ "temo.cpe": "OXA-48 en andere carbapenemasen breken temocilline af; SWAB rekent het niet tot de opties bij CRE.",
+ "temo.pseu": "Pseudomonas is ongevoelig: temocilline mist anti-pseudomonale activiteit.",
  "cefaz.mssa": "Gelijkwaardig alternatief voor flucloxacilline; standaard chirurgische profylaxe.",
  "cefaz.efc": "Alle cefalosporines: enterokokken zijn verwacht resistent, omdat hun PBP's (PBP4/PBP5) cefalosporines slecht binden.",
  "cefaz.list": "Listeria is intrinsiek resistent tegen cefalosporines (PBP3).",
  "cefaz.prot": "P. mirabilis heeft geen chromosomaal β-lactamase en is klinisch meestal gevoelig voor cefazoline. ± omdat EUCAST alleen voor E. coli en Klebsiella een cefazolinebreekpunt geeft (infecties vanuit de urinewegen) en verworven β-lactamasen voorkomen.",
- "cefaz.ampc": "AmpC hydrolyseert 1e generatie cefalosporines snel.",
- "cefaz.salm": "1e/2e generatie cefalosporines zijn klinisch niet werkzaam bij Salmonella, ook als ze in vitro gevoelig lijken (EUCAST).",
+ "cefaz.entb": "AmpC hydrolyseert 1e generatie cefalosporines snel.",
+ "cefaz.cfreu": "AmpC hydrolyseert 1e generatie cefalosporines snel.",
+ "cefaz.serr": "AmpC hydrolyseert 1e generatie cefalosporines snel.",
+ "cefaz.morg": "AmpC hydrolyseert 1e generatie cefalosporines snel.",
+ "cefaz.salm": "1e/2e generatie cefalosporines zijn klinisch niet werkzaam bij Salmonella en Shigella, ook als ze in vitro gevoelig lijken (EUCAST).",
  "cefaz.meni": "In vitro gevoelig, maar onvoldoende liquorpenetratie: niet bij meningitis of meningokokkensepsis.",
  "cefaz.anaO": "Geen EUCAST-breekpunt voor anaeroben; niet gebruiken als anaerobe dekking.",
- "cefur.ecoli": "NethMap 2025: ~12% resistent (kliniek, niet-IC).",
- "cefur.ampc": "AmpC hydrolyseert cefuroxim; Serratia is volgens EUCAST verwacht resistent. Onbetrouwbaar voor de hele groep.",
+ "cefur.ecoli": "NethMap 2026: ~12% resistent (kliniek, niet-IC), ~19% op de IC.",
+ "cefur.pvul": "EUCAST: verwacht resistent. Het chromosomale cefuroximase breekt cefuroxim af, maar 3e generatie cefalosporines niet.",
+ "cefur.entb": "AmpC hydrolyseert cefuroxim; onbetrouwbaar, ook als het in vitro gevoelig lijkt.",
+ "cefur.cfreu": "AmpC hydrolyseert cefuroxim; onbetrouwbaar, ook als het in vitro gevoelig lijkt.",
+ "cefur.morg": "AmpC hydrolyseert cefuroxim; onbetrouwbaar, ook als het in vitro gevoelig lijkt.",
  "cefur.salm": "Klinisch niet werkzaam bij Salmonella (EUCAST).",
  "cefur.hinf": "Meestal actief, ook tegen β-lactamase-producenten.",
  "cefur.meni": "In vitro gevoelig, maar onvoldoende liquorspiegels en tragere sterilisatie van de liquor dan met ceftriaxon: niet bij meningitis.",
@@ -528,52 +605,123 @@ const NOTES = {
  "ceftri.pneu": "Ook actief bij verminderd penicilline-gevoelige pneumokokken; daarom empirisch bij meningitis.",
  "ceftri.virid": "Betrouwbaar, ook bij verminderd penicilline-gevoelige stammen (o.a. endocarditis).",
  "ceftri.efc": "Verwacht resistent: de PBP's van enterokokken (vooral PBP4/PBP5) binden cefalosporines slecht. Bijzonderheid: bij E. faecalis-endocarditis werkt amoxicilline + ceftriaxon wél synergistisch, omdat de twee middelen samen meer PBP's verzadigen (ESC 2023). Ceftriaxon alleen blijft onwerkzaam.",
- "ceftri.ecoli": "NethMap 2025: ~7% (kliniek) tot ~11% (IC) resistent, vooral door ESBL.",
- "ceftri.kleb": "NethMap 2025: ~10% (kliniek) tot ~17% (IC) resistent.",
- "ceftri.ampc": "In vitro vaak gevoelig, maar tijdens therapie worden mutanten geselecteerd die AmpC continu aanmaken (derepressie) → klinisch falen. IDSA (2024): dit risico is reëel bij Enterobacter cloacae-complex, K. aerogenes en C. freundii; daar ceftriaxon vermijden. Bij Serratia, Morganella en Providencia is het risico klein (<5%) en kan ceftriaxon bij een gevoelige stam wel.",
- "ceftri.salm": "Gebruikelijke keus bij invasieve salmonellose of buiktyfus.",
+ "ceftri.ecoli": "NethMap 2026: ~7% (kliniek) tot ~13% (IC) resistent, vooral door ESBL.",
+ "ceftri.kleb": "NethMap 2026: ~10% (kliniek) tot ~17% (IC) resistent, stijgend.",
+ "ceftri.pvul": "Actief: het cefuroximase van P. vulgaris breekt 3e generatie cefalosporines nauwelijks af.",
+ "ceftri.entb": "In vitro vaak gevoelig, maar tijdens therapie worden mutanten geselecteerd die AmpC continu aanmaken (derepressie) → klinisch falen. IDSA (2024): dit risico is reëel bij Enterobacter cloacae-complex, K. aerogenes en C. freundii; daar ceftriaxon bij ernstige infecties vermijden en cefepim kiezen.",
+ "ceftri.cfreu": "In vitro vaak gevoelig, maar tijdens therapie worden mutanten geselecteerd die AmpC continu aanmaken (derepressie) → klinisch falen. IDSA (2024): dit risico is reëel bij Enterobacter cloacae-complex, K. aerogenes en C. freundii; daar ceftriaxon bij ernstige infecties vermijden en cefepim kiezen.",
+ "ceftri.serr": "Chromosomaal AmpC, maar het risico op derepressie tijdens therapie is klein (<5%, IDSA 2024): bij een gevoelig geteste stam kan ceftriaxon. Verworven ESBL komt voor: kweekuitslag afwachten.",
+ "ceftri.morg": "Chromosomaal AmpC, maar het risico op derepressie tijdens therapie is klein (<5%, IDSA 2024): bij een gevoelig geteste stam kan ceftriaxon. Verworven ESBL komt voor: kweekuitslag afwachten.",
+ "ceftri.salm": "Gebruikelijke keus bij invasieve salmonellose of buiktyfus als IV-behandeling nodig is (SWAB 2023). NethMap 2026: ~1% resistent.",
+ "ceftri.shig": "NethMap 2026: ~30% resistent (ESBL), bij MSM ~48%. SWAB 2023 noemt ceftriaxon als IV-optie; kweek en gevoeligheidsbepaling zijn essentieel.",
  "ceftri.acin": "Acinetobacter is intrinsiek resistent tegen ceftriaxon/cefotaxim (EUCAST).",
- "ceftri.gono": "Eerste keus (eenmalig IM). In Nederland nog geen ceftriaxon-resistentie gemeld, wel een verschuiving naar hogere MIC's sinds 2020 (NethMap 2025). Zie de actuele soa-richtlijn voor de dosering.",
+ "ceftri.gono": "Eerste keus (eenmalig IM; zie de actuele soa-richtlijn voor de dosering). NethMap 2026: in 2025 de eerste ceftriaxon-resistente stam in NL, opgelopen in Zuidoost-Azië; de behandeling met een hogere dosis slaagde. Cefotaxim-resistentie ~0,2%.",
  "ceftri.meni": "Eerste keus bij bacteriële meningitis (met amoxicilline bij risico op Listeria).",
  "ceftri.anaO": "Redelijke activiteit tegen mondflora (Peptostreptococcus, Fusobacterium), maar β-lactamase-producerende Prevotella worden gemist. Bij aspiratiepneumonie meestal voldoende; bij een abces of empyeem anaerobe dekking toevoegen. Geen EUCAST-breekpunt voor anaeroben.",
+ "ceftri.cdif": "Cefalosporines (vooral 2e en 3e generatie) zijn een belangrijke risicofactor voor CDI. Stoppen waar mogelijk (SWAB 2023).",
+ "cotax.mssa": "Matig actief; niet gebruiken voor S. aureus-bacteriëmie of endocarditis.",
+ "cotax.pneu": "Ook actief bij verminderd penicilline-gevoelige pneumokokken; daarom empirisch bij meningitis.",
+ "cotax.virid": "Betrouwbaar, ook bij verminderd penicilline-gevoelige stammen (o.a. endocarditis).",
+ "cotax.efc": "Verwacht resistent: de PBP's van enterokokken (vooral PBP4/PBP5) binden cefalosporines slecht. Bijzonderheid: bij E. faecalis-endocarditis werkt amoxicilline + ceftriaxon wél synergistisch, omdat de twee middelen samen meer PBP's verzadigen (ESC 2023). Ceftriaxon alleen blijft onwerkzaam.",
+ "cotax.ecoli": "NethMap 2026: ~7% (kliniek) tot ~13% (IC) resistent, vooral door ESBL.",
+ "cotax.kleb": "NethMap 2026: ~10% (kliniek) tot ~17% (IC) resistent, stijgend.",
+ "cotax.pvul": "Actief: het cefuroximase van P. vulgaris breekt 3e generatie cefalosporines nauwelijks af.",
+ "cotax.entb": "In vitro vaak gevoelig, maar tijdens therapie worden mutanten geselecteerd die AmpC continu aanmaken (derepressie) → klinisch falen. IDSA (2024): dit risico is reëel bij Enterobacter cloacae-complex, K. aerogenes en C. freundii; daar ceftriaxon bij ernstige infecties vermijden en cefepim kiezen.",
+ "cotax.cfreu": "In vitro vaak gevoelig, maar tijdens therapie worden mutanten geselecteerd die AmpC continu aanmaken (derepressie) → klinisch falen. IDSA (2024): dit risico is reëel bij Enterobacter cloacae-complex, K. aerogenes en C. freundii; daar ceftriaxon bij ernstige infecties vermijden en cefepim kiezen.",
+ "cotax.serr": "Chromosomaal AmpC, maar het risico op derepressie tijdens therapie is klein (<5%, IDSA 2024): bij een gevoelig geteste stam kan ceftriaxon. Verworven ESBL komt voor: kweekuitslag afwachten.",
+ "cotax.morg": "Chromosomaal AmpC, maar het risico op derepressie tijdens therapie is klein (<5%, IDSA 2024): bij een gevoelig geteste stam kan ceftriaxon. Verworven ESBL komt voor: kweekuitslag afwachten.",
+ "cotax.shig": "NethMap 2026: ~30% resistent (ESBL), bij MSM ~48%. SWAB 2023 noemt ceftriaxon als IV-optie; kweek en gevoeligheidsbepaling zijn essentieel.",
+ "cotax.acin": "Acinetobacter is intrinsiek resistent tegen ceftriaxon/cefotaxim (EUCAST).",
+ "cotax.gono": "In vitro actief (resistentie ~0,2%; NethMap 2026), maar ceftriaxon is in NL de standaard.",
+ "cotax.meni": "Gelijkwaardig aan ceftriaxon bij meningitis (vaker doseren).",
+ "cotax.anaO": "Redelijke activiteit tegen mondflora (Peptostreptococcus, Fusobacterium), maar β-lactamase-producerende Prevotella worden gemist. Bij aspiratiepneumonie meestal voldoende; bij een abces of empyeem anaerobe dekking toevoegen. Geen EUCAST-breekpunt voor anaeroben.",
  "ceftaz.mssa": "Verwacht resistent volgens EUCAST: ceftazidim bindt zwak aan de PBP's van stafylokokken. Het is gebouwd voor Gram-negatieven (Pseudomonas) en heeft daarvoor Gram-positieve activiteit ingeleverd.",
  "ceftaz.mrsa": "EUCAST: verwacht resistent (ceftazidim), los van mecA.",
  "ceftaz.cons": "EUCAST: stafylokokken verwacht resistent tegen ceftazidim.",
  "ceftaz.strep": "EUCAST: streptokokken verwacht resistent tegen ceftazidim.",
  "ceftaz.pneu": "Verwacht resistent volgens EUCAST: ceftazidim bindt zwak aan de PBP's van streptokokken en pneumokokken. Niet gebruiken bij CAP.",
  "ceftaz.virid": "EUCAST: streptokokken verwacht resistent tegen ceftazidim.",
- "ceftaz.pseu": "Anti-pseudomonaal; NethMap 2025: ~9% resistent op de IC.",
+ "ceftaz.pseu": "Anti-pseudomonaal; NethMap 2026: ~4% resistent in de kliniek, ~10% op de IC.",
  "ceftaz.steno": "Onbetrouwbaar; niet gebruiken.",
  "ceftaz.hinf": "EUCAST: '–' (testen niet aanbevolen) voor ceftazidim bij H. influenzae.",
- "cefep.ampc": "Cefepim is een zwak AmpC-inductor en wordt nauwelijks door AmpC gehydrolyseerd: voorkeursmiddel bij Enterobacter cloacae-complex, K. aerogenes en C. freundii (IDSA 2024), mits er geen ESBL bij zit.",
+ "cefep.entb": "Cefepim is een zwak AmpC-inductor en wordt nauwelijks door AmpC gehydrolyseerd: voorkeursmiddel bij Enterobacter cloacae-complex, K. aerogenes en C. freundii (IDSA 2024), mits er geen ESBL bij zit.",
+ "cefep.cfreu": "Cefepim is een zwak AmpC-inductor en wordt nauwelijks door AmpC gehydrolyseerd: voorkeursmiddel bij Enterobacter cloacae-complex, K. aerogenes en C. freundii (IDSA 2024), mits er geen ESBL bij zit.",
+ "cefep.serr": "Stabiel tegen AmpC; goede keus bij ernstige Serratia-infectie.",
  "cefep.esbl": "ESBL hydrolyseert cefepim; in vitro soms gevoelig, maar met inoculumeffect. IDSA (2024) en ESCMID (2022) raden cefepim af bij ESBL-infecties.",
  "cefep.acin": "EUCAST: '–' (testen niet aanbevolen) voor cefepim bij Acinetobacter.",
+ "ceftar.mssa": "Actief, maar geen plaats naast flucloxacilline of cefazoline.",
+ "ceftar.mrsa": "Ceftaroline bindt PBP2a wél, het enige β-lactam met MRSA-activiteit. Reservemiddel; geregistreerd voor gecompliceerde huid- en wekedeleninfecties en CAP. EUCAST-breekpunt voor S. aureus.",
+ "ceftar.pneu": "Actief, ook tegen verminderd penicilline-gevoelige pneumokokken. Geen standaardmiddel in NL.",
+ "ceftar.virid": "EUCAST: '–' (testen niet aanbevolen) voor viridans-streptokokken.",
+ "ceftar.ecoli": "Werkt tegen Enterobacterales als een 3e generatie cefalosporine, maar wordt net zo goed door ESBL en AmpC afgebroken.",
+ "ceftar.esbl": "ESBL hydrolyseert ceftaroline.",
+ "ceftar.pseu": "EUCAST: '–'; ceftaroline mist anti-pseudomonale activiteit.",
  "cza.mssa": "De ceftazidim-component bindt zwak aan de PBP's van Gram-positieven (ceftazidim zelf is hier verwacht resistent). Avibactam verandert daar niets aan: het remt β-lactamasen, het verbetert de PBP-binding niet.",
  "cza.kleb": "Ook actief bij KPC- en OXA-48-producerende Klebsiella.",
  "cza.esbl": "Avibactam remt ESBL, AmpC, KPC en OXA-48, maar niet metallo-β-lactamasen (NDM, VIM, IMP). Werkt dus, maar is een reservemiddel voor carbapenem-resistente stammen: bij ESBL volstaat een carbapenem. Overleg met de arts-microbioloog.",
- "cza.pseu": "Vaak actief bij multiresistente Pseudomonas (niet bij MBL).",
+ "cza.cpe": "Avibactam remt KPC en OXA-48 (klasse A en D), maar geen MBL (NDM, VIM). In NL is NDM bij ongeveer een derde van de CPE aanwezig (NethMap 2026): eerst het type carbapenemase laten bepalen. Bij MBL: aztreonam-avibactam of cefiderocol.",
+ "cza.pseu": "Optie bij Pseudomonas die ongevoelig is voor ceftazidim, pip-tazo of ciprofloxacine (SWAB). Werkt niet bij MBL (VIM, IMP), het meest voorkomende carbapenemasetype bij Pseudomonas.",
  "cza.hinf": "EUCAST: '–' (testen niet aanbevolen).",
+ "czt.entb": "Minder betrouwbaar bij gedereprimeerd AmpC van Enterobacter en Citrobacter; geen voorkeursmiddel.",
+ "czt.esbl": "Tazobactam plus de stabiliteit van ceftolozaan geven activiteit tegen ESBL. SWAB: bij ESBL alleen als smallere middelen niet kunnen; dan de voorkeur boven ceftazidim-avibactam, om dat middel te sparen voor CPE. Geen anaerobe dekking.",
+ "czt.cpe": "Werkt niet tegen carbapenemasen (KPC, OXA-48, MBL).",
+ "czt.pseu": "Ceftolozaan is de sterkste anti-pseudomonale cefalosporine: stabiel tegen het AmpC van Pseudomonas en weinig last van porineverlies en efflux. SWAB: carbapenemsparende optie bij Pseudomonas die ongevoelig is voor ceftazidim, pip-tazo of ciprofloxacine. Werkt niet bij carbapenemase.",
+ "czt.anaO": "Geen anaerobe activiteit: bij intra-abdominale infecties altijd met metronidazol.",
+ "fdc.mssa": "Geen activiteit van betekenis tegen Gram-positieven (EUCAST: testen niet aanbevolen).",
+ "fdc.ecoli": "Werkt, maar het is een reservemiddel: SWAB raadt cefiderocol af voor ESBL en wild-type stammen, vanwege het brede spectrum.",
+ "fdc.cpe": "Cefiderocol komt via ijzertransporters de bacterie in (siderofoor) en is stabiel tegen alle klassen carbapenemasen, ook MBL. SWAB: optie bij CRE met MBL (vooral luchtweg- of urineweginfecties). NDM kan de MIC wel verhogen: altijd laten testen.",
+ "fdc.pseu": "Optie bij carbapenem-resistente Pseudomonas, afhankelijk van het mechanisme (SWAB). Reservemiddel.",
+ "fdc.acin": "EUCAST: onvoldoende bewijs (IE). In de CREDIBLE-CR-studie was de sterfte hoger, vooral bij Acinetobacter: SWAB raadt het bij CRAB alleen als laatste optie aan.",
+ "fdc.steno": "In vitro actief; EUCAST: onvoldoende bewijs (IE). Alleen in overleg.",
  "mero.efc": "Imipenem is matig actief (EUCAST heeft alleen voor imipenem een breekpunt); meropenem is zwakker ('–'). De PBP's van enterokokken hebben een lage affiniteit voor carbapenems. Gebruik amoxicilline.",
  "mero.list": "Enige activiteit, maar geen standaardkeus.",
- "mero.kleb": "CPE is in NL zeldzaam (K. pneumoniae ~0,2%), maar stijgend in bloedkweken.",
+ "mero.kleb": "NethMap 2026: ~0,3% van K. pneumoniae is carbapenem-resistent (IC ~3%, stijgend). Zie de CPE-kolom.",
  "mero.prot": "Imipenem heeft hogere MIC's bij Proteus/Morganella; meropenem is prima.",
+ "mero.entb": "NethMap 2026: ~0,3–0,6% carbapenem-resistent. Bij Enterobacter wordt soms carbapenem-resistentie gezien zonder carbapenemase (AmpC plus porineverlies).",
  "mero.esbl": "Eerste keus bij ernstige ESBL-infectie (IDSA 2024, ESCMID 2022): carbapenems zijn stabiel tegen ESBL. Na klinische verbetering is een orale switch naar cotrimoxazol of ciprofloxacine mogelijk als de stam gevoelig is.",
- "mero.pseu": "NethMap 2025: ~5% carbapenem-resistent overall, ~10% op de IC. Meestal geen carbapenemase maar verlies van porine OprD (vooral imipenem) plus efflux en AmpC.",
- "mero.bfrag": "Carbapenems dekken B. fragilis doorgaans goed, maar NethMap 2025 meldt een opvallende stijging: ~12% van de Bacteroides-isolaten meropenem-resistent (2023: ~6%), meestal door het metallo-β-lactamasegen cfiA. Bij een ernstige infectie de gevoeligheid laten bepalen.",
- "mero.acin": "NethMap 2025: ~1% carbapenem-resistent (kliniek ~4%, stijgend); wereldwijd veel hoger door OXA-23-carbapenemase. Let op bij buitenlandse ziekenhuisopname.",
+ "mero.cpe": "NethMap 2026: 43% van de CPE test toch meropenem-gevoelig (vooral OXA-244 en OXA-181 bij E. coli), maar het carbapenemase kan bij een hoge bacteriedichtheid toch falen veroorzaken. Altijd overleg met de arts-microbioloog.",
+ "mero.shig": "NethMap 2026: geen carbapenem-resistentie. Alleen bij multiresistente stammen.",
+ "mero.pseu": "NethMap 2026: ~4% carbapenem-resistent (IC ~5%). Meestal geen carbapenemase maar verlies van porine OprD (vooral imipenem) plus efflux en AmpC. Meropenem zelf ~1–2% resistent, imipenem ~5–6%.",
+ "mero.acin": "NethMap 2026: ~2% carbapenem-resistent, maar in de kliniek ~5% en op de IC ~6% (stijgend). Wereldwijd veel hoger door OXA-23-carbapenemase. Let op bij buitenlandse ziekenhuisopname.",
  "mero.steno": "Intrinsiek resistent door chromosomaal L1-metallo-β-lactamase.",
  "mero.meni": "Meropenem penetreert goed in de liquor; imipenem niet bij meningitis (verlaagde insultdrempel).",
+ "mero.bfrag": "Carbapenems dekken B. fragilis doorgaans goed. NethMap 2026: ~6% van de Bacteroides-isolaten meropenem-resistent (stabiel), bij B. fragilis meestal door het metallo-β-lactamasegen cfiA. Bij een ernstige infectie de gevoeligheid laten bepalen.",
+ "mero.cdif": "Breedspectrumantibiotica verstoren de darmflora en vergroten het risico op CDI.",
+ "imi.efc": "Imipenem is iets actiever tegen E. faecalis dan meropenem (EUCAST heeft alleen voor imipenem een breekpunt), maar amoxicilline blijft de keus.",
+ "imi.list": "Geen standaardkeus; imipenem niet bij meningitis.",
+ "imi.kleb": "NethMap 2026: ~0,3% van K. pneumoniae is carbapenem-resistent (IC ~3%, stijgend). Zie de CPE-kolom.",
+ "imi.prot": "EUCAST: de intrinsiek lage activiteit van imipenem tegen Proteus, Morganella en Providencia vraagt hoge blootstelling; meropenem heeft de voorkeur.",
+ "imi.esbl": "Eerste keus bij ernstige ESBL-infectie (IDSA 2024, ESCMID 2022): carbapenems zijn stabiel tegen ESBL. Na klinische verbetering is een orale switch naar cotrimoxazol of ciprofloxacine mogelijk als de stam gevoelig is.",
+ "imi.cpe": "NethMap 2026: 43% van de CPE test toch meropenem-gevoelig (vooral OXA-244 en OXA-181 bij E. coli), maar het carbapenemase kan bij een hoge bacteriedichtheid toch falen veroorzaken. Altijd overleg met de arts-microbioloog.",
+ "imi.pseu": "NethMap 2026: ~5–6% imipenem-resistent, meer dan meropenem (~1–2%), omdat verlies van porine OprD vooral imipenem treft.",
+ "imi.acin": "NethMap 2026: ~2% carbapenem-resistent, maar in de kliniek ~5% en op de IC ~6% (stijgend). Wereldwijd veel hoger door OXA-23-carbapenemase. Let op bij buitenlandse ziekenhuisopname.",
+ "imi.steno": "Intrinsiek resistent door chromosomaal L1-metallo-β-lactamase.",
+ "imi.meni": "Imipenem verlaagt de insultdrempel en wordt niet bij meningitis gebruikt; meropenem wel.",
+ "imi.bfrag": "Carbapenems dekken B. fragilis doorgaans goed. NethMap 2026: ~6% van de Bacteroides-isolaten meropenem-resistent (stabiel), bij B. fragilis meestal door het metallo-β-lactamasegen cfiA. Bij een ernstige infectie de gevoeligheid laten bepalen.",
  "erta.efc": "Niet actief: de PBP's van enterokokken binden ertapenem slecht. EUCAST geeft '–' (testen niet aanbevolen). Ertapenem staat niet in de lijst met verwacht resistente fenotypes, daarom − en geen IR. Klinisch nooit gebruiken tegen enterokokken.",
  "erta.efm": "EUCAST: '–' (testen niet aanbevolen, slecht doelwit). Niet als verwacht resistent fenotype vermeld, wel klinisch onwerkzaam.",
+ "erta.entb": "Ertapenem is gevoeliger voor de combinatie AmpC plus porineverlies dan meropenem: bij Enterobacter vaker verhoogde ertapenem-MIC.",
  "erta.esbl": "Eenmaal daagse optie bij ESBL-infecties zonder Pseudomonas-risico (bv. OPAT).",
  "erta.pseu": "Intrinsiek: geen activiteit tegen Pseudomonas en Acinetobacter.",
  "erta.acin": "Intrinsiek: ertapenem is niet actief.",
+ "mev.ecoli": "Werkt, maar voegt niets toe aan meropenem bij stammen zonder carbapenemase: alleen voor KPC.",
+ "mev.prot": "Werkt (meropenem is actief tegen Proteus), maar alleen zinvol bij KPC.",
+ "mev.cpe": "Vaborbactam remt KPC (klasse A) en AmpC, maar niet OXA-48 of MBL (SWAB). In NL is KPC zeldzaam, dus vaak geen optie. In NL geregistreerd maar niet in de handel: import via de IGJ.",
+ "mev.pseu": "Vaborbactam herstelt de activiteit van meropenem bij Pseudomonas nauwelijks: geen meerwaarde boven meropenem.",
+ "imr.prot": "EUCAST geeft geen breekpunt voor Morganellaceae (Proteus, Morganella, Providencia): de imipenem-component is hier intrinsiek zwak.",
+ "imr.cpe": "Relebactam remt KPC (klasse A) en AmpC, maar niet OXA-48 of MBL (SWAB). Reservemiddel.",
+ "imr.pseu": "Relebactam herstelt imipenem bij Pseudomonas met OprD-verlies plus AmpC; optie bij carbapenem-resistente Pseudomonas zonder carbapenemase of met klasse A (SWAB). Reservemiddel.",
  "aztreo.mssa": "Bindt alleen PBP3 van Gram-negatieven: geen activiteit tegen Gram-positieven en anaeroben.",
  "aztreo.esbl": "Gehydrolyseerd door ESBL; wél stabiel tegen MBL (basis voor aztreonam-avibactam).",
+ "aztreo.cpe": "Aztreonam is wel stabiel tegen MBL, maar bijna elke MBL-stam draagt ook ESBL of AmpC, die aztreonam afbreken. Alleen als monotherapie bij MBL zonder ESBL/AmpC (SWAB); anders aztreonam-avibactam.",
  "aztreo.pseu": "Anti-pseudomonaal, maar resistentie komt regelmatig voor.",
  "aztreo.steno": "Alleen niet actief (L2-β-lactamase breekt aztreonam af). In combinatie met ceftazidim-avibactam wel: L1 (metallo) hydrolyseert aztreonam niet en L2 wordt door avibactam geremd. IDSA (2024) noemt dit als optie bij ernstige infectie.",
  "aztreo.hinf": "EUCAST: onvoldoende bewijs (IE) voor een klinisch breekpunt.",
  "aztreo.atyp": "Mycoplasma heeft geen celwand en dus geen PBP3; Chlamydia zit intracellulair. Aztreonam heeft geen doelwit. Atypische verwekkers staan niet in de EUCAST-lijst met verwacht resistente fenotypes, daarom − en geen IR (zoals bij de andere β-lactams).",
+ "aza.ecoli": "Werkt, maar reservemiddel: SWAB raadt het af voor ESBL of gevoelige stammen.",
+ "aza.cpe": "Aztreonam is bestand tegen MBL (NDM, VIM); avibactam beschermt het tegen de ESBL, AmpC, KPC en OXA-48 die vaak in dezelfde stam zitten. Daarmee werkt het tegen vrijwel alle carbapenemasetypen. Sinds 2024 in NL beschikbaar; SWAB reserveert het voor CPE (en carbapenem-resistente Pseudomonas).",
+ "aza.pseu": "EUCAST: onvoldoende bewijs (IE). SWAB noemt het een optie bij carbapenemase-producerende Pseudomonas, afhankelijk van het mechanisme.",
+ "aza.steno": "Avibactam remt het L2-enzym en aztreonam is stabiel tegen L1-metallo-β-lactamase. IDSA (2024) noemt ceftazidim-avibactam plus aztreonam als optie bij ernstige Stenotrophomonas-infecties. EUCAST: IE.",
  "gent.mssa": "Alleen in combinatie (synergie), nooit monotherapie.",
  "gent.mrsa": "Alleen in combinatie; niet als monotherapie.",
  "gent.strep": "Laag-niveau intrinsieke resistentie (beperkte opname). Alleen synergie met een celwandmiddel.",
@@ -582,26 +730,67 @@ const NOTES = {
  "gent.efm": "Laag-niveau intrinsiek resistent zoals alle enterokokken. E. faecium maakt bovendien AAC(6')-Ii: geen synergie met tobramycine of amikacine, alleen met gentamicine (mits geen hoog-niveau-resistentie).",
  "gent.list": "In vitro gevoelig, maar Listeria zit intracellulair waar aminoglycosiden slecht komen. Alleen als synergie naast amoxicilline, nooit als monotherapie.",
  "gent.ecoli": "Goed actief; onderdeel van empirische sepsistherapie in combinatie met een β-lactam.",
- "gent.ampc": "Meestal actief. Uitzondering: Serratia maakt een chromosomaal AAC(6')-enzym dat tobramycine en amikacine minder werkzaam maakt; gentamicine blijft daar de keus.",
- "gent.esbl": "Frequente co-resistentie (op hetzelfde plasmide); amikacine vaak nog actief.",
- "gent.salm": "In vitro gevoelig, klinisch niet werkzaam: Salmonella en Shigella overleven in de gastheercel en aminoglycosiden komen daar niet (EUCAST waarschuwt hiervoor).",
- "gent.pseu": "Tobramycine en amikacine zijn de aminoglycosiden voor Pseudomonas. Voor gentamicine geeft EUCAST geen breekpunt meer (IE: onvoldoende bewijs).",
+ "gent.entb": "NethMap 2026: ~2–3% resistent (E. cloacae-complex).",
+ "gent.serr": "Meestal actief. Uitzondering: Serratia maakt een chromosomaal AAC(6')-enzym dat tobramycine en amikacine minder werkzaam maakt; gentamicine blijft daar de keus.",
+ "gent.morg": "Meestal actief. Providencia stuartii (zelfde stam-familie) is vaak minder gevoelig voor gentamicine en tobramycine.",
+ "gent.esbl": "Frequente co-resistentie (op hetzelfde plasmide). Amikacine is vaker nog actief (SWAB).",
+ "gent.cpe": "Wisselend; NDM-stammen dragen vaak een 16S-rRNA-methylase (resistentie tegen alle aminoglycosiden). Altijd testen.",
+ "gent.salm": "In vitro gevoelig, klinisch niet werkzaam: Salmonella overleeft in de gastheercel en aminoglycosiden komen daar niet (EUCAST waarschuwt hiervoor).",
+ "gent.shig": "In vitro gevoelig (~1% resistent), maar Shigella zit in de darmwandcellen waar aminoglycosiden niet komen: klinisch niet werkzaam.",
+ "gent.pseu": "EUCAST geeft voor gentamicine bij Pseudomonas geen breekpunt meer (onvoldoende bewijs, IE). Gebruik tobramycine of amikacine.",
  "gent.steno": "EUCAST: verwacht resistent tegen aminoglycosiden.",
  "gent.anaO": "Aminoglycosiden worden over het cytoplasmamembraan gepompt met energie uit de zuurstofafhankelijke ademhalingsketen. Anaeroben hebben die niet: het middel komt de cel niet in. Functioneel intrinsiek resistent; anaeroben vallen buiten de EUCAST-lijst, daarom − en geen IR.",
  "gent.legi": "In vitro actief, klinisch onwerkzaam: Legionella vermeerdert zich in alveolaire macrofagen en aminoglycosiden komen de cel niet in.",
+ "tobra.mssa": "Alleen in combinatie (synergie), nooit monotherapie.",
+ "tobra.mrsa": "Alleen in combinatie; niet als monotherapie.",
+ "tobra.strep": "Laag-niveau intrinsieke resistentie (beperkte opname). Alleen synergie met een celwandmiddel.",
+ "tobra.virid": "Laag-niveau intrinsiek resistent; alleen synergie bij endocarditis.",
+ "tobra.efc": "Laag-niveau intrinsiek resistent; synergie met amoxicilline mogelijk als er geen hoog-niveau-resistentie (HLAR) is.",
+ "tobra.efm": "E. faecium maakt AAC(6')-Ii: geen synergie met tobramycine of amikacine.",
+ "tobra.list": "In vitro gevoelig, maar Listeria zit intracellulair waar aminoglycosiden slecht komen. Alleen als synergie naast amoxicilline, nooit als monotherapie.",
+ "tobra.ecoli": "NethMap 2026: ~4–7% resistent, vergelijkbaar met gentamicine. In NL onderdeel van SDD/SOD op de IC.",
+ "tobra.serr": "Serratia maakt chromosomaal AAC(6')-Ic, dat tobramycine en amikacine minder werkzaam maakt. Gentamicine heeft de voorkeur.",
+ "tobra.esbl": "Co-resistentie is frequent; amikacine is vaker actief.",
+ "tobra.cpe": "Wisselend; NDM-stammen dragen vaak een 16S-rRNA-methylase (resistentie tegen alle aminoglycosiden). Altijd testen.",
+ "tobra.salm": "In vitro gevoelig, klinisch niet werkzaam: Salmonella overleeft in de gastheercel en aminoglycosiden komen daar niet (EUCAST waarschuwt hiervoor).",
+ "tobra.shig": "In vitro gevoelig (~1% resistent), maar Shigella zit in de darmwandcellen waar aminoglycosiden niet komen: klinisch niet werkzaam.",
+ "tobra.pseu": "Het aminoglycoside van keus voor Pseudomonas (NethMap 2026: ~1–2% resistent). SWAB: goed alternatief bij UWI door carbapenem-resistente Pseudomonas.",
+ "tobra.steno": "EUCAST: verwacht resistent tegen aminoglycosiden.",
+ "tobra.anaO": "Aminoglycosiden worden over het cytoplasmamembraan gepompt met energie uit de zuurstofafhankelijke ademhalingsketen. Anaeroben hebben die niet: het middel komt de cel niet in. Functioneel intrinsiek resistent; anaeroben vallen buiten de EUCAST-lijst, daarom − en geen IR.",
+ "tobra.legi": "In vitro actief, klinisch onwerkzaam: Legionella vermeerdert zich in alveolaire macrofagen en aminoglycosiden komen de cel niet in.",
+ "amik.strep": "Laag-niveau intrinsieke resistentie (beperkte opname). Alleen synergie met een celwandmiddel.",
+ "amik.virid": "Laag-niveau intrinsiek resistent; alleen synergie bij endocarditis.",
+ "amik.efc": "Laag-niveau intrinsiek resistent; synergie met amoxicilline mogelijk als er geen hoog-niveau-resistentie (HLAR) is.",
+ "amik.efm": "E. faecium maakt AAC(6')-Ii: geen synergie met amikacine.",
+ "amik.serr": "Chromosomaal AAC(6')-Ic van Serratia vermindert de werking van amikacine.",
+ "amik.esbl": "Amikacine is bestand tegen de meeste aminoglycoside-modificerende enzymen en is bij ESBL vaker actief dan gentamicine of tobramycine (SWAB). Bij voorkeur niet als langdurige monotherapie (toxiciteit).",
+ "amik.cpe": "Vaak nog actief, maar NDM-stammen dragen geregeld een 16S-rRNA-methylase dat alle aminoglycosiden uitschakelt. SWAB noemt amikacine een optie bij ESBL, CRE, CRPA en CRAB.",
+ "amik.salm": "In vitro gevoelig, klinisch niet werkzaam: Salmonella overleeft in de gastheercel en aminoglycosiden komen daar niet (EUCAST waarschuwt hiervoor).",
+ "amik.shig": "In vitro gevoelig (~1% resistent), maar Shigella zit in de darmwandcellen waar aminoglycosiden niet komen: klinisch niet werkzaam.",
+ "amik.pseu": "Actief; vooral bij resistentie tegen tobramycine.",
+ "amik.acin": "Vaak het meest actieve aminoglycoside bij multiresistente Acinetobacter.",
+ "amik.steno": "EUCAST: verwacht resistent tegen aminoglycosiden.",
+ "amik.anaO": "Aminoglycosiden worden over het cytoplasmamembraan gepompt met energie uit de zuurstofafhankelijke ademhalingsketen. Anaeroben hebben die niet: het middel komt de cel niet in. Functioneel intrinsiek resistent; anaeroben vallen buiten de EUCAST-lijst, daarom − en geen IR.",
+ "amik.legi": "In vitro actief, klinisch onwerkzaam: Legionella vermeerdert zich in alveolaire macrofagen en aminoglycosiden komen de cel niet in.",
  "cipro.mssa": "Matige activiteit en snelle resistentieontwikkeling; alleen in combinatie (bv. met rifampicine).",
  "cipro.mrsa": "Resistentie frequent; alleen op geleide van de gevoeligheidsbepaling en in combinatie.",
  "cipro.pneu": "Zwakke activiteit tegen pneumokokken: niet voor CAP.",
  "cipro.virid": "Zwakke activiteit; viridans-bacteriëmie bij neutropene patiënten onder chinolonprofylaxe.",
  "cipro.efc": "EUCAST geeft alleen een breekpunt voor ongecompliceerde UWI.",
  "cipro.efm": "EUCAST geeft alleen een breekpunt voor ongecompliceerde UWI.",
- "cipro.ecoli": "NethMap 2025: ~10% (huisarts), ~15% (polikliniek), ~23% (urologie) resistent.",
+ "cipro.ecoli": "NethMap 2026: ~10% (huisarts), ~16% (polikliniek) tot ~22% (urologie) resistent.",
+ "cipro.entb": "NethMap 2026: ~3–4% resistent bij het E. cloacae-complex.",
  "cipro.esbl": "Meerderheid co-resistent (qnr, aac(6')-Ib-cr op hetzelfde plasmide, plus gyrA-mutaties in de succesvolle ESBL-klonen). Bij bewezen gevoeligheid bruikbaar.",
- "cipro.salm": "NethMap 2025: ~23% ciprofloxacine-resistent (S. Enteritidis ~31%, S. Typhimurium <10%), vaker na reizen naar (Zuid-)Azië. Ceftriaxon of azitromycine als alternatief.",
- "cipro.pseu": "Chinolonen zijn de enige orale klasse tegen Pseudomonas; ciprofloxacine is het meest actief. NethMap 2025: ~8% (huisarts), ~9% (kliniek), ~13% (urologie) resistent. Resistentie ontstaat snel tijdens therapie (gyrA-mutaties, efflux).",
+ "cipro.cpe": "Co-resistentie is frequent; alleen bij aangetoonde gevoeligheid.",
+ "cipro.salm": "NethMap 2026: ~32% ciprofloxacine-resistent (S. Enteritidis ~49%, S. Typhimurium ~12%), vaker na reizen. SWAB 2023: empirisch azitromycine (oraal) of ceftriaxon (IV); ciprofloxacine alleen bij aangetoonde gevoeligheid.",
+ "cipro.shig": "NethMap 2026: ~37% resistent (MSM ~59%). SWAB 2023: alleen bij aangetoonde gevoeligheid.",
+ "cipro.pseu": "Chinolonen zijn de enige orale klasse tegen Pseudomonas; ciprofloxacine is het meest actief. NethMap 2026: ~8% (huisarts), ~9% (kliniek), ~12% (urologie) resistent. Resistentie ontstaat snel tijdens therapie (gyrA-mutaties, efflux).",
  "cipro.steno": "EUCAST-noot: fluorochinolonen zijn in combinatie gebruikt, maar er is geen klinisch breekpunt.",
- "cipro.gono": "NethMap 2025: ~59% resistent (gyrA/parC-mutaties). Alleen bij bewezen gevoeligheid.",
+ "cipro.morax": "NethMap 2026: ~2–5% resistent.",
+ "cipro.gono": "NethMap 2026: ~60% resistent (gyrA/parC-mutaties). Alleen bij bewezen gevoeligheid.",
  "cipro.meni": "Gebruikt als eenmalige profylaxe voor contacten.",
+ "cipro.campy": "NethMap 2026: ~69% resistent (C. coli ~81%), stijgend, vooral na reizen. Niet gebruiken zonder gevoeligheidsbepaling (SWAB 2023).",
+ "cipro.cdif": "Fluorochinolonen zijn een risicofactor voor CDI (vooral bij de epidemische ribotypen, zoals 027).",
  "cipro.legi": "Actief: chinolonen stapelen in macrofagen, waar Legionella zit. Levofloxacine of moxifloxacine heeft de voorkeur.",
  "levo.mrsa": "Resistentie frequent; alleen op geleide van de gevoeligheidsbepaling.",
  "levo.pneu": "\"Respiratoir chinolon\" met goede pneumokokactiviteit.",
@@ -612,54 +801,98 @@ const NOTES = {
  "levo.legi": "Eerste keus bij ernstige Legionella-pneumonie (naast azitromycine).",
  "moxi.mrsa": "Resistentie frequent; alleen op geleide van de gevoeligheidsbepaling.",
  "moxi.ecoli": "Lage urinespiegels: niet voor urineweginfecties.",
- "moxi.prot": "EUCAST sluit Proteus, Morganella en Providencia uit van de moxifloxacine-breekpunten; bovendien te lage urinespiegels voor UWI.",
+ "moxi.prot": "EUCAST geeft voor moxifloxacine geen breekpunt bij Proteus, Morganella en Serratia.",
  "moxi.pseu": "Onvoldoende actief tegen Pseudomonas.",
  "moxi.acin": "EUCAST: '–' (testen niet aanbevolen).",
  "moxi.anaO": "Enige activiteit tegen mondanaeroben, maar wisselend en zonder EUCAST-breekpunt. Niet als enige anaerobe dekking gebruiken.",
  "moxi.bfrag": "Wisselend en met toenemende resistentie; geen EUCAST-breekpunt voor anaeroben. Niet op vertrouwen als anaerobe dekking onder het diafragma.",
- "azi.mssa": "NethMap 2025: erytromycine-resistentie ~15% (huisarts) tot ~19% (polikliniek), meestal door erm (kruisresistentie met clindamycine).",
+ "azi.mssa": "NethMap 2026: erytromycine-resistentie ~15% (huisarts) tot ~20% (polikliniek en kliniek), meestal door erm (kruisresistentie met clindamycine).",
  "azi.mrsa": "Resistentie frequent; alleen op geleide van de gevoeligheidsbepaling.",
- "azi.strep": "NethMap 2025: erytromycine-resistentie ~9–10% bij groep A en ~22–24% bij groep B (erm of mef-efflux). Niet als eerste keus; penicilline is altijd actief.",
- "azi.pneu": "NethMap 2025: ~9% (ziekenhuis) tot ~17% (huisarts) macrolide-resistent (erm-methylering of mef-efflux). Niet als monotherapie bij ernstige CAP.",
+ "azi.strep": "NethMap 2026: erytromycine-resistentie ~12–14% bij groep A (stijgend) en ~22–25% bij groep B (erm of mef-efflux). Niet als eerste keus; penicilline is altijd actief.",
+ "azi.pneu": "NethMap 2026: ~9% (ziekenhuis) tot ~11% (huisarts) erytromycine-resistent (erm-methylering of mef-efflux). Niet als monotherapie bij ernstige CAP.",
  "azi.efc": "EUCAST: enterokokken zijn verwacht resistent tegen macroliden.",
  "azi.efm": "EUCAST: enterokokken zijn verwacht resistent tegen macroliden.",
  "azi.list": "EUCAST heeft een erytromycinebreekpunt voor Listeria (niet bij meningitis); geen eerste keus.",
  "azi.ecoli": "Enterobacterales zijn intrinsiek resistent (buitenmembraan + efflux). Uitzondering: azitromycine bij Salmonella, Shigella en Campylobacter.",
- "azi.salm": "Uitzondering op de verwachte macrolide-resistentie van Enterobacterales: azitromycine stapelt intracellulair, precies waar Salmonella en Shigella zitten. EUCAST noemt het gebruik bij buiktyfus en Shigella. Ook optie bij Campylobacter.",
- "azi.hinf": "Matige activiteit (azitromycine beter dan claritromycine).",
- "azi.gono": "NethMap 2025: ~22% resistent in 2024 (in 2023 nog ~31%). Niet als monotherapie; ceftriaxon is eerste keus.",
+ "azi.salm": "Uitzondering op de verwachte macrolide-resistentie van Enterobacterales: azitromycine stapelt intracellulair, precies waar Salmonella zit. SWAB 2023: eerste keus bij een ernstige infectie als orale behandeling mogelijk is.",
+ "azi.shig": "SWAB 2023: eerste keus als een Shigella-infectie (onbekende gevoeligheid) behandeld moet worden en orale therapie kan. Bij MSM-gerelateerde stammen komt azitromycine-resistentie internationaal veel voor: kweek en gevoeligheidsbepaling.",
+ "azi.hinf": "Matige activiteit (azitromycine beter dan claritromycine). EUCAST: onvoldoende bewijs (IE) voor een breekpunt.",
+ "azi.morax": "NethMap 2026: erytromycine-resistentie ~5–7%.",
+ "azi.gono": "NethMap 2026: ~22% resistent (2023 nog ~31%). Niet als monotherapie; ceftriaxon is eerste keus.",
+ "azi.campy": "Middel van keus als behandeling nodig is (SWAB 2023). NethMap 2026: erytromycine-resistentie ~1% bij C. jejuni en ~21% bij C. coli.",
  "azi.atyp": "Stapelt in cellen en remt het ribosoom, dus ook werkzaam zonder celwand. Bij Chlamydia trachomatis is doxycycline eerste keus en azitromycine het alternatief (NHG). Macrolide-resistentie bij Mycoplasma genitalium is frequent.",
  "azi.legi": "Eerste keus (naast levofloxacine) dankzij hoge intracellulaire concentraties.",
- "clinda.mssa": "NethMap 2025: ~14% (huisarts) tot ~18% (ziekenhuis) resistent inclusief induceerbare resistentie; zonder induceerbare resistentie slechts ~2–3%. Bij erytromycine-resistente stammen kan erm-gemedieerde MLSB-resistentie pas tijdens therapie tot uiting komen: D-test.",
+ "clari.mssa": "NethMap 2026: erytromycine-resistentie ~15% (huisarts) tot ~20% (polikliniek en kliniek), meestal door erm (kruisresistentie met clindamycine).",
+ "clari.mrsa": "Resistentie frequent; alleen op geleide van de gevoeligheidsbepaling.",
+ "clari.strep": "NethMap 2026: erytromycine-resistentie ~12–14% bij groep A (stijgend) en ~22–25% bij groep B (erm of mef-efflux). Niet als eerste keus; penicilline is altijd actief.",
+ "clari.pneu": "NethMap 2026: ~9% (ziekenhuis) tot ~11% (huisarts) erytromycine-resistent (erm-methylering of mef-efflux). Niet als monotherapie bij ernstige CAP.",
+ "clari.efc": "EUCAST: enterokokken zijn verwacht resistent tegen macroliden.",
+ "clari.efm": "EUCAST: enterokokken zijn verwacht resistent tegen macroliden.",
+ "clari.ecoli": "Enterobacterales zijn intrinsiek resistent (buitenmembraan + efflux). Alleen azitromycine heeft een uitzonderingspositie bij Salmonella, Shigella en Campylobacter.",
+ "clari.hinf": "Claritromycine is minder actief tegen H. influenzae dan azitromycine; EUCAST: IE.",
+ "clari.gono": "NethMap 2026: ~22% resistent (2023 nog ~31%). Niet als monotherapie; ceftriaxon is eerste keus.",
+ "clari.campy": "Werkzaam (net als erytromycine), maar azitromycine is het voorkeursmiddel (SWAB 2023).",
+ "clari.atyp": "Actief tegen Mycoplasma en Chlamydophila pneumoniae. Claritromycine is ook onderdeel van H. pylori- en MAC-therapie. Sterke CYP3A4-remmer: let op interacties.",
+ "clari.legi": "Alternatief voor azitromycine; azitromycine en levofloxacine hebben de voorkeur (SWAB/NVALT 2024).",
+ "clinda.mssa": "NethMap 2026: ~14% (huisarts) tot ~18–19% (ziekenhuis) resistent inclusief induceerbare resistentie; zonder induceerbare resistentie slechts ~2–3%. Bij erytromycine-resistente stammen kan erm-gemedieerde MLSB-resistentie pas tijdens therapie tot uiting komen: D-test.",
  "clinda.mrsa": "Veel CA-MRSA gevoelig; afhankelijk van de stam.",
- "clinda.strep": "NethMap 2025: clindamycine-resistentie (incl. induceerbaar) ~6% bij groep A, ~17–19% bij groep B en ~14% bij groep C/G. Mechanisme: erm-methylering van het ribosoom (MLSB), dus samen met macrolide-resistentie. Remt wel de toxineproductie: toevoegen bij necrotiserende fasciitis of toxisch-shocksyndroom, naast penicilline.",
+ "clinda.strep": "NethMap 2026 (kliniek, incl. induceerbaar): ~10% bij groep A, ~18% bij groep B en ~12% bij groep C/G. Mechanisme: erm-methylering van het ribosoom (MLSB), dus samen met macrolide-resistentie. Remt wel de toxineproductie: toevoegen bij necrotiserende fasciitis of toxisch-shocksyndroom, naast penicilline.",
  "clinda.efc": "Intrinsiek resistent (lsa(A)-gen).",
  "clinda.hinf": "EUCAST: H. influenzae verwacht resistent tegen clindamycine.",
  "clinda.gono": "EUCAST: Neisseria verwacht resistent tegen clindamycine.",
  "clinda.meni": "EUCAST: Neisseria verwacht resistent tegen clindamycine.",
- "clinda.anaO": "Meestal actief, maar niet meer vanzelfsprekend. NethMap 2025: ~23% resistent bij Prevotella en nog veel hoger bij Finegoldia magna en Peptoniphilus (65–72%); Fusobacterium blijft gevoelig.",
- "clinda.bfrag": "Hoge resistentie bij de B. fragilis-groep (NethMap 2025: ~16% in ziekenhuisisolaten, ~33% in de anaerobensurveillance); niet meer empirisch gebruiken voor onder het diafragma.",
+ "clinda.anaO": "Meestal actief, maar niet meer vanzelfsprekend. NethMap 2026: ~30% resistent bij Prevotella, ~25% bij Porphyromonas en nog hoger bij Finegoldia magna (~57%) en Peptoniphilus (~46%); Fusobacterium blijft gevoelig.",
+ "clinda.bfrag": "Hoge resistentie bij de B. fragilis-groep (NethMap 2026: ~14–16% in ziekenhuisisolaten, ~40% in de anaerobensurveillance); niet empirisch gebruiken onder het diafragma.",
+ "clinda.cdif": "Clindamycine is een van de sterkste risicofactoren voor CDI: het verstoort de darmflora en C. difficile is meestal resistent.",
  "doxy.mrsa": "Veel CA-MRSA gevoelig.",
- "doxy.strep": "Tetracycline-resistentie is frequent. NethMap 2025: ~25% bij groep A, ~75% bij groep B en ~36% bij groep C/G (ribosomale bescherming, tet(M)).",
- "doxy.pneu": "NethMap 2025: ~10% (ziekenhuis) tot ~13% (huisarts) resistent, door ribosomale bescherming (tet(M)). Bruikbaar bij milde luchtweginfecties, niet bij ernstige pneumokokkenpneumonie.",
+ "doxy.strep": "Tetracycline-resistentie is frequent. NethMap 2026: ~26–36% bij groep A, ~74–78% bij groep B en ~24–28% bij groep C/G (ribosomale bescherming, tet(M)).",
+ "doxy.pneu": "NethMap 2026: ~8% (ziekenhuis) tot ~9% (huisarts) resistent, door ribosomale bescherming (tet(M)). Bruikbaar bij milde luchtweginfecties (NHG), niet bij ernstige pneumokokkenpneumonie.",
  "doxy.virid": "EUCAST: '–' (testen niet aanbevolen) bij viridans-streptokokken.",
  "doxy.ecoli": "EUCAST: '–' voor tetracyclines bij Enterobacterales (testen niet aanbevolen).",
  "doxy.kleb": "EUCAST: '–' voor tetracyclines bij Enterobacterales.",
  "doxy.prot": "Proteus is intrinsiek resistent tegen tetracyclines (en tigecycline).",
- "doxy.ampc": "EUCAST: '–' voor tetracyclines bij Enterobacterales; Morganella is bovendien verwacht resistent.",
+ "doxy.entb": "EUCAST: '–' voor tetracyclines bij Enterobacterales.",
+ "doxy.cfreu": "EUCAST: '–' voor tetracyclines bij Enterobacterales.",
+ "doxy.serr": "EUCAST: '–' voor tetracyclines bij Enterobacterales.",
+ "doxy.morg": "EUCAST: Morganella en Providencia zijn verwacht resistent tegen tetracyclines en tigecycline.",
  "doxy.salm": "EUCAST: '–' voor tetracyclines bij Enterobacterales.",
  "doxy.acin": "EUCAST v1.2: A. baumannii is verwacht resistent tegen tetracycline/doxycycline (minocycline en tigecycline vallen daarbuiten).",
  "doxy.steno": "Minocycline (tetracycline-familie) is een alternatief.",
- "doxy.hinf": "NethMap 2025: ~2% resistent. Veelgebruikt in de eerste lijn bij luchtweginfecties en COPD-exacerbaties.",
+ "doxy.hinf": "NethMap 2026: ~3% resistent. Veelgebruikt in de eerste lijn bij luchtweginfecties en COPD-exacerbaties.",
+ "doxy.morax": "NethMap 2026: ≤1,4% resistent.",
+ "doxy.campy": "NethMap 2026: ~52% tetracycline-resistent. Geen optie.",
  "doxy.anaO": "Geen EUCAST-breekpunt voor anaeroben.",
  "doxy.atyp": "Lipofiel, dringt de gastheercel in en remt het ribosoom: het doelwit is onafhankelijk van een celwand. Actief tegen Mycoplasma, Chlamydia/Chlamydophila, Coxiella, Rickettsia en Borrelia. Eerste keus bij Chlamydia trachomatis (NHG).",
  "doxy.legi": "Actief, maar niet eerste keus.",
- "vanco.mssa": "Werkt, maar langzamer bactericide en inferieur aan flucloxacilline/cefazoline bij MSSA.",
+ "tige.mrsa": "Actief tegen MRSA en VRE, maar reservemiddel met lage serumspiegels (niet bij bacteriëmie).",
+ "tige.efm": "Actief, ook tegen VRE; reservemiddel.",
+ "tige.ecoli": "Tigecycline is een glycylcycline dat de gebruikelijke tet-effluxpompen omzeilt. Lage serum- en urinespiegels: niet bij bacteriëmie of UWI. SWAB: alleen in combinatietherapie bij CRE of CRAB. EUCAST-breekpunt alleen voor E. coli en C. koseri.",
+ "tige.prot": "EUCAST: Proteus, Morganella en Providencia zijn verwacht resistent tegen tetracyclines en tigecycline (chromosomale efflux).",
+ "tige.cpe": "Een van de weinige middelen die vaak nog werken, maar alleen in combinatie en niet bij bacteriëmie of UWI (SWAB). Bij invasieve infecties met carbapenem-resistente Klebsiella hogere sterfte bij monotherapie.",
+ "tige.pseu": "Pseudomonas pompt tigecycline naar buiten (MexXY-OprM): verwacht resistent.",
+ "tige.acin": "SWAB: minocycline of tigecycline in combinatietherapie bij CRAB. EUCAST: onvoldoende bewijs (IE) voor een breekpunt.",
+ "vanco.mssa": "Werkzaam, maar duidelijk minder snel bactericide dan flucloxacilline of cefazoline: bij MSSA zo snel mogelijk overstappen op een β-lactam.",
  "vanco.cons": "Middel van keus bij lijn- en prothese-infecties met methicilline-resistente CoNS.",
- "vanco.efm": "Middel van keus. VRE in NL <1% (IC ~1,2%; NethMap 2025). Bij vanA/vanB eindigt de bouwsteen op D-Ala-D-Lac in plaats van D-Ala-D-Ala: vancomycine bindt 1000× slechter.",
+ "vanco.efm": "Middel van keus. VRE in NL ~0,7% (licht stijgend; NethMap 2026). Bij vanA/vanB eindigt de bouwsteen op D-Ala-D-Lac in plaats van D-Ala-D-Ala: vancomycine bindt 1000× slechter.",
  "vanco.list": "In vitro actief, klinisch onvoldoende: vancomycine dringt slecht door in de liquor en in cellen, terwijl Listeria intracellulair zit en vaak meningitis geeft. Geen EUCAST-breekpunt.",
  "vanco.ecoli": "Te groot molecuul om de buitenmembraan te passeren: alle Gram-negatieven intrinsiek resistent.",
  "vanco.anaO": "Gram-positieve anaeroben (Clostridium, Peptostreptococcus) gevoelig; Gram-negatieve anaeroben niet. Oraal vancomycine is een behandeling van C. difficile.",
+ "vanco.cdif": "Alleen oraal: het middel wordt nauwelijks opgenomen en bereikt zo hoge concentraties in het colon. IV-vancomycine komt niet in de darm en werkt niet. SWAB 2023: eerste keus bij een eerste, niet-ernstige episode bij een opgenomen patiënt; fidaxomicine bij kwetsbare patiënten of recidiefrisico.",
+ "teico.mssa": "Werkzaam, maar β-lactams (flucloxacilline, cefazoline) werken sneller en beter bij MSSA.",
+ "teico.mrsa": "Alternatief voor vancomycine (lange halfwaardetijd, eenmaal daags, ook IM). Bruikbaar voor OPAT.",
+ "teico.cons": "S. haemolyticus en sommige S. epidermidis zijn vaker teicoplanine-resistent dan vancomycine-resistent: laten testen.",
+ "teico.efm": "Actief. Bij vanB-VRE blijft teicoplanine meestal werkzaam, omdat vanB alleen door vancomycine wordt geïnduceerd; bij vanA niet.",
+ "teico.list": "In vitro actief, klinisch onvoldoende: vancomycine dringt slecht door in de liquor en in cellen, terwijl Listeria intracellulair zit en vaak meningitis geeft. Geen EUCAST-breekpunt.",
+ "teico.ecoli": "Te groot molecuul om de buitenmembraan te passeren: alle Gram-negatieven intrinsiek resistent.",
+ "teico.anaO": "Gram-positieve anaeroben (Clostridium, Peptostreptococcus) gevoelig; Gram-negatieve anaeroben niet. Oraal vancomycine is een behandeling van C. difficile.",
+ "teico.cdif": "Oraal teicoplanine is in NL niet gangbaar; de standaard is oraal vancomycine of fidaxomicine.",
+ "dapto.mssa": "Werkzaam, maar geen plaats naast flucloxacilline of cefazoline.",
+ "dapto.mrsa": "Alternatief voor vancomycine bij MRSA-bacteriëmie en rechtszijdige endocarditis (ESC 2023), vooral bij een hoge vancomycine-MIC of nierfunctiestoornis.",
+ "dapto.cons": "Actief; optie bij prothese- en lijninfecties met methicilline-resistente CoNS.",
+ "dapto.pneu": "In vitro actief, maar daptomycine wordt door surfactant in de longblaasjes geïnactiveerd: nooit bij pneumonie.",
+ "dapto.efc": "EUCAST: onvoldoende bewijs (IE) voor een breekpunt. Hoog gedoseerd gebruikt bij VRE of als amoxicilline niet kan, vaak in combinatie.",
+ "dapto.efm": "Optie bij VRE (hoog gedoseerd, vaak in combinatie). EUCAST: IE.",
+ "dapto.ecoli": "Daptomycine is een groot lipopeptide dat de buitenmembraan van Gram-negatieven niet passeert: geen activiteit.",
  "linez.mrsa": "Goede optie, ook oraal (100% biologische beschikbaarheid) en bij pneumonie.",
  "linez.cons": "Alternatief bij vancomycine-intolerantie.",
  "linez.virid": "EUCAST: onvoldoende bewijs (IE).",
@@ -676,45 +909,76 @@ const NOTES = {
  "cotrim.efc": "In vitro soms gevoelig, in vivo onbetrouwbaar: enterokokken nemen folaat en thymidine uit de omgeving op en omzeilen zo de blokkade. EUCAST noemt de activiteit \"onzeker\" en geeft geen breekpunt. Alleen trimethoprim (niet de combinatie) staat als verwacht resistent in de EUCAST-lijst, daarom hier ⊘ en geen IR.",
  "cotrim.efm": "Zoals bij E. faecalis: enterokokken gebruiken folaat uit de omgeving, waardoor in vitro gevoeligheid het klinisch effect niet voorspelt (EUCAST: activiteit onzeker).",
  "cotrim.list": "Alternatief bij penicilline-allergie; goede liquorpenetratie.",
- "cotrim.ecoli": "NethMap 2025: ~19% (huisarts) tot ~23% (polikliniek) resistent.",
- "cotrim.kleb": "NethMap 2025: ~9% (huisarts) tot ~14% (polikliniek) resistent.",
+ "cotrim.ecoli": "NethMap 2026: ~19% (huisarts) tot ~24% (polikliniek) resistent.",
+ "cotrim.kleb": "NethMap 2026: ~8% (huisarts) tot ~13% (polikliniek) resistent, op de IC ~15%.",
+ "cotrim.entb": "NethMap 2026: ~7% resistent bij het E. cloacae-complex.",
  "cotrim.esbl": "Het ESBL-plasmide draagt vaak ook sul- en dfr-genen: de meerderheid is co-resistent. Bij bewezen gevoeligheid wel een goede (orale) optie, ook voor pyelonefritis (IDSA 2024).",
+ "cotrim.salm": "NethMap 2026: ~4% resistent. Bruikbaar bij een gevoelig geteste stam.",
+ "cotrim.shig": "NethMap 2026: ~55% resistent (S. sonnei ~76%).",
  "cotrim.pseu": "Pseudomonas pompt beide componenten naar buiten (efflux, o.a. MexAB-OprM). EUCAST noemt trimethoprim verwacht resistent en geeft voor cotrimoxazol geen breekpunt, daarom − en geen IR. Let op: wél actief tegen Stenotrophomonas.",
  "cotrim.steno": "Eerste keus bij Stenotrophomonas (EUCAST-breekpunt aanwezig). IDSA (2024) adviseert bij ernstige infectie twee middelen te combineren (cotrimoxazol, minocycline/tigecycline, levofloxacine of cefiderocol).",
+ "cotrim.morax": "NethMap 2026: ~3–5% resistent.",
  "cotrim.legi": "Tweede-lijns optie.",
+ "tmp.cons": "EUCAST: breekpunt alleen voor ongecompliceerde UWI (o.a. S. saprophyticus).",
+ "tmp.efc": "In vitro lijken enterokokken gevoelig, maar ze nemen folaat op uit de omgeving en omzeilen zo de blokkade: klinisch onbetrouwbaar.",
+ "tmp.ecoli": "NethMap 2026: ~22% (huisarts) tot ~27% (polikliniek) resistent. Daarom in de NHG-standaard alleen nog als middel bij een gevoelig geteste stam.",
+ "tmp.kleb": "NethMap 2026: ~17% (huisarts) tot ~21% (polikliniek) resistent.",
+ "tmp.prot": "NethMap 2026: ~26–33% resistent, en EUCAST vindt het klinisch bewijs voor Proteus onvoldoende (geen breekpunt). Niet gebruiken.",
+ "tmp.entb": "EUCAST geeft voor trimethoprim alleen breekpunten voor E. coli en Klebsiella (ongecompliceerde UWI).",
+ "tmp.esbl": "ESBL-stammen zijn vaak co-resistent tegen trimethoprim en cotrimoxazol.",
  "nitrof.cons": "Geldt voor S. saprophyticus (cystitis bij jonge vrouwen): gevoelig, en EUCAST heeft hiervoor een breekpunt (alleen ongecompliceerde UWI). Voor S. epidermidis en andere CoNS is er geen breekpunt en geen indicatie.",
  "nitrof.efc": "Meestal actief bij E. faecalis-cystitis; EUCAST-breekpunt voor ongecompliceerde UWI.",
  "nitrof.efm": "EUCAST geeft alleen voor E. faecalis een breekpunt (ongecompliceerde UWI).",
- "nitrof.ecoli": "NethMap 2025: ≤2% resistent. Eerste keus bij ongecompliceerde cystitis (NHG). Alleen blaasconcentraties: niet bij pyelonefritis of urosepsis.",
+ "nitrof.ecoli": "NethMap 2026: ~2% resistent (huisarts), ~3–4% bij polikliniek en urologie. Eerste keus bij ongecompliceerde cystitis (NHG). Alleen blaasconcentraties: niet bij pyelonefritis of urosepsis.",
  "nitrof.kleb": "Vaker resistent dan E. coli (efflux, minder nitroreductase-activiteit). EUCAST geeft bij Enterobacterales alleen voor E. coli een breekpunt.",
  "nitrof.prot": "Proteus is intrinsiek resistent tegen nitrofurantoïne (EUCAST).",
- "nitrof.ampc": "Wisselend en zonder EUCAST-breekpunt. Serratia, Morganella en Providencia zijn verwacht resistent (EUCAST); Enterobacter is vaak verminderd gevoelig.",
+ "nitrof.entb": "Geen EUCAST-breekpunt (alleen voor E. coli); Enterobacter is vaak verminderd gevoelig. Niet op vertrouwen.",
+ "nitrof.cfreu": "Geen EUCAST-breekpunt (alleen voor E. coli); Enterobacter is vaak verminderd gevoelig. Niet op vertrouwen.",
+ "nitrof.serr": "EUCAST: verwacht resistent (net als Proteus en Providencia).",
+ "nitrof.morg": "EUCAST: verwacht resistent (net als Proteus en Providencia).",
  "nitrof.esbl": "Het ESBL-enzym breekt alleen β-lactams af en raakt nitrofurantoïne niet. Bij ESBL-E. coli daarom meestal nog actief (alleen cystitis; EUCAST-breekpunt alleen voor E. coli). Bij ESBL-Klebsiella niet betrouwbaar. IDSA (2024): voorkeursmiddel bij ESBL-cystitis.",
+ "nitrof.cpe": "Werkt bij cystitis door CPE-E. coli: het carbapenemase raakt nitrofurantoïne niet.",
  "nitrof.pseu": "Pseudomonas is van nature ongevoelig (efflux, weinig nitroreductase-activiteit). EUCAST geeft '–' (testen niet aanbevolen), maar noemt het niet als verwacht resistent fenotype: daarom − en geen IR.",
  "fosfo.cons": "EUCAST raadt gevoeligheidsbepaling af.",
  "fosfo.efc": "EUCAST raadt gevoeligheidsbepaling af.",
  "fosfo.efm": "EUCAST raadt gevoeligheidsbepaling af.",
- "fosfo.ecoli": "NethMap 2025: ≤2% resistent (huisarts). EUCAST-breekpunt (oraal) voor ongecompliceerde UWI. Eenmalige orale gift bij ongecompliceerde cystitis bij vrouwen; tweede keus na nitrofurantoïne (NHG).",
+ "fosfo.ecoli": "NethMap 2026: ~2% resistent (huisarts). EUCAST-breekpunt (oraal) voor ongecompliceerde UWI. Eenmalige orale gift bij ongecompliceerde cystitis bij vrouwen; tweede keus na nitrofurantoïne (NHG).",
  "fosfo.kleb": "EUCAST: oraal breekpunt alleen voor E. coli; voor overige Enterobacterales wordt testen afgeraden.",
  "fosfo.prot": "EUCAST: oraal breekpunt alleen voor E. coli.",
- "fosfo.ampc": "EUCAST: oraal breekpunt alleen voor E. coli.",
+ "fosfo.entb": "EUCAST: oraal breekpunt alleen voor E. coli.",
+ "fosfo.cfreu": "EUCAST: oraal breekpunt alleen voor E. coli.",
+ "fosfo.serr": "EUCAST: oraal breekpunt alleen voor E. coli.",
+ "fosfo.morg": "EUCAST: oraal breekpunt alleen voor E. coli.",
  "fosfo.esbl": "Het ESBL-enzym raakt fosfomycine niet: bij ESBL-E. coli vaak nog actief (cystitis; EUCAST-breekpunt oraal alleen voor E. coli). Bij Klebsiella onbetrouwbaar (chromosomaal fosA). IV-fosfomycine alleen in combinatietherapie.",
+ "fosfo.cpe": "Oraal bij cystitis door E. coli; IV alleen in combinatietherapie (SWAB).",
  "fosfo.pseu": "Oraal onvoldoende; IV soms als onderdeel van combinatietherapie.",
  "metro.mssa": "Metronidazol is een prodrug die alleen bij een laag redoxpotentiaal (anaeroben) wordt gereduceerd tot het actieve radicaal. Aerobe bacteriën activeren het niet: functioneel intrinsiek resistent. Staat niet in de EUCAST-lijst, daarom − en geen IR.",
  "metro.ecoli": "Aerobe en facultatief anaerobe bacteriën reduceren metronidazol niet tot het actieve radicaal: functioneel intrinsiek resistent (niet als EUCAST-fenotype vermeld).",
- "metro.anaO": "Anaeroben reduceren de prodrug tot het actieve radicaal; resistentie bij Prevotella ~3–4% en bij Veillonella ~13% (NethMap 2025). Let op: Actinomyces en Cutibacterium (Gram-positieve staven) zijn resistent.",
- "metro.bfrag": "Vrijwel altijd gevoelig: NethMap 2025 meldt ~1% resistentie bij Bacteroides (nim-genen). Anaeroben reduceren de prodrug tot het actieve radicaal. Ook actief tegen C. difficile (niet meer eerste keus).",
+ "metro.anaO": "Anaeroben reduceren de prodrug tot het actieve radicaal; resistentie bij Prevotella ~1% en bij Veillonella ~8% (NethMap 2026). Let op: Actinomyces en Cutibacterium (Gram-positieve staven) zijn resistent.",
+ "metro.bfrag": "Vrijwel altijd gevoelig: NethMap 2026 meldt ~1% resistentie bij Bacteroides in de anaerobensurveillance (nim-genen). Anaeroben reduceren de prodrug tot het actieve radicaal.",
+ "metro.cdif": "SWAB 2023: alleen bij een eerste, niet-ernstige episode bij een niet-kwetsbare patiënt die thuis is. Minder kans op genezing dan oraal vancomycine. Geen resistentie gevonden (NethMap 2026).",
  "colist.ecoli": "Vrijwel altijd gevoelig, maar reservemiddel (nefrotoxisch). EUCAST geeft breekpunten tussen haakjes: alleen als er weinig alternatieven zijn, bij voorkeur in combinatie. Verworven resistentie via plasmide (mcr) of mutaties in lipide A-modificatie. In NL onderdeel van SDD/SOD op de IC.",
  "colist.kleb": "EUCAST: breekpunten tussen haakjes (reservemiddel, bij voorkeur in combinatie).",
  "colist.prot": "Proteus, Morganella, Providencia en Serratia zijn intrinsiek resistent (gemodificeerd lipide A).",
- "colist.ampc": "Serratia en Morganella intrinsiek resistent; Enterobacter soms heteroresistent.",
+ "colist.entb": "Enterobacter is soms heteroresistent; reservemiddel, alleen in overleg.",
+ "colist.serr": "Serratia, Morganella en Providencia zijn intrinsiek resistent (gemodificeerd lipide A).",
+ "colist.morg": "Serratia, Morganella en Providencia zijn intrinsiek resistent (gemodificeerd lipide A).",
  "colist.esbl": "Reservemiddel bij multiresistente Gram-negatieven, in overleg. EUCAST: breekpunten tussen haakjes. IDSA (2024) raadt polymyxinen af als er een werkzaam β-lactam is.",
+ "colist.cpe": "Een van de laatste opties, maar nefrotoxisch en met onvoorspelbare spiegels. SWAB: de nieuwe β-lactam/β-lactamaseremmers hebben de voorkeur; colistine alleen in combinatie.",
  "colist.pseu": "EUCAST: breekpunten tussen haakjes; reservemiddel.",
  "colist.acin": "Reservemiddel bij carbapenem-resistente Acinetobacter. EUCAST geeft breekpunten tussen haakjes: alleen als er weinig alternatieven zijn, in combinatie. IDSA (2024) geeft bij CRAB de voorkeur aan een sulbactam-bevattend schema.",
  "colist.hinf": "EUCAST: '–' (testen niet aanbevolen).",
  "colist.gono": "Neisseria is resistent tegen colistine; niet als EUCAST-fenotype vermeld.",
  "colist.meni": "Neisseria heeft een afwijkend lipide A (met fosfo-ethanolamine) waar colistine slecht aan bindt. Daarom zit colistine in selectieve kweekmedia voor Neisseria. Niet als EUCAST-fenotype vermeld.",
- "colist.atyp": "Colistine bindt aan lipide A in de buitenmembraan. Mycoplasma heeft geen buitenmembraan met LPS, en Chlamydia zit in de gastheercel waar colistine niet komt. Niet in de EUCAST-fenotypelijst, daarom − en geen IR."
+ "colist.atyp": "Colistine bindt aan lipide A in de buitenmembraan. Mycoplasma heeft geen buitenmembraan met LPS, en Chlamydia zit in de gastheercel waar colistine niet komt. Niet in de EUCAST-fenotypelijst, daarom − en geen IR.",
+ "rifam.mssa": "Zeer actief (NethMap 2026: ~0,1–0,4% resistent), maar bij monotherapie ontstaat binnen dagen resistentie door één puntmutatie in rpoB. Alleen in combinatie, vooral bij biofilm: prothese-infecties met een behouden prothese (SWAB-richtlijn prothese-infecties) en kunstklependocarditis (ESC 2023).",
+ "rifam.mrsa": "Alleen in combinatie (biofilm, prothese). Ook gebruikt bij MRSA-dekolonisatie in combinatie met een tweede middel (SWAB-richtlijn MRSA-dragers).",
+ "rifam.cons": "Kern van de behandeling van CoNS-prothese-infecties met behouden prothese, altijd in combinatie.",
+ "rifam.strep": "Actief in vitro, maar geen klinische plaats bij streptokokken.",
+ "rifam.pneu": "Actief in vitro; geen standaardplaats in NL.",
+ "rifam.ecoli": "EUCAST: Enterobacterales zijn verwacht resistent (de buitenmembraan houdt rifampicine tegen).",
+ "rifam.hinf": "Alleen voor profylaxe (H. influenzae type b).",
+ "rifam.meni": "Alleen voor profylaxe bij contacten van een patiënt met meningokokkenziekte (EUCAST-breekpunt alleen voor profylaxe); niet voor behandeling."
 };
 
 const LABELS = {S:'Doorgaans actief', V:'Wisselend / situatieafhankelijk', R:'Niet betrouwbaar', K:'In vitro actief, klinisch ongeschikt', I:'Verwacht resistent (EUCAST, intrinsiek)', N:'Niet van toepassing'};
@@ -722,24 +986,45 @@ const SYM = {S:'+', V:'±', R:'−', K:'⊘', I:'IR', N:'·'};
 /* ===== Eerste keus, rijtoelichtingen en automatische uitleg per cel ===== */
 // Gebruikelijke eerste keus bij gerichte therapie in NL (verwekker bekend en gevoelig). Bewust alleen waar dit eenduidig is.
 const FIRST = {mssa:['fluclox'], mrsa:['vanco'], cons:['vanco'], strep:['penG'], pneu:['penG','amox'], virid:['penG'], efc:['amox'], efm:['vanco'], list:['amox'],
-  esbl:['mero'], steno:['cotrim'], gono:['ceftri'], meni:['ceftri','penG'], bfrag:['metro'], atyp:['doxy','azi'], legi:['levo']};
+  esbl:['mero'], salm:['azi'], shig:['azi'], steno:['cotrim'], morax:['amoxclav'], gono:['ceftri'], meni:['ceftri','penG'], campy:['azi'], bfrag:['metro'], cdif:['vanco'], atyp:['doxy','azi'], legi:['levo']};
 const isFirst = (abxId, orgId) => (FIRST[orgId] || []).includes(abxId);
 // Verschillen binnen samengevoegde rijen
 const ROWNOTES = {
- penG:'Benzylpenicilline is de IV-vorm, feneticilline de orale (zuurbestendige) vorm voor milde streptokokkeninfecties. Hetzelfde spectrum; feneticilline bereikt lagere spiegels en is niet geschikt voor ernstige infecties.',
- ceftri:'Ceftriaxon en cefotaxim hebben hetzelfde spectrum. Ceftriaxon: eenmaal daags dankzij hoge eiwitbinding, deels via de gal uitgescheiden. Cefotaxim: vaker doseren, renale klaring; gebruikt bij neonaten en in SDD.',
- mero:'Meropenem en imipenem zijn grotendeels gelijk. Verschillen: imipenem is iets actiever tegen E. faecalis en Gram-positieven, minder tegen Proteus/Morganella, en verlaagt de insultdrempel (niet bij meningitis). Bij Pseudomonas treft verlies van porine OprD vooral imipenem.',
- gent:'Gentamicine: standaard bij sepsis en voor synergie bij Gram-positieven. Tobramycine: actiever tegen Pseudomonas. Amikacine: bestand tegen de meeste modificerende enzymen, vaak nog actief bij ESBL-stammen. Voor gentamicine bij Pseudomonas geeft EUCAST geen breekpunt meer. Serratia: tobramycine en amikacine minder werkzaam.',
- azi:'Azitromycine: lange halfwaardetijd, hoge intracellulaire spiegels, beter tegen H. influenzae; ook bij Salmonella/Shigella/Campylobacter. Claritromycine: onderdeel van H. pylori- en MAC-therapie, sterke CYP3A4-remmer (interacties).',
+ penG:'De IV-vorm van penicilline: voor ernstige streptokokken-, pneumokokken- en meningokokkeninfecties en endocarditis.',
+ phe:'Feneticilline is de orale, zuurbestendige penicilline in NL. Hetzelfde spectrum als benzylpenicilline, maar veel lagere spiegels: alleen voor milde streptokokkeninfecties (bijv. faryngitis, erysipelas).',
+ temo:'Temocilline (6-α-methoxy-ticarcilline) is bestand tegen ESBL en AmpC en heeft een smal, puur Gram-negatief spectrum (geen Pseudomonas, geen anaeroben). In NL niet geregistreerd: alleen via een importvergunning (SWAB, update januari 2025).',
+ ceftri:'Ceftriaxon: eenmaal daags dankzij hoge eiwitbinding, deels via de gal uitgescheiden (biliaire pseudolithiasis). Eerste keus bij gonorroe en meningitis.',
+ cotax:'Hetzelfde spectrum als ceftriaxon, maar vaker doseren en renale klaring. Gebruikt bij neonaten (geen verdringing van bilirubine) en kortdurend IV als onderdeel van SDD op de IC.',
+ ceftar:'5e generatie cefalosporine die ook PBP2a bindt: actief tegen MRSA. Tegen Gram-negatieven vergelijkbaar met ceftriaxon (dus niet tegen ESBL, AmpC of Pseudomonas). Reservemiddel.',
+ cza:'Reservemiddel voor carbapenem-resistente Gram-negatieven met KPC of OXA-48. Werkt niet tegen MBL (NDM, VIM). + betekent hier "werkt", niet "gebruik dit": bij gevoelige stammen is een smaller middel de keus (SWAB).',
+ czt:'Reservemiddel, vooral voor multiresistente Pseudomonas. Werkt niet tegen carbapenemasen en mist anaerobe dekking. SWAB: bij ESBL alleen als smallere middelen niet kunnen.',
+ fdc:'Siderofoor-cefalosporine: komt via ijzertransporters de bacterie binnen en is stabiel tegen alle carbapenemasen. Voor CRE met MBL, carbapenem-resistente Pseudomonas en (als laatste optie) Acinetobacter. Reservemiddel; altijd in overleg.',
+ mero:'Meropenem is het standaardcarbapenem in NL; ook geschikt bij meningitis (goede liquorpenetratie, weinig insulten).',
+ imi:'Imipenem wordt altijd met cilastatine gegeven (remt afbraak in de nier). Verschillen met meropenem: iets actiever tegen E. faecalis, minder tegen Proteus/Morganella/Providencia, sneller resistentie bij Pseudomonas (OprD-verlies) en een lagere insultdrempel (niet bij meningitis).',
+ mev:'Vaborbactam (boronzuur-remmer) remt KPC en AmpC, niet OXA-48 of MBL. Alleen zinvol bij KPC, dat in NL zeldzaam is. Geregistreerd maar niet in de handel: import via de IGJ.',
+ imr:'Relebactam (diazabicyclooctaan, zoals avibactam) remt klasse A (KPC) en C (AmpC), niet OXA-48 of MBL. Ook optie bij carbapenem-resistente Pseudomonas zonder MBL.',
+ aztreo:'Aztreonam als losse IV-vorm is in NL niet geregistreerd (wel via de SWAB-RIVM-route voor de combinatie met ceftazidim-avibactam); de inhalatievorm wel. Geen kruisallergie met penicillines.',
+ aza:'Combinatie die vrijwel alle carbapenemasetypen dekt: aztreonam is stabiel tegen MBL en avibactam beschermt het tegen ESBL, AmpC, KPC en OXA-48. Sinds 2024 beschikbaar in NL; SWAB reserveert het voor CPE en carbapenemase-producerende Pseudomonas.',
+ gent:'Standaard bij empirische sepsistherapie (kortdurend, naast een β-lactam) en voor synergie bij Gram-positieven. Voor Pseudomonas geeft EUCAST geen breekpunt meer.',
+ tobra:'Het meest actieve aminoglycoside tegen Pseudomonas; ook onderdeel van SDD/SOD op de IC. Serratia en E. faecium hebben enzymen (AAC(6\')) die tobramycine minder werkzaam maken.',
+ amik:'Bestand tegen de meeste aminoglycoside-modificerende enzymen: vaak nog actief bij ESBL, CRE en multiresistente Pseudomonas of Acinetobacter (SWAB). Niet tegen 16S-rRNA-methylasen (vaak samen met NDM).',
+ azi:'Lange halfwaardetijd, hoge intracellulaire spiegels, beter tegen H. influenzae. Uitzonderingspositie bij Salmonella, Shigella en Campylobacter (SWAB 2023).',
+ clari:'Vergelijkbaar spectrum als azitromycine, maar zwakker tegen H. influenzae. Onderdeel van H. pylori- en MAC-therapie. Sterke CYP3A4-remmer: veel interacties.',
+ tige:'Glycylcycline: omzeilt de gebruikelijke tetracycline-effluxpompen. Zeer breed (ook MRSA, VRE, ESBL, CPE en Acinetobacter), maar lage serum- en urinespiegels en geen activiteit tegen Pseudomonas en Proteeae. SWAB: alleen in combinatie bij CRE of CRAB.',
+ teico:'Glycopeptide zoals vancomycine, met een lange halfwaardetijd (eenmaal daags, ook IM): handig voor OPAT. Bij vanB-VRE vaak nog actief.',
+ dapto:'Lipopeptide dat calciumafhankelijk in het membraan van Gram-positieven gaat zitten en het depolariseert. Snel bactericide. Wordt door surfactant geïnactiveerd: nooit bij pneumonie.',
+ tmp:'Trimethoprim alleen (zonder sulfamethoxazol). Bij E. coli ~22–27% resistent (NethMap 2026), daarom bij cystitis alleen bij een gevoelig geteste stam (NHG).',
  fosfo:'Deze rij gaat over orale fosfomycine (eenmalige gift bij cystitis). Intraveneuze fosfomycine bereikt wel weefselspiegels, maar wordt alleen in combinatietherapie gebruikt en vraagt overleg.',
  colist:'Reservemiddel: ± betekent hier niet dat resistentie vaak voorkomt, maar dat colistine alleen wordt ingezet als er geen veiliger alternatief is.',
- cza:'Reservemiddel voor carbapenem-resistente Gram-negatieven (KPC, OXA-48). + betekent hier "werkt", niet "gebruik dit": bij gevoelige stammen is een smaller middel de keus.'
+ rifam:'Altijd in combinatie: bij monotherapie ontstaat binnen dagen resistentie (één mutatie in rpoB). Doordringt biofilm: kern van de behandeling van prothese-infecties met stafylokokken. Sterke CYP3A4-inductor (veel interacties); kleurt urine en tranen oranje.'
 };
 const ORG_KIND = {mssa:'gp', mrsa:'gp', cons:'gp', strep:'gp', pneu:'gp', virid:'gp', efc:'ent', efm:'ent', list:'gp',
-  ecoli:'eb', kleb:'eb', prot:'eb', ampc:'eb', esbl:'eb', salm:'eb', pseu:'nf', acin:'nf', steno:'nf', hinf:'gn', gono:'gn', meni:'gn', anaO:'an', bfrag:'an', atyp:'at', legi:'lg'};
+  ecoli:'eb', kleb:'eb', prot:'eb', pvul:'eb', entb:'eb', cfreu:'eb', serr:'eb', morg:'eb', esbl:'eb', cpe:'eb', salm:'eb', shig:'eb',
+  pseu:'nf', acin:'nf', steno:'nf', hinf:'gn', morax:'gn', gono:'gn', meni:'gn', campy:'gn', anaO:'an', bfrag:'an', cdif:'an', atyp:'at', legi:'lg'};
+const AMPC = ['entb', 'cfreu', 'serr', 'morg'];
 // Mechanistische reden waarom een middel bij deze verwekker wel of niet werkt (aanvulling op de specifieke toelichting).
 function autoWhy(a, o, v) {
-  const c = a.cls.id, k = ORG_KIND[o.id], bl = ['pen', 'ceph', 'carb', 'mono'].includes(c), gneg = ['eb', 'nf', 'gn'].includes(k), neg = 'RIK'.includes(v);
+  const c = a.cls.id, k = ORG_KIND[o.id], bl = ['pen', 'ceph', 'carb', 'mono'].includes(c), resv = ['cza', 'czt', 'fdc', 'mev', 'imr', 'aza'].includes(a.id), gneg = ['eb', 'nf', 'gn'].includes(k), neg = 'RIK'.includes(v);
   if (v === 'N') return c === 'uri' ? 'Urineweg-specifiek middel: alleen in de blaas worden werkzame concentraties bereikt, en deze verwekker speelt bij cystitis geen rol.'
     : 'Dit middel heeft bij deze verwekker geen plaats in de behandeling en EUCAST geeft er geen breekpunt voor. Dat zegt niets over de activiteit in vitro; het wordt simpelweg niet gebruikt.';
   if (neg) {
@@ -751,7 +1036,9 @@ function autoWhy(a, o, v) {
     if (k === 'lg') return bl ? 'Legionella vermeerdert zich in alveolaire macrofagen. β-lactams komen de cel nauwelijks in, en Legionella maakt bovendien een β-lactamase.'
       : c === 'gly' || c === 'linc' || c === 'oxa' || c === 'poly' ? 'Geen werkzame concentratie op de plek van de infectie (in de macrofaag) en geen klinische plaats; kies een chinolon of macrolide.' : '';
     if (o.id === 'mrsa' && (c === 'pen' || c === 'ceph' || c === 'carb')) return 'MRSA heeft via mecA een extra transpeptidase (PBP2a) dat β-lactams nauwelijks bindt. Zolang PBP2a werkt, gaat de celwandbouw door, ongeacht β-lactamaseremmers.';
-    if (o.id === 'esbl' && bl && a.id !== 'cza') return 'ESBL knipt de β-lactamring van penicillines, cefalosporines en aztreonam open. Remmers als clavulaanzuur en tazobactam werken in vitro, maar klinisch onbetrouwbaar.';
+    if (o.id === 'cpe' && bl) return 'Carbapenemasen (KPC, OXA-48, NDM, VIM) breken penicillines, cefalosporines en carbapenems af. Alleen β-lactams met een remmer die bij het type carbapenemase past (of cefiderocol) blijven werken.';
+    if (o.id === 'cdif' && c !== 'nitro' && c !== 'gly') return 'Geen behandeling voor C. difficile. Vrijwel elk antibioticum is juist een risicofactor voor CDI, omdat het de beschermende darmflora verstoort.';
+    if (o.id === 'esbl' && bl && !resv && a.id !== 'temo') return 'ESBL knipt de β-lactamring van penicillines, cefalosporines en aztreonam open. Remmers als clavulaanzuur en tazobactam werken in vitro, maar klinisch onbetrouwbaar.';
     if (c === 'mono' && !gneg) return 'Aztreonam bindt vrijwel alleen PBP3 van aerobe Gram-negatieven. Gram-positieven en anaeroben hebben geen PBP dat het goed bindt.';
     if (c === 'poly' && (k === 'gp' || k === 'ent')) return 'Colistine grijpt aan op lipide A van LPS in de buitenmembraan. Gram-positieven hebben geen buitenmembraan en dus geen doelwit.';
     if (c === 'poly' && k === 'an') return 'Geen klinische plaats bij anaeroben; de B. fragilis-groep is van nature ongevoelig.';
@@ -768,7 +1055,7 @@ function autoWhy(a, o, v) {
       : o.id === 'acin' ? 'Acinetobacter heeft chromosomale β-lactamasen (ADC-AmpC, OXA-51), weinig porines en efflux.'
       : 'Stenotrophomonas heeft twee chromosomale β-lactamasen: L1 (metallo, breekt ook carbapenems af) en L2 (serine).';
     if (o.id === 'steno' && c === 'ag') return 'Stenotrophomonas maakt aminoglycoside-modificerende enzymen en pompt de middelen naar buiten.';
-    if (o.id === 'ampc' && (c === 'pen' || c === 'ceph')) return 'Het chromosomale AmpC-β-lactamase hydrolyseert dit middel; clavulaanzuur remt AmpC niet en induceert het zelfs.';
+    if (AMPC.includes(o.id) && (c === 'pen' || c === 'ceph')) return 'Het chromosomale AmpC-β-lactamase hydrolyseert dit middel; clavulaanzuur remt AmpC niet en induceert het zelfs.';
     if (gneg && (a.id === 'penG' || a.id === 'fluclox')) return a.id === 'penG' ? 'Benzylpenicilline passeert de porines van de buitenmembraan van Gram-negatieve staven onvoldoende.' : 'Flucloxacilline is te groot en hydrofoob voor de porines van Gram-negatieven: smal spectrum, alleen stafylokokken en streptokokken.';
     if (a.id === 'fluclox') return 'Flucloxacilline heeft een smal spectrum (stafylokokken en streptokokken); de grote zijketen die tegen penicillinase beschermt, verlaagt de affiniteit voor andere PBP\'s.';
     if (c === 'fq' && k === 'an') return 'Ciprofloxacine en levofloxacine hebben weinig activiteit tegen anaeroben.';
@@ -777,6 +1064,10 @@ function autoWhy(a, o, v) {
     if (c === 'tet' && k === 'eb') return 'Veel verworven resistentie door effluxpompen (tet(A), tet(B)); EUCAST raadt testen bij Enterobacterales niet aan.';
     if (c === 'mac' && k === 'an') return 'Onvoldoende activiteit tegen anaeroben, vooral Fusobacterium en de B. fragilis-groep.';
     if ((o.id === 'mssa' || o.id === 'cons') && (a.id === 'penG' || a.id === 'amox')) return 'De meeste stafylokokken maken penicillinase (blaZ), dat de β-lactamring van penicilline en amoxicilline openknipt.';
+    if (c === 'lipo') return gneg || o.id === 'bfrag' ? 'Daptomycine is een groot lipopeptide dat de buitenmembraan van Gram-negatieven niet passeert.' : 'Geen activiteit van betekenis of geen klinische plaats.';
+    if (c === 'rif' && (k === 'eb' || k === 'nf')) return 'Rifampicine passeert de buitenmembraan van Gram-negatieven slecht (EUCAST: verwacht resistent bij Enterobacterales en non-fermenters).';
+    if (a.id === 'temo' && !gneg) return 'Temocilline heeft alleen een Gram-negatief spectrum: de methoxygroep die het tegen β-lactamasen beschermt, verlaagt de binding aan andere PBP\'s.';
+    if (resv && (k === 'gp' || k === 'an' || k === 'ent')) return 'Deze reserve-combinatie is ontworpen tegen Gram-negatieve β-lactamasen; de β-lactamcomponent bindt de PBP\'s van Gram-positieven of anaeroben onvoldoende.';
     if (a.id === 'cza' && (k === 'gp' || k === 'an')) return 'De ceftazidim-component bindt zwak aan de PBP\'s van Gram-positieven en anaeroben; avibactam remt alleen β-lactamasen en verandert dat niet.';
     if (c === 'pen' && k === 'an') return 'De B. fragilis-groep maakt β-lactamase (cepA); zonder remmer wordt het middel afgebroken.';
     if (c === 'tet' && k === 'an') return 'Veel verworven resistentie bij Bacteroides door ribosomale bescherming (tet(Q)).';
@@ -784,7 +1075,7 @@ function autoWhy(a, o, v) {
     if (o.id === 'list') return 'Geen betrouwbare klinische activiteit tegen Listeria, die intracellulair zit en vaak meningitis geeft. Amoxicilline is de standaard, cotrimoxazol het alternatief.';
     if (k === 'ent') return 'Enterokokken zijn van nature weinig gevoelig voor dit middel en worden snel resistent; geen klinische plaats.';
     if (o.id === 'esbl' && c === 'fq') return 'ESBL-stammen dragen vaak ook chinolonresistentie (gyrA-mutaties in de succesvolle klonen, qnr op hetzelfde plasmide).';
-    if (o.id === 'hinf' && a.id === 'cefaz') return 'Cefazoline bindt de PBP\'s van H. influenzae slecht en is niet bestand tegen haar β-lactamase.';
+    if ((o.id === 'hinf' || o.id === 'morax') && a.id === 'cefaz') return 'Cefazoline bindt de PBP\'s van H. influenzae slecht en is niet bestand tegen haar β-lactamase.';
     if (o.id === 'pseu' && c === 'tet') return 'Pseudomonas pompt tetracyclines naar buiten (MexAB-OprM, MexXY).';
     if (a.id === 'fosfo' && k === 'nf') return 'Deze soort mist de transporters waarmee fosfomycine de cel binnenkomt of breekt het middel af (FosA-achtige enzymen).';
     if (o.id === 'steno' && c === 'poly') return 'Wisselende en vaak verminderde gevoeligheid (heteroresistentie); niet betrouwbaar.';
@@ -792,6 +1083,8 @@ function autoWhy(a, o, v) {
     return '';
   }
   // waarom het wél werkt
+  if (c === 'lipo') return 'Daptomycine nestelt zich calciumafhankelijk in het membraan van Gram-positieven en depolariseert het: snelle celdood zonder lysis.';
+  if (c === 'rif') return 'Rifampicine remt de bacteriële RNA-polymerase (rpoB) en dringt door in biofilm en cellen. Eén puntmutatie geeft resistentie, daarom nooit alleen.';
   if (c === 'nitro') return 'Anaeroben reduceren de nitrogroep van de prodrug; het radicaal dat ontstaat breekt het DNA.';
   if (c === 'gly' || c === 'oxa') return 'Gram-positieven hebben geen buitenmembraan: het middel bereikt zijn doelwit direct (' + (c === 'gly' ? 'de D-Ala-D-Ala-bouwstenen van de celwand' : 'het ribosoom') + ').';
   if (c === 'poly') return 'Colistine bindt aan het negatief geladen lipide A van LPS en verstoort de buitenmembraan.';
@@ -802,6 +1095,8 @@ function autoWhy(a, o, v) {
   if (c === 'uri') return a.id === 'nitrof' ? 'Bacteriële nitroreductasen zetten nitrofurantoïne om in reactieve stoffen die meerdere doelwitten tegelijk beschadigen; daardoor ontstaat zelden resistentie.' : 'Fosfomycine komt binnen via de GlpT/UhpT-transporters en remt MurA, de eerste stap van de celwandsynthese.';
   if (c === 'mac' || c === 'linc' || c === 'tet') return 'Bereikt het ribosoom en remt de eiwitsynthese. Verworven resistentie (' + (c === 'tet' ? 'efflux of ribosomale bescherming, tet-genen' : 'erm-methylering van het ribosoom of efflux') + ') bepaalt of het bij deze stam werkt.';
   if (bl) {
+    if (resv) return a.id === 'fdc' ? 'Cefiderocol komt via ijzertransporters de bacterie in en is stabiel tegen vrijwel alle β-lactamasen, ook carbapenemasen.' : 'De β-lactamaseremmer beschermt het β-lactam tegen ESBL en AmpC (en afhankelijk van de remmer tegen KPC, OXA-48 of, bij aztreonam, MBL). Reservemiddel: bij gevoelige stammen kies je een smaller middel.';
+    if (a.id === 'temo') return 'De methoxygroep maakt temocilline bestand tegen ESBL en AmpC; smal, puur Gram-negatief spectrum.';
     if (c === 'carb') return 'Carbapenems passeren de porines snel en zijn bestand tegen vrijwel alle β-lactamasen, inclusief ESBL en AmpC.';
     if (k === 'gp' || k === 'ent') return o.id === 'mssa' || o.id === 'cons' ? 'De PBP\'s zijn direct bereikbaar (geen buitenmembraan). Dit middel is bestand tegen stafylokokken-penicillinase of bevat een remmer daarvan.' : 'De PBP\'s zijn direct bereikbaar (geen buitenmembraan) en deze soort maakt geen β-lactamase.';
     if (gneg) return 'Het middel passeert de porines en is bestand tegen de β-lactamasen die deze soort van nature heeft. Verworven β-lactamasen (ESBL, plasmide-AmpC, carbapenemasen) bepalen de resistentie.';
@@ -815,35 +1110,35 @@ const CLASSINFO = {
  pen:{sub:'β-lactams · bactericide · tijdsafhankelijk',
   why:'Penicillines imiteren het D-Ala-D-Ala-uiteinde van peptidoglycaan-bouwstenen en binden covalent aan penicilline-bindende eiwitten (PBP\'s, de transpeptidasen). Zonder crosslinking wordt de celwand zwak en lyseert de groeiende bacterie.',
   mech:['Aangrijpingspunt: PBP\'s in het cytoplasmamembraan; alleen actief tegen delende bacteriën met een celwand.','Tijdsafhankelijk: effect hangt af van de tijd boven de MIC (fT>MIC) → frequent doseren of continu infuus.'],
-  spectrum:['<b>Penicilline G / feneticilline</b>: smal; streptokokken, pneumokokken, meningokokken, mondanaeroben. Komt niet door de buitenmembraan van Enterobacterales.','<b>Flucloxacilline</b>: grote zijketen beschermt tegen stafylokokken-penicillinase → MSSA en streptokokken; niet tegen PBP2a (MRSA).','<b>Amoxicilline</b>: extra aminogroep → betere passage door porines → ook E. coli (deels), H. influenzae, enterokokken (E. faecalis) en Listeria.','<b>+ clavulaanzuur</b>: "zelfmoordremmer" van klasse A β-lactamasen (TEM-1, SHV-1, stafylokokken-penicillinase, H. influenzae, B. fragilis) → spectrum hersteld, maar niet tegen AmpC, ESBL (klinisch) of carbapenemasen.','<b>Piperacilline-tazobactam</b>: ureidopenicilline met betere penetratie door Pseudomonas-porines + β-lactamaseremmer → breed, incl. Pseudomonas en anaeroben.'],
+  spectrum:['<b>Benzylpenicilline (IV) / feneticilline (oraal)</b>: smal; streptokokken, pneumokokken, meningokokken, mondanaeroben. Komt niet door de buitenmembraan van Enterobacterales.','<b>Flucloxacilline</b>: grote zijketen beschermt tegen stafylokokken-penicillinase → MSSA en streptokokken; niet tegen PBP2a (MRSA).','<b>Amoxicilline</b>: extra aminogroep → betere passage door porines → ook E. coli (deels), H. influenzae, enterokokken (E. faecalis) en Listeria.','<b>+ clavulaanzuur</b>: "zelfmoordremmer" van klasse A β-lactamasen (TEM-1, SHV-1, stafylokokken-penicillinase, H. influenzae, B. fragilis) → spectrum hersteld, maar niet tegen AmpC, ESBL (klinisch) of carbapenemasen.','<b>Piperacilline-tazobactam</b>: ureidopenicilline met betere penetratie door Pseudomonas-porines + β-lactamaseremmer → breed, incl. Pseudomonas en anaeroben.','<b>Temocilline</b>: een methoxygroep beschermt tegen ESBL en AmpC, ten koste van Gram-positieve, anaerobe en Pseudomonas-activiteit. Smal Gram-negatief reservemiddel voor ESBL-UWI (SWAB); in NL alleen via import.'],
   res:['β-lactamasen (penicillinase, ESBL, AmpC, carbapenemase).','Veranderde PBP\'s: PBP2a (MRSA), mozaïek-PBP\'s (pneumokok), PBP5 (E. faecium), PBP3 (H. influenzae BLNAR).','Porineverlies en efflux (Gram-negatieven).'],
   pk:['Hydrofiel, vooral extracellulair; geen werking tegen intracellulaire verwekkers.','Hoge urinespiegels. Liquor alleen bij ontstoken meningen en hoge dosis.','Korte halfwaardetijd; orale biologische beschikbaarheid amoxicilline goed, flucloxacilline matig.'],
   nl:['Amoxicilline/penicilline is in NL eerste keus bij niet-ernstige CAP.','Flucloxacilline is standaard voor S. aureus dankzij lage MRSA-prevalentie.','Feneticilline bij streptokokkenfaryngitis (indien antibiotica geïndiceerd).']},
  ceph:{sub:'β-lactams · bactericide · tijdsafhankelijk',
   why:'Zelfde aangrijpingspunt als penicillines (PBP\'s), maar de cefemkern is stabieler tegen veel penicillinasen. Hogere generaties zijn meestal actiever tegen Gram-negatieven en stabieler tegen β-lactamasen, ten koste van Gram-positieve activiteit (behalve cefepim).',
   mech:['Binden PBP\'s; tijdsafhankelijk bactericide.','Hun affiniteit verschilt per PBP: enterokokken (PBP5) en Listeria (PBP3) worden niet gebonden → intrinsieke resistentie.'],
-  spectrum:['<b>1e generatie (cefazoline)</b>: MSSA en streptokokken; beperkt Gram-negatief. Standaard chirurgische profylaxe.','<b>2e generatie (cefuroxim)</b>: plus H. influenzae, Moraxella en meer Enterobacterales.','<b>3e generatie (ceftriaxon/cefotaxim)</b>: sterk tegen Enterobacterales, pneumokokken, Neisseria; goede liquorpenetratie. Ceftriaxon heeft door hoge eiwitbinding een lange halfwaardetijd (eenmaal daags) en wordt deels via de gal uitgescheiden.','<b>Ceftazidim</b>: anti-Pseudomonas, maar zwak tegen Gram-positieven.','<b>4e generatie (cefepim)</b>: zwitterion → snelle porinepassage; stabiel tegen AmpC; ook Pseudomonas en streptokokken.','<b>Ceftazidim-avibactam</b>: avibactam remt klasse A (ESBL, KPC), C (AmpC) en sommige D (OXA-48), maar géén metallo-β-lactamasen.'],
+  spectrum:['<b>1e generatie (cefazoline)</b>: MSSA en streptokokken; beperkt Gram-negatief. Standaard chirurgische profylaxe.','<b>2e generatie (cefuroxim)</b>: plus H. influenzae, Moraxella en meer Enterobacterales.','<b>3e generatie (ceftriaxon, cefotaxim)</b>: sterk tegen Enterobacterales, pneumokokken, Neisseria; goede liquorpenetratie. Ceftriaxon heeft door hoge eiwitbinding een lange halfwaardetijd (eenmaal daags) en wordt deels via de gal uitgescheiden.','<b>Ceftazidim</b>: anti-Pseudomonas, maar zwak tegen Gram-positieven.','<b>4e generatie (cefepim)</b>: zwitterion → snelle porinepassage; stabiel tegen AmpC; ook Pseudomonas en streptokokken.','<b>Ceftaroline</b>: bindt ook PBP2a → het enige β-lactam tegen MRSA; tegen Gram-negatieven niet beter dan ceftriaxon.','<b>Ceftazidim-avibactam</b>: avibactam remt klasse A (ESBL, KPC), C (AmpC) en sommige D (OXA-48), maar géén metallo-β-lactamasen.','<b>Ceftolozaan-tazobactam</b>: ceftolozaan is stabiel tegen het AmpC van Pseudomonas en weinig gevoelig voor efflux en porineverlies → middel voor multiresistente Pseudomonas; tazobactam geeft ESBL-activiteit. Niet tegen carbapenemasen.','<b>Cefiderocol</b>: siderofoor-cefalosporine die via ijzertransporters de buitenmembraan passeert ("paard van Troje") en stabiel is tegen alle klassen carbapenemasen, ook MBL.'],
   res:['ESBL hydrolyseert 1e–4e generatie cefalosporines.','AmpC hydrolyseert 1e–3e generatie; bij ESCPM-groep induceerbaar of gedereprimeerd → selectie tijdens therapie.','MRSA (PBP2a), enterokokken, Listeria intrinsiek resistent ("LAME").'],
   pk:['Ceftriaxon: eenmaal daags, uitstekend in liquor (meningitisdosering), gal en bot.','Cefazoline en cefuroxim: onvoldoende liquorpenetratie.','Allergie: kruisreactiviteit met penicillines berust vooral op gelijke zijketens en is laag (zie SWAB-richtlijn antibiotica-allergie).'],
-  nl:['Cefuroxim en ceftriaxon zijn veelgebruikte empirische keuzes in NL ziekenhuizen; let op lokaal ESBL-percentage.','3e generatie cefalosporine-resistentie bij E. coli ~7–11%, bij K. pneumoniae ~10–17% (NethMap 2025).','Cefotaxim IV wordt kortdurend gebruikt als onderdeel van SDD op de IC.']},
+  nl:['Cefuroxim en ceftriaxon zijn veelgebruikte empirische keuzes in NL ziekenhuizen; let op lokaal ESBL-percentage.','3e generatie cefalosporine-resistentie bij E. coli ~7–13%, bij K. pneumoniae ~10–17% (kliniek tot IC; NethMap 2026).','SWAB: ceftazidim-avibactam, ceftolozaan-tazobactam en cefiderocol niet empirisch gebruiken; sparen voor gerichte therapie bij CPE, multiresistente Pseudomonas of als er bij ESBL geen alternatief is. Cefiderocol is in NL beschikbaar als add-on-geneesmiddel.','Cefotaxim IV wordt kortdurend gebruikt als onderdeel van SDD op de IC.']},
  carb:{sub:'β-lactams · breedste spectrum · reservemiddel',
   why:'Carbapenems hebben een kern die zeer stabiel is tegen vrijwel alle serine-β-lactamasen, inclusief ESBL en AmpC, en ze passeren porines snel. Daardoor het breedste spectrum van alle β-lactams.',
   mech:['Binden meerdere PBP\'s (vooral PBP2); tijdsafhankelijk bactericide.','Imipenem en meropenem dringen Pseudomonas binnen via porine OprD.'],
-  spectrum:['<b>Meropenem/imipenem</b>: Gram-positief (niet MRSA, niet E. faecium), Gram-negatief incl. ESBL/AmpC en Pseudomonas, anaeroben.','<b>Ertapenem</b>: eenmaal daags; mist Pseudomonas, Acinetobacter en enterokokken.','Geen activiteit tegen atypische verwekkers, MRSA, Stenotrophomonas (intrinsiek L1-metallo-β-lactamase).'],
+  spectrum:['<b>Meropenem en imipenem</b>: Gram-positief (niet MRSA, niet E. faecium), Gram-negatief incl. ESBL/AmpC en Pseudomonas, anaeroben.','<b>Ertapenem</b>: eenmaal daags; mist Pseudomonas, Acinetobacter en enterokokken.','Geen activiteit tegen atypische verwekkers, MRSA, Stenotrophomonas (intrinsiek L1-metallo-β-lactamase).','<b>Meropenem-vaborbactam</b> en <b>imipenem-relebactam</b>: de remmer beschermt tegen KPC (klasse A) en AmpC, niet tegen OXA-48 of MBL. Voor KPC-producerende CRE; imipenem-relebactam ook bij carbapenem-resistente Pseudomonas zonder MBL.'],
   res:['Carbapenemasen: KPC (klasse A), NDM/VIM/IMP (klasse B, metallo), OXA-48 (klasse D) → CPE, meldplichtig als BRMO.','Pseudomonas: OprD-porineverlies (vooral imipenem) en efflux (MexAB-OprM).','Combinatie ESBL/AmpC + porineverlies kan ook carbapenem-resistentie geven.'],
   pk:['Goede weefselpenetratie; meropenem ook in liquor (meningitisdosering).','Imipenem verlaagt de insultdrempel; meropenem minder.','Valproïnezuur-spiegels dalen sterk bij gelijktijdig gebruik.'],
-  nl:['Reservemiddel: gebruik bij (verdenking op) ESBL-infectie of ernstige sepsis met ESBL-dragerschap.','CPE is in NL zeldzaam (K. pneumoniae ~0,2%), maar stijgt in bloedkweken; overleg altijd met de arts-microbioloog.']},
+  nl:['Reservemiddel: gebruik bij (verdenking op) ESBL-infectie of ernstige sepsis met ESBL-dragerschap.','CPE is in NL zeldzaam (K. pneumoniae ~0,3% carbapenem-resistent), maar het aantal CPE-isolaten stijgt elk jaar (812 in 2025). Meest gevonden: OXA-48(-achtig) en NDM; KPC is zeldzaam (NethMap 2026). Daardoor helpen meropenem-vaborbactam en imipenem-relebactam in NL zelden.','Meropenem-vaborbactam is in NL geregistreerd maar niet in de handel (import via de IGJ; SWAB).']},
  mono:{sub:'β-lactam · alleen Gram-negatief',
   why:'Aztreonam heeft een monocyclische β-lactamring en bindt vrijwel uitsluitend PBP3 van aerobe Gram-negatieven. Gram-positieven en anaeroben hebben dat doelwit niet in bindbare vorm → intrinsiek resistent.',
   mech:['Bindt PBP3 → filamentvorming en lysis van Gram-negatieven.'],
-  spectrum:['Enterobacterales, Pseudomonas, H. influenzae.','Geen Gram-positieven, geen anaeroben.'],
+  spectrum:['Enterobacterales, Pseudomonas, H. influenzae.','Geen Gram-positieven, geen anaeroben.','<b>Aztreonam-avibactam</b>: aztreonam is stabiel tegen MBL, avibactam beschermt het tegen ESBL, AmpC, KPC en OXA-48 → werkt tegen vrijwel alle CPE.'],
   res:['Gehydrolyseerd door ESBL en AmpC.','Wél stabiel tegen metallo-β-lactamasen (NDM, VIM) → aztreonam-avibactam als reserveoptie bij MBL.'],
   pk:['Alleen parenteraal (of inhalatie bij CF).','Vrijwel geen kruisallergie met penicillines; wel mogelijk met ceftazidim (identieke zijketen).'],
-  nl:['Vooral relevant bij ernstige β-lactam-allergie of in combinatie bij MBL-producenten (in overleg).']},
+  nl:['Aztreonam-avibactam is sinds 2024 in NL beschikbaar; SWAB reserveert het voor CPE (vooral MBL) en carbapenemase-producerende Pseudomonas.','Losse aztreonam IV is in NL niet geregistreerd; via de SWAB-RIVM-route beschikbaar voor de combinatie met ceftazidim-avibactam. De inhalatievorm (CF) wel.','Vrijwel geen kruisallergie met penicillines: optie bij ernstige β-lactam-allergie.']},
  ag:{sub:'Eiwitsynthese (30S) · bactericide · concentratie-afhankelijk',
   why:'Aminoglycosiden binden in de 30S-subeenheid aan de decodeerplaats (A-plaats, 16S-rRNA). Daardoor wordt een tRNA met een niet-passend anticodon toch geaccepteerd en komt er een verkeerd aminozuur in de eiwitketen (misreading); de foute eiwitten beschadigen het membraan → snel bactericide. Opname over het cytoplasmamembraan is een actief, zuurstofafhankelijk proces.',
   mech:['Concentratie-afhankelijk + post-antibiotisch effect: een hoge piekspiegel is gunstiger dan frequente lage spiegels (doseringsschema volgens SWAB-ID).','Synergie met celwandmiddelen: een β-lactam of vancomycine beschadigt de wand, waardoor aminoglycosiden beter binnenkomen (enterokokken, streptokokken-endocarditis).'],
-  spectrum:['Aerobe Gram-negatieven inclusief Pseudomonas (tobramycine, amikacine).','Stafylokokken alleen in combinatie.','Geen activiteit tegen anaeroben (geen zuurstof → geen opname) en laag-niveau resistentie bij streptokokken/enterokokken.'],
+  spectrum:['Aerobe Gram-negatieven inclusief Pseudomonas (tobramycine, amikacine).','<b>Gentamicine</b>: standaard in empirische sepsistherapie en voor synergie. <b>Tobramycine</b>: het sterkst tegen Pseudomonas. <b>Amikacine</b>: bestand tegen de meeste modificerende enzymen, vaak nog actief bij ESBL, CRE en multiresistente non-fermenters (SWAB).','Stafylokokken alleen in combinatie.','Geen activiteit tegen anaeroben (geen zuurstof → geen opname) en laag-niveau resistentie bij streptokokken/enterokokken.'],
   res:['Aminoglycoside-modificerende enzymen (AAC, ANT, APH), vaak op ESBL-plasmiden.','16S-rRNA-methylasen (hoog-niveau, alle aminoglycosiden), vaak samen met carbapenemasen.','Verminderde opname/efflux.'],
   pk:['Hydrofiel: slechte penetratie in liquor, long (lage ELF-spiegels, geremd door lage pH), abces en prostaat.','Hoge urinespiegels (nier stapelt).','Nefro- en ototoxisch → spiegelbepaling, zo kort mogelijk (meestal ≤3 dagen empirisch).'],
   nl:['Gentamicine wordt in NL vaak kortdurend toegevoegd aan een β-lactam bij empirische sepsistherapie (zie SWAB sepsisrichtlijn).','Tobramycine is onderdeel van SDD/SOD op de IC.']},
@@ -853,14 +1148,14 @@ const CLASSINFO = {
   spectrum:['<b>Ciprofloxacine</b>: Enterobacterales, Pseudomonas (chinolonen zijn de enige orale klasse; ciprofloxacine is het meest actief), H. influenzae, Legionella.','<b>Levofloxacine</b>: plus pneumokokken en atypische verwekkers.','<b>Moxifloxacine</b>: plus deel anaeroben; nauwelijks renaal uitgescheiden → niet voor UWI.'],
   res:['Stapsgewijze puntmutaties in gyrA/parC (kruisresistentie binnen de klasse).','Efflux en verminderde porine-expressie.','Plasmide-gemedieerd (qnr, aac(6\')-Ib-cr), vaak samen met ESBL.'],
   pk:['Uitstekende orale biologische beschikbaarheid (niet tegelijk met calcium, magnesium, ijzer, antacida: chelatie).','Lipofiel: goed in prostaat, bot, long en intracellulair.','Bijwerkingen: peesruptuur, QT-verlenging, aorta-aneurysma, delirium, C. difficile → EMA-restricties, alleen bij duidelijke indicatie.'],
-  nl:['E. coli-resistentie ~10% (huisarts) tot ~23% (urologie) (NethMap 2025): geen eerste keus bij cystitis.','Ciprofloxacine voor meningokokkenprofylaxe; levofloxacine/moxifloxacine bij ernstige CAP met Legionella-verdenking of β-lactam-allergie.']},
+  nl:['E. coli-resistentie ~10% (huisarts) tot ~22% (urologie) (NethMap 2026): geen eerste keus bij cystitis.','Campylobacter ~69% en Salmonella ~32% resistent (NethMap 2026): niet empirisch bij gastro-enteritis (SWAB 2023).','Ciprofloxacine voor meningokokkenprofylaxe; levofloxacine/moxifloxacine bij ernstige CAP met Legionella-verdenking of β-lactam-allergie.']},
  mac:{sub:'Eiwitsynthese (50S) · bacteriostatisch',
   why:'Macroliden binden het 23S-rRNA van de 50S-subeenheid en blokkeren de tunnel waardoor het groeiende eiwit naar buiten komt. Ze stapelen in cellen (vooral azitromycine in macrofagen) en zijn daardoor juist goed tegen intracellulaire en atypische verwekkers.',
   mech:['Bacteriostatisch, langdurige weefselspiegels (azitromycine t½ ~68 uur).','Daarnaast immunomodulerend effect (gebruikt bij bronchiëctasieën/COPD).'],
-  spectrum:['Atypische verwekkers (Mycoplasma, Chlamydia), Legionella, Bordetella, Campylobacter.','Streptokokken en pneumokokken (resistentie relevant).','Enterobacterales intrinsiek resistent (buitenmembraan + efflux); H. influenzae matig.'],
+  spectrum:['Atypische verwekkers (Mycoplasma, Chlamydia), Legionella, Bordetella, Campylobacter.','<b>Azitromycine</b>: lange halfwaardetijd, beste activiteit tegen H. influenzae en darmpathogenen (Campylobacter, Salmonella, Shigella). <b>Claritromycine</b>: zelfde spectrum, onderdeel van H. pylori-therapie, veel interacties (CYP3A4).','Streptokokken en pneumokokken (resistentie relevant).','Enterobacterales intrinsiek resistent (buitenmembraan + efflux); H. influenzae matig.'],
   res:['erm-genen: methylering van het ribosoom → kruisresistentie met clindamycine en streptogramine B (MLSB).','mef-efflux: alleen macroliden (laag niveau).','23S-rRNA-mutaties (Mycoplasma genitalium/pneumoniae).'],
   pk:['Lage serumspiegels (azitromycine): ongeschikt bij bacteriëmie.','Hoge intracellulaire en longspiegels.','QT-verlenging; claritromycine is een sterke CYP3A4-remmer (interacties!).'],
-  nl:['Bij CAP met verdenking op atypische verwekkers of Legionella (volgens SWAB/NVALT-richtlijn).','Bij Chlamydia trachomatis is doxycycline eerste keus en azitromycine het alternatief (NHG-Standaard Het soa-consult). Niet als monotherapie bij gonorroe (~22% resistent; NethMap 2025).']},
+  nl:['Bij CAP met verdenking op atypische verwekkers of Legionella (volgens SWAB/NVALT-richtlijn).','Bij Chlamydia trachomatis is doxycycline eerste keus en azitromycine het alternatief (NHG-Standaard Het soa-consult). Niet als monotherapie bij gonorroe (~22% resistent; NethMap 2026).','SWAB 2023: azitromycine is het empirische middel bij ernstige acute infectieuze diarree (Campylobacter, Salmonella, Shigella).']},
  linc:{sub:'Eiwitsynthese (50S) · bacteriostatisch · toxineremming',
   why:'Clindamycine bindt in de 50S-subeenheid aan het peptidyltransferasecentrum (PTC), overlappend met de A- en P-plaats. Door sterische hindering kan het aminozuur op het binnenkomende tRNA niet worden overgedragen op de groeiende eiwitketen: de peptidyloverdracht (vorming van de peptidebinding) wordt geblokkeerd. Omdat de eiwitsynthese stilvalt, stopt ook de productie van toxinen (streptokokken-superantigenen, PVL, TSST-1).',
   mech:['Verschil met macroliden: die binden iets verderop, in de uitgangstunnel, en blokkeren het naar buiten schuiven van de keten. Clindamycine grijpt direct op de peptidyloverdracht in. De bindingsplaatsen overlappen, vandaar MLSB-kruisresistentie.','Toxineremming werkt ook bij hoge bacteriedichtheid in de stationaire fase, waar penicilline minder werkt (Eagle-effect).'],
@@ -871,17 +1166,24 @@ const CLASSINFO = {
  tet:{sub:'Eiwitsynthese (30S) · bacteriostatisch',
   why:'Tetracyclines voorkomen dat aminoacyl-tRNA aan de A-plaats van het 30S-ribosoom bindt. Doxycycline is lipofiel en dringt goed door in cellen, daarom werkt het tegen intracellulaire verwekkers.',
   mech:['Bacteriostatisch; goede intracellulaire concentraties.'],
-  spectrum:['Atypische verwekkers, Rickettsia, Coxiella, Borrelia, Chlamydia, Leptospira.','S. aureus (ook veel CA-MRSA), H. influenzae, pneumokokken (deels).','Proteus, Morganella, Providencia en Pseudomonas intrinsiek resistent (efflux).'],
+  spectrum:['Atypische verwekkers, Rickettsia, Coxiella, Borrelia, Chlamydia, Leptospira.','S. aureus (ook veel CA-MRSA), H. influenzae, pneumokokken (deels).','Proteus, Morganella, Providencia en Pseudomonas intrinsiek resistent (efflux).','<b>Tigecycline</b> (glycylcycline): omzeilt tet-efflux en ribosomale bescherming → ook MRSA, VRE, ESBL, CPE en Acinetobacter, maar niet Pseudomonas en Proteeae. Lage serum- en urinespiegels.'],
   res:['Efflux (tet(A), tet(B), tet(K)).','Ribosomale bescherming (tet(M), tet(O)).'],
   pk:['Hoge orale biologische beschikbaarheid; niet tegelijk met calcium, ijzer of antacida.','Goed in long, prostaat en weefsels.','Fotosensibiliteit, oesofagitis (met water, rechtop innemen); niet in zwangerschap of bij jonge kinderen.'],
-  nl:['Veelgebruikt in de eerste lijn bij luchtweginfecties, COPD-exacerbaties en de ziekte van Lyme (NHG).']},
+  nl:['Veelgebruikt in de eerste lijn bij luchtweginfecties, COPD-exacerbaties en de ziekte van Lyme (NHG).','Tigecycline is een reservemiddel: SWAB adviseert het alleen in combinatietherapie bij CRE of carbapenem-resistente Acinetobacter.']},
  gly:{sub:'Celwand · langzaam bactericide · AUC-afhankelijk',
-  why:'Vancomycine bindt direct aan het D-Ala-D-Ala-uiteinde van celwandbouwstenen (niet aan de PBP) en blokkeert zo transglycosylering en transpeptidering. Het is een groot molecuul dat de buitenmembraan van Gram-negatieven niet kan passeren.',
+  why:'Glycopeptiden (vancomycine, teicoplanine) binden direct aan het D-Ala-D-Ala-uiteinde van celwandbouwstenen (niet aan de PBP) en blokkeert zo transglycosylering en transpeptidering. Het is een groot molecuul dat de buitenmembraan van Gram-negatieven niet kan passeren.',
   mech:['Langzaam bactericide; doelwit AUC/MIC (spiegelbepaling).'],
-  spectrum:['Alle relevante Gram-positieven, incl. MRSA, enterokokken (incl. amoxicilline-resistente E. faecium), C. difficile (oraal).','Alle Gram-negatieven intrinsiek resistent.'],
+  spectrum:['Alle relevante Gram-positieven, incl. MRSA, enterokokken (incl. amoxicilline-resistente E. faecium), C. difficile (oraal).','Alle Gram-negatieven intrinsiek resistent.','<b>Teicoplanine</b>: vergelijkbaar spectrum, lange halfwaardetijd (eenmaal daags, ook IM); blijft bij vanB-VRE meestal actief. Sommige CoNS (S. haemolyticus) zijn eerder teicoplanine- dan vancomycine-resistent.'],
   res:['vanA/vanB (VRE): D-Ala-D-Ala wordt D-Ala-D-Lac → 1000× lagere affiniteit.','VISA/hVISA: verdikte celwand bij S. aureus (zeldzaam).'],
   pk:['Oraal niet geabsorbeerd: oraal alleen voor C. difficile (werkt lokaal in de darm).','Groot, hydrofiel molecuul: slechte penetratie in de long (epitheelvocht), matig in liquor (alleen bij ontsteking) en bot.','Nefrotoxisch, vooral met andere nefrotoxische middelen.'],
-  nl:['Voor MRSA, ernstige β-lactam-allergie, of empirisch bij lijnsepsis met risico op MRSA/CoNS.','Bij MSSA altijd zo snel mogelijk overstappen op flucloxacilline of cefazoline.']},
+  nl:['Voor MRSA, ernstige β-lactam-allergie, of empirisch bij lijnsepsis met risico op MRSA/CoNS. Teicoplanine wordt vaak gebruikt voor OPAT.','C. difficile: oraal vancomycine is eerste keus bij een eerste niet-ernstige episode van een opgenomen patiënt (SWAB 2023).','Bij MSSA altijd zo snel mogelijk overstappen op flucloxacilline of cefazoline.']},
+ lipo:{sub:'Celmembraan · snel bactericide · concentratie-afhankelijk',
+  why:'Daptomycine is een lipopeptide dat met calcium een complex vormt en zich met zijn vetstaart in het cytoplasmamembraan van Gram-positieven nestelt. Het membraan depolariseert (kaliumlek) en DNA-, RNA- en eiwitsynthese stoppen: snelle celdood zonder lysis.',
+  mech:['Concentratie-afhankelijk (AUC/MIC en piek); eenmaal daags.','Werkt ook tegen bacteriën in rustfase en in biofilm.'],
+  spectrum:['Alle relevante Gram-positieven: S. aureus (ook MRSA), CoNS, streptokokken, enterokokken (ook VRE, hoog gedoseerd).','Gram-negatieven zijn ongevoelig: het molecuul passeert de buitenmembraan niet.'],
+  res:['Mutaties die de membraanlading veranderen (mprF) of de celwand verdikken; vaak na langdurige vancomycinebehandeling (kruisresistentie met VISA).'],
+  pk:['Alleen IV. Wordt door surfactant geïnactiveerd: nooit bij pneumonie.','Spiertoxiciteit (CK controleren), eosinofiele pneumonie (zeldzaam).'],
+  nl:['Alternatief voor vancomycine bij MRSA-bacteriëmie en endocarditis (ESC 2023) en bij VRE (in overleg).']},
  oxa:{sub:'Eiwitsynthese (50S-initiatie) · bacteriostatisch',
   why:'Linezolid bindt het 23S-rRNA in het peptidyltransferasecentrum van 50S (A-plaats). Daardoor kan het eerste aminoacyl-tRNA niet goed plaatsnemen en komt de eiwitsynthese niet op gang (klassiek beschreven als remming van het 70S-initiatiecomplex). Het aangrijpingspunt is vrijwel uniek, dus nauwelijks kruisresistentie met andere klassen; uitzondering zijn de overdraagbare genen cfr en optrA/poxtA.',
   mech:['Bacteriostatisch (bactericide tegen streptokokken).'],
@@ -892,31 +1194,38 @@ const CLASSINFO = {
  fol:{sub:'Folaatsynthese · bactericide in combinatie',
   why:'Sulfamethoxazol remt dihydropteroaatsynthase en trimethoprim remt dihydrofolaatreductase: twee opeenvolgende stappen in de folaatsynthese. Samen synergistisch. Mensen nemen folaat op uit voeding en worden niet geraakt.',
   mech:['Bacteriën die exogeen folaat/thymidine kunnen opnemen (enterokokken, pus met veel thymidine) ontsnappen in vivo.'],
-  spectrum:['S. aureus incl. MRSA, Enterobacterales (resistentie ~10–25%), Listeria, H. influenzae.','Ook Stenotrophomonas, Nocardia, Pneumocystis jirovecii, Toxoplasma.','Pseudomonas (efflux) is resistent; enterokokken zijn klinisch ongevoelig omdat ze folaat uit de omgeving opnemen.'],
+  spectrum:['S. aureus incl. MRSA, Enterobacterales (resistentie ~10–25%), Listeria, H. influenzae.','Ook Stenotrophomonas, Nocardia, Pneumocystis jirovecii, Toxoplasma.','Pseudomonas (efflux) is resistent; enterokokken zijn klinisch ongevoelig omdat ze folaat uit de omgeving opnemen.','<b>Trimethoprim</b> alleen: zelfde aangrijpingspunt (DHFR) zonder de tweede blokkade; alleen voor ongecompliceerde UWI.'],
   res:['Plasmide-genen sul1/sul2 en dfr (alternatieve ongevoelige enzymen), vaak samen met ESBL.'],
   pk:['Hoge orale biologische beschikbaarheid; goed in prostaat, liquor, bot en urine.','Hyperkaliëmie, schijnbare kreatininestijging (remming tubulaire secretie), huidreacties (SJS), beenmergdepressie.'],
-  nl:['E. coli ~19–23% resistent (NethMap 2025): bij UWI alleen als de kweek gevoeligheid laat zien.','Profylaxe en therapie van Pneumocystis-pneumonie.']},
+  nl:['E. coli: cotrimoxazol ~19–24% en trimethoprim ~22–27% resistent (NethMap 2026): bij UWI alleen als de kweek gevoeligheid laat zien.','Profylaxe en therapie van Pneumocystis-pneumonie.']},
  uri:{sub:'Alleen voor de lagere urinewegen (nitrofurantoïne) / cystitis (fosfomycine oraal)',
   why:'Beide middelen hebben een uniek aangrijpingspunt, waardoor resistentie zeldzaam blijft en ook ESBL-producenten meestal gevoelig zijn. Nitrofurantoïne en orale fosfomycine bereiken alleen in de blaas hoge concentraties, daarom geschikt voor cystitis maar niet voor weefselinfecties zoals pyelonefritis.',
   mech:['<b>Nitrofurantoïne</b>: wordt in de bacterie door nitroreductasen omgezet in reactieve intermediairen die DNA, ribosomen en enzymen beschadigen. Meerdere doelwitten → weinig resistentie.','<b>Fosfomycine</b>: remt MurA, de eerste stap van de peptidoglycaansynthese. Komt binnen via de glycerol-3-fosfaat- en hexose-6-fosfaat-transporters.'],
   spectrum:['<b>Nitrofurantoïne</b>: E. coli (ook ESBL), E. faecalis, Staphylococcus saprophyticus. Proteus, Morganella, Providencia en Serratia zijn intrinsiek resistent; Klebsiella en Enterobacter wisselend; Pseudomonas ongevoelig.','<b>Fosfomycine (oraal)</b>: E. coli (ook ESBL). Onbetrouwbaar bij Klebsiella en Enterobacter (chromosomaal fosA) en bij enterokokken; S. saprophyticus, Acinetobacter en Stenotrophomonas zijn intrinsiek resistent.'],
   res:['Nitrofurantoïne: mutaties in nitroreductasen (nfsA/nfsB), zeldzaam.','Fosfomycine: transportermutaties ontstaan snel bij monotherapie → IV alleen in combinatie.'],
   pk:['Nitrofurantoïne: therapeutisch alleen in urine; minder werkzaam bij sterk verminderde nierfunctie. Zeldzaam long- en leverschade bij langdurig gebruik.','Fosfomycine: eenmalige orale gift geeft dagenlang hoge urinespiegels.'],
-  nl:['NHG: nitrofurantoïne eerste keus bij ongecompliceerde cystitis, fosfomycine tweede keus (vrouwen); E. coli-resistentie ≤2% (NethMap 2025).']},
+  nl:['NHG: nitrofurantoïne eerste keus bij ongecompliceerde cystitis, fosfomycine tweede keus (vrouwen); E. coli-resistentie ~2% bij de huisarts (NethMap 2026).']},
  nitro:{sub:'DNA-schade · bactericide · alleen anaeroben',
   why:'Metronidazol is een prodrug. Alleen micro-organismen met een laag redoxpotentiaal (anaeroben, microaerofielen, protozoa) kunnen de nitrogroep reduceren; het ontstane radicaal breekt het DNA. Aerobe bacteriën activeren het middel niet en zijn dus intrinsiek resistent.',
   mech:['Concentratie-afhankelijk bactericide.'],
   spectrum:['Vrijwel alle anaeroben (B. fragilis, Prevotella, Fusobacterium, Clostridium incl. C. difficile).','Protozoa: Trichomonas, Giardia, Entamoeba histolytica. Ook H. pylori (combinatietherapie).','Niet actief tegen Actinomyces en Cutibacterium.'],
   res:['Zeldzaam bij anaeroben (nim-genen).'],
   pk:['Vrijwel 100% orale biologische beschikbaarheid.','Uitstekende penetratie, ook in abces, hersenen en liquor.','Metaalsmaak, perifere neuropathie bij langdurig gebruik.'],
-  nl:['Toevoegen voor anaerobe dekking bij intra-abdominale infecties wanneer het basismiddel B. fragilis niet dekt. Cefuroxim en ceftriaxon dekken B. fragilis níet: daar hoort metronidazol bij. Amoxicilline-clavulaanzuur, piperacilline-tazobactam en carbapenems dekken anaeroben zelf.','In NL vrijwel geen resistentie bij Bacteroides (~1%; NethMap 2025).']},
+  nl:['Toevoegen voor anaerobe dekking bij intra-abdominale infecties wanneer het basismiddel B. fragilis niet dekt. Cefuroxim en ceftriaxon dekken B. fragilis níet: daar hoort metronidazol bij. Amoxicilline-clavulaanzuur, piperacilline-tazobactam en carbapenems dekken anaeroben zelf.','In NL vrijwel geen resistentie bij Bacteroides (1,0%; NethMap 2026).']},
  poly:{sub:'Membraanverstoring · bactericide · reservemiddel',
   why:'Colistine (polymyxine E) is een kationisch peptide dat bindt aan het negatief geladen lipide A van LPS in de buitenmembraan en die daardoor verstoort. Gram-positieven hebben geen LPS → intrinsiek resistent.',
   mech:['Snel bactericide.'],
   spectrum:['Enterobacterales, Pseudomonas, Acinetobacter (ook vaak bij carbapenem-resistentie).','Intrinsiek resistent: Proteus, Morganella, Providencia, Serratia, Neisseria, Burkholderia en alle Gram-positieven.'],
   res:['Modificatie van lipide A (mgrB, pmrAB), plasmide-gemedieerd mcr-1.'],
   pk:['Nefro- en neurotoxisch; matige weefselpenetratie.','Niet geabsorbeerd uit de darm → lokaal werkzaam bij SDD/SOD.'],
-  nl:['Systemisch alleen als reservemiddel bij multiresistente Gram-negatieven.','Onderdeel van SDD/SOD op veel Nederlandse IC\'s.']}
+  nl:['Systemisch alleen als reservemiddel bij multiresistente Gram-negatieven.','Onderdeel van SDD/SOD op veel Nederlandse IC\'s.']},
+ rif:{sub:'RNA-synthese · bactericide · nooit monotherapie',
+  why:'Rifampicine bindt de β-subeenheid van het bacteriële RNA-polymerase (rpoB) en blokkeert de transcriptie. Het is klein en lipofiel en dringt door in cellen, abcessen en biofilm, waar de meeste andere middelen nauwelijks werken.',
+  mech:['Eén puntmutatie in rpoB geeft hoog-niveau resistentie; bij monotherapie ontstaat die binnen dagen. Daarom altijd in combinatie.','Actief tegen bacteriën in biofilm op prothesen en kunstkleppen.'],
+  spectrum:['Stafylokokken (S. aureus, CoNS), streptokokken, Neisseria, H. influenzae, Legionella, mycobacteriën.','Enterobacterales en non-fermenters: de buitenmembraan houdt het tegen (EUCAST: verwacht resistent).'],
+  res:['rpoB-mutaties (één stap).'],
+  pk:['Hoge orale biologische beschikbaarheid; goed in bot, long, liquor en biofilm.','Sterke inductor van CYP3A4 en P-gp: veel interacties (o.a. anticoagulantia, anticonceptie, immunosuppressiva).','Kleurt urine, tranen en contactlenzen oranje; hepatotoxisch.'],
+  nl:['Kern van de behandeling van stafylokokken-prothese-infecties met behouden prothese (SWAB-richtlijn prothese-infecties) en kunstklependocarditis (ESC 2023).','Profylaxe bij contacten van patiënten met meningokokkenziekte; onderdeel van MRSA-dekolonisatie (SWAB).','NethMap 2026: S. aureus ~0,1–0,4% resistent.']}
 };
 
 const MECHS = [
@@ -931,14 +1240,14 @@ const MECHS = [
  {t:'VRE (vanA/vanB)', tag:'Veranderd doelwit', p:'Enterokokken vervangen het D-Ala-D-Ala-uiteinde door D-Ala-D-Lac, waaraan vancomycine 1000× slechter bindt. vanA geeft ook teicoplanine-resistentie, vanB meestal niet. In NL <1% van E. faecium.', k:'Linezolid, daptomycine (hoge dosis), tigecycline. BRMO-maatregelen.'}
 ];
 
-const BL = {cols:['Amoxicilline','Amox-clav','Pip-tazo','Ceftriaxon','Cefepim','Carbapenem','Ceftaz-avibactam','Aztreonam'],
+const BL = {cols:['Amoxicilline','Amox-clav','Pip-tazo','Temocilline','Ceftriaxon','Cefepim','Carbapenem','Ceftaz-avibactam','Ceftolozaan-tazo','Mero-vaborbactam','Imi-relebactam','Aztreonam','Aztreonam-avibactam','Cefiderocol'],
  rows:[
-  ['Penicillinase (klasse A; TEM-1, SHV-1, S. aureus blaZ)','−','+','+','+','+','+','+','+'],
-  ['ESBL (klasse A; CTX-M)','−','±','±','−','±','+','+','−'],
-  ['AmpC (klasse C; ESCPM, CMY)','−','−','±','±','+','+','+','±'],
-  ['KPC (klasse A carbapenemase)','−','−','−','−','−','−','+','−'],
-  ['OXA-48 (klasse D)','−','−','−','±','±','±','+','+'],
-  ['Metallo-β-lactamase (klasse B; NDM, VIM, IMP)','−','−','−','−','−','−','−','+']
+  ['Penicillinase (klasse A; TEM-1, SHV-1, S. aureus blaZ)','−','+','+','+','+','+','+','+','+','+','+','+','+','+'],
+  ['ESBL (klasse A; CTX-M)','−','±','±','+','−','±','+','+','+','+','+','−','+','+'],
+  ['AmpC (klasse C; Enterobacter, C. freundii, CMY)','−','−','±','+','±','+','+','+','±','+','+','±','+','+'],
+  ['KPC (klasse A carbapenemase)','−','−','−','±','−','−','−','+','−','+','+','−','+','+'],
+  ['OXA-48-achtig (klasse D)','−','−','−','−','±','±','±','+','−','−','−','+','+','+'],
+  ['Metallo-β-lactamase (klasse B; NDM, VIM, IMP)','−','−','−','−','−','−','−','−','−','−','−','+','+','+']
  ]};
 
 const IR = [
@@ -950,8 +1259,14 @@ const IR = [
  ['Vancomycine, linezolid, clindamycine, macroliden','Enterobacterales, Pseudomonas, Acinetobacter, Stenotrophomonas','Buitenmembraan houdt grote/hydrofobe moleculen tegen; efflux','EUCAST'],
  ['Vancomycine, linezolid, clindamycine','H. influenzae, Neisseria','Buitenmembraan; efflux','EUCAST'],
  ['Amoxicilline','Klebsiella spp.','Chromosomaal SHV-1/OXY β-lactamase','EUCAST'],
- ['Amoxicilline, amox-clav, cefazoline','Enterobacter, K. aerogenes, C. freundii, Serratia, Morganella, Providencia','Chromosomaal AmpC (Serratia ook cefuroxim)','EUCAST'],
+ ['Amoxicilline, amox-clav, cefazoline','Enterobacter cloacae-complex, K. aerogenes, C. freundii, Serratia, Morganella, Providencia','Chromosomaal AmpC (induceerbaar)','EUCAST'],
  ['Amoxicilline, cefazoline, cefuroxim','Proteus vulgaris','Chromosomaal klasse A-β-lactamase (geen AmpC); wordt geremd door clavulaanzuur','EUCAST'],
+ ['Cefuroxim','Serratia marcescens','Chromosomaal AmpC; naast amoxicilline(-clav) en cefazoline','EUCAST'],
+ ['Tetracyclines én tigecycline','Proteus, Morganella, Providencia','Chromosomale effluxpompen (AcrAB)','EUCAST'],
+ ['Rifampicine','Enterobacterales, Pseudomonas, Acinetobacter','Buitenmembraan en efflux; rifampicine heeft hier geen rol','EUCAST'],
+ ['Temocilline','Gram-positieven, Pseudomonas, Acinetobacter, anaeroben','De 6-α-methoxygroep die temocilline stabiel maakt, verlaagt de binding aan PBP\'s van deze bacteriën','EUCAST'],
+ ['Daptomycine','Alle Gram-negatieven','Buitenmembraan houdt het grote lipopeptide tegen; daptomycine heeft een membraan met veel fosfatidylglycerol nodig','Mechanisme'],
+ ['Vancomycine, linezolid, clindamycine, trimethoprim','Campylobacter, Moraxella (trimethoprim ook)','Buitenmembraan; efflux (CmeABC bij Campylobacter)','EUCAST'],
  ['Ertapenem','Pseudomonas, Acinetobacter, Stenotrophomonas','Onvoldoende porinepassage/PBP-affiniteit','EUCAST'],
  ['Colistine','Proteus, Morganella, Providencia, Serratia, Hafnia, Burkholderia','Lipide A is gemodificeerd (aminoarabinose): minder negatieve lading, colistine bindt niet','EUCAST'],
  ['Nitrofurantoïne, tetracyclines','Proteus, Morganella, Providencia (nitrofurantoïne ook Serratia)','Chromosomale effluxpompen (tetracyclines) en weinig nitroreductase-activiteit (nitrofurantoïne)','EUCAST'],
@@ -972,13 +1287,18 @@ const PEN = {cols:['Liquor','Long','Urine','Bot','Prostaat','Gal','Abces','Intra
  rows:[
   ['Penicillines / cefalosporines (algemeen)',1,2,2,1,0,1,1,0,1,'Liquor alleen bij ontsteking en hoge dosis'],
   ['Ceftriaxon',2,2,1,1,0,2,1,0,'-','Meningitisdosering; biliaire pseudolithiasis'],
+  ['Cefazoline',0,1,2,2,0,1,1,0,'-','Geen liquorpenetratie: niet bij meningitis of hersenabces'],
   ['Meropenem',2,2,2,1,1,1,1,0,'-',''],
   ['Aminoglycosiden',0,0,2,0,0,0,0,0,0,'Zure pH en anaerobe omgeving remmen werking'],
+  ['Aztreonam / temocilline',1,1,2,1,0,1,1,0,'-','Temocilline: vooral urine (hoge urinespiegel)'],
   ['Fluorochinolonen',1,2,2,2,2,1,1,2,2,'Moxifloxacine: lage urinespiegel'],
   ['Azitromycine',0,2,0,1,1,1,0,2,1,'Lage serumspiegel'],
   ['Clindamycine',0,1,0,2,1,1,2,1,2,''],
   ['Doxycycline',1,2,1,1,2,1,1,2,2,''],
   ['Vancomycine',1,0,2,1,0,0,1,0,0,'Oraal alleen lokaal in darm (C. difficile)'],
+  ['Teicoplanine',0,1,2,2,0,0,1,0,'-','Lange halfwaardetijd (oplaaddosis); hoge eiwitbinding'],
+  ['Daptomycine',0,0,1,2,0,1,1,0,'-','Geïnactiveerd door surfactant: niet bij pneumonie'],
+  ['Tigecycline',0,2,0,1,0,2,1,1,'-','Groot verdelingsvolume: lage bloed- en urinespiegel'],
   ['Linezolid',2,2,1,2,1,1,1,1,2,''],
   ['Cotrimoxazol',2,2,2,2,2,1,1,1,2,''],
   ['Nitrofurantoïne',0,0,2,0,0,0,0,0,1,'Alleen blaas, niet nierweefsel'],
@@ -989,7 +1309,7 @@ const PEN = {cols:['Liquor','Long','Urine','Bot','Prostaat','Gal','Abces','Intra
 
 const SITES = [
  ['Cystitis (ongecompliceerd)','E. coli (~75–80%), Klebsiella, P. mirabilis, S. saprophyticus, E. faecalis','Middel hoeft alleen in de blaas te komen → nitrofurantoïne, fosfomycine.'],
- ['Pyelonefritis / urosepsis','E. coli, Klebsiella, Proteus, enterokokken; bij katheter/recidief ook Pseudomonas, ESCPM','Weefsel- én bloedspiegels nodig: geen nitrofurantoïne/fosfomycine oraal.'],
+ ['Pyelonefritis / urosepsis','E. coli, Klebsiella, Proteus, enterokokken; bij katheter/recidief ook Pseudomonas, Enterobacter en andere AmpC-producenten','Weefsel- én bloedspiegels nodig: geen nitrofurantoïne/fosfomycine oraal.'],
  ['CAP (thuis opgelopen pneumonie)','S. pneumoniae, H. influenzae, Mycoplasma/Chlamydophila, Legionella, (S. aureus na influenza)','Pneumokok → β-lactam; atypisch/Legionella → macrolide of chinolon (intracellulair).'],
  ['Ziekenhuispneumonie / beademing','S. aureus, Enterobacterales, Pseudomonas, (Acinetobacter)','Aminoglycoside-monotherapie faalt (slechte longpenetratie).'],
  ['Aspiratiepneumonie / longabces','Mondflora: streptokokken, mondanaeroben (Prevotella, Fusobacterium), soms Gram-negatieven','Abces: drainage + middel met abcespenetratie.'],
@@ -999,7 +1319,9 @@ const SITES = [
  ['Bacteriële meningitis (volwassene)','S. pneumoniae, N. meningitidis; Listeria vooral bij >50 jaar, zwangerschap, immuunsuppressie, alcoholmisbruik','Liquorpenetratie: ceftriaxon/cefotaxim (meningitisdosering). Cefalosporines dekken Listeria niet → amoxicilline erbij (ESCMID 2016: bij >50 jaar of risicofactoren; de Nederlandse richtlijn geeft de combinatie empirisch aan volwassenen).'],
  ['Osteomyelitis / septische artritis','S. aureus, streptokokken; Gram-negatieven bij specifieke risico\'s; Kingella bij jonge kinderen','Botpenetratie; vroege orale switch met hoog biologisch beschikbare middelen.'],
  ['Endocarditis','S. aureus, viridans-streptokokken, enterokokken, CoNS (prothese)','Bactericide middelen, lang en hoog gedoseerd. E. faecalis: amoxicilline + ceftriaxon (dubbele PBP-blokkade) of amoxicilline + gentamicine (ESC 2023). Streptokokken: penicilline of ceftriaxon; gentamicine alleen nog in het korte schema. Stafylokokken op een kunstklep: rifampicine erbij (biofilm).'],
- ['Lijnsepsis','CoNS, S. aureus, Enterobacterales, Candida','Lijn verwijderen; vancomycine bij MRSA/CoNS-risico.']
+ ['Lijnsepsis','CoNS, S. aureus, Enterobacterales, Candida','Lijn verwijderen; vancomycine bij MRSA/CoNS-risico.'],
+ ['Acute bacteriële diarree','Campylobacter, Salmonella, Shigella (vaak na reizen)','Meestal zelflimiterend: alleen behandelen bij ernstig beloop of risicogroep. Empirisch azitromycine; ciprofloxacine niet meer empirisch (Campylobacter ~70%, Salmonella ~32% resistent; NethMap 2026). Ernstig/systemisch: ceftriaxon (SWAB 2023).'],
+ ['Clostridioides difficile-infectie','C. difficile (na antibiotica, opname, hoge leeftijd)','Oraal middel dat in het lumen blijft: vancomycine oraal of fidaxomicine. Metronidazol alleen bij milde ambulante CDI zonder risicofactoren (SWAB 2023). Uitlokkend antibioticum zo mogelijk stoppen.']
 ];
 
 
@@ -1007,8 +1329,8 @@ const SITES = [
    Regels: wit (currentColor) = doelwit; effen groepskleur (A) = het middel; lichte tint = de subeenheid waar het middel bindt;
    rood (D) met halo = schade/blokkade. Labels alleen op groot formaat. */
 const ICONS = (() => {
-  const BG = 'var(--icon-bg,#4b4b4b)';
-  const D = '#ff4b3e';
+  const BG = 'var(--icon-bg,#f0f0ec)';
+  const D = '#d8392b';
   const AS = 'stroke="A" fill="A"';
   const TINT = 'fill="A" fill-opacity=".24"';
   const X = (cx, cy, r = 2.5) => { const d = `M${cx - r} ${cy - r}L${cx + r} ${cy + r}M${cx + r} ${cy - r}L${cx - r} ${cy + r}`;
@@ -1096,7 +1418,17 @@ const ICONS = (() => {
       `<path d="M31.5 43.5L30.5 39.5M28 45L25 42.5M35 44L38 41.5" stroke="${D}" stroke-width="2"/>`,
     poly: big => [8, 14, 20, 44, 50, 56].map(x => `<circle cx="${x}" cy="22" r="2.4"/><circle cx="${x}" cy="42" r="2.4"/><path d="M${x} 24.6V29.5M${x} 39.4V34.5" stroke-width="1.6" opacity=".6"/>`).join('') +
       `<circle cx="28.5" cy="11" r="3.3" ${AS}/><circle cx="35.5" cy="11" r="3.3" ${AS}/><path d="M28.5 14.5V31M35.5 14.5V31" stroke="A" stroke-width="2.2"/>` +
-      `<circle cx="32" cy="50" r="1.7" fill="currentColor"/><circle cx="27.5" cy="55.5" r="1.7" fill="currentColor"/><circle cx="36.5" cy="57" r="1.7" fill="currentColor"/>`
+      `<circle cx="32" cy="50" r="1.7" fill="currentColor"/><circle cx="27.5" cy="55.5" r="1.7" fill="currentColor"/><circle cx="36.5" cy="57" r="1.7" fill="currentColor"/>`,
+    // lipopeptide: daptomycine (ring met vetstaart, Ca²⁺) steekt in de cytoplasmamembraan; K⁺ lekt weg (depolarisatie)
+    lipo: big => [6, 12, 18, 24, 40, 46, 52, 58].map(x => `<circle cx="${x}" cy="24" r="2.4"/><circle cx="${x}" cy="44" r="2.4"/><path d="M${x} 26.6V31.5M${x} 41.4V36.5" stroke-width="1.6" opacity=".6"/>`).join('') +
+      `<path d="M32 4.5L38.5 8.2V15.6L32 19.3L25.5 15.6V8.2Z" ${AS} stroke-width="1.6"/><path d="M32 19.3V36" stroke="A" stroke-width="2.4"/>` +
+      `<circle cx="44" cy="9" r="3.4" stroke="A" stroke-width="1.6"/>` + (big ? LBL(44, 11.4, 'Ca', 'middle') : '') +
+      `<path d="M32 41V50" stroke="${D}" stroke-width="2.2"/><path d="M28.5 46.5L32 50.5L35.5 46.5" stroke="${D}" stroke-width="2"/>` +
+      `<circle cx="25" cy="55.5" r="1.7" fill="currentColor"/><circle cx="39" cy="56.5" r="1.7" fill="currentColor"/>` + (big ? LBL(44, 59, 'K⁺') : ''),
+    // rifamycine: bindt RNA-polymerase (getint) in het uitgangskanaal; het RNA (stippellijn) komt niet verder dan 2–3 nucleotiden
+    rif: big => HELIX(4, 60, 42, 6.5, 13) + `<rect x="17" y="24" width="30" height="31" rx="12" ${TINT}/>` +
+      `<path d="M30 36Q30 28 34 22" stroke-width="2" stroke-dasharray="2 2.6"/><circle cx="36" cy="17" r="4.6" ${AS}/>` + X(43, 8, 2.4) +
+      (big ? LBL(32, 61.5, 'RNA-pol', 'middle') : '')
   };
   return I;
 })();
@@ -1120,16 +1452,15 @@ const ICON_CAP = {
  fol:'Sulfamethoxazol (eerste blokkade) en trimethoprim (tweede blokkade) remmen twee opeenvolgende stappen van PABA naar tetrahydrofolaat (THF). Zonder folaat geen nieuw DNA (vervaagde helix).',
  uri:'Geen mechanisme maar een plaats: het middel (stippen) bereikt alleen in de urine in de blaas werkzame concentraties. Bacteriën daar worden gedood, in nierweefsel en bloed niet.',
  nitro:'Metronidazol wordt alleen zonder zuurstof geactiveerd (O₂ verboden). Het ontstane radicaal (bliksem) breekt de DNA-helix.',
- poly:'Colistine (kationisch, met vetstaart) dringt de buitenmembraan binnen. De membraan lekt en de celinhoud stroomt weg.'
+ poly:'Colistine (kationisch, met vetstaart) dringt de buitenmembraan binnen. De membraan lekt en de celinhoud stroomt weg.',
+ lipo:'Daptomycine (ring met vetstaart) steekt met behulp van calcium (Ca) in de cytoplasmamembraan van Gram-positieven. Kalium lekt weg (rode pijl), de membraan depolariseert en de cel stopt met DNA-, RNA- en eiwitsynthese.',
+ rif:'Rifampicine (gekleurd bolletje) bindt de β-subeenheid van het bacteriële RNA-polymerase (getint), dat over het DNA loopt. Het middel blokkeert het kanaal waar het nieuwe RNA uit moet: de transcriptie stopt na een paar nucleotiden (rood kruis).'
 };
 
 /* ======================= RENDER ======================= */
 const $ = s => document.querySelector(s);
-const BASE = 'mssa mrsa strep pneu efc efm list ecoli kleb prot ampc esbl pseu hinf gono meni anaO bfrag atyp legi'.split(' ');
-const EXTRA_ORDER = 'cons virid salm acin steno'.split(' ');
-const ABX = []; CLASSES.forEach(c => c.abx.forEach(a => { a.cls = c; const m = {};
-  a.v.split(' ').forEach((x,i) => m[BASE[i]] = x); (EXTRA[a.id] || '- - - - -').split(' ').forEach((x,i) => m[EXTRA_ORDER[i]] = x);
-  a.vals = ORGS.map(o => m[o.id] === '-' || !m[o.id] ? 'N' : m[o.id]); ABX.push(a); }));
+const ABX = []; CLASSES.forEach(c => c.abx.forEach(a => { a.cls = c;
+  a.vals = a.v.split(' ').map(x => x === '-' || !x ? 'N' : x); ABX.push(a); }));
 ABX.forEach(a => { if (a.vals.length !== ORGS.length) console.warn('lengte klopt niet', a.id, a.vals.length); });
 const orgIdx = {}; ORGS.forEach((o,i) => orgIdx[o.id] = i);
 /* Zoektermen per verwekker: Latijnse en Nederlandse namen, soorten die onder de kolom vallen en veelgebruikte afkortingen. */
@@ -1140,13 +1471,17 @@ const ORG_TERMS = {
   pneu:'streptococcus streptokok pneumokok pneumoniae', virid:'streptococcus streptokok viridans mitis oralis sanguinis salivarius anginosus milleri',
   efc:'enterococcus enterokok faecalis', efm:'enterococcus enterokok faecium vre', list:'listeria monocytogenes',
   ecoli:'escherichia coli enterobacterales', kleb:'klebsiella pneumoniae oxytoca enterobacterales',
-  prot:'proteus mirabilis vulgaris enterobacterales',
-  ampc:'enterobacter cloacae klebsiella aerogenes serratia marcescens citrobacter freundii morganella morganii hafnia providencia ampc escpm enterobacterales',
-  esbl:'esbl brmo escherichia coli klebsiella enterobacterales', salm:'salmonella typhi paratyphi tyfus shigella sonnei flexneri enterobacterales',
+  prot:'proteus mirabilis enterobacterales', pvul:'proteus vulgaris penneri enterobacterales',
+  entb:'enterobacter cloacae complex klebsiella aerogenes ampc escpm enterobacterales', cfreu:'citrobacter freundii ampc escpm enterobacterales',
+  serr:'serratia marcescens ampc escpm enterobacterales', morg:'morganella morganii providencia stuartii rettgeri ampc escpm enterobacterales',
+  esbl:'esbl brmo escherichia coli klebsiella enterobacterales', cpe:'cpe carbapenemase brmo kpc oxa-48 ndm vim imp enterobacterales cre',
+  salm:'salmonella typhi paratyphi tyfus enteritidis typhimurium enterobacterales', shig:'shigella sonnei flexneri dysenterie enterobacterales',
   pseu:'pseudomonas aeruginosa', acin:'acinetobacter baumannii', steno:'stenotrophomonas maltophilia',
-  hinf:'haemophilus influenzae moraxella catarrhalis', gono:'neisseria gonorrhoeae gonokok gonorroe', meni:'neisseria meningitidis meningokok',
+  hinf:'haemophilus influenzae', morax:'moraxella catarrhalis', gono:'neisseria gonorrhoeae gonokok gonorroe', meni:'neisseria meningitidis meningokok',
+  campy:'campylobacter jejuni coli diarree gastro-enteritis',
   anaO:'anaeroben anaeroob prevotella fusobacterium peptostreptococcus porphyromonas veillonella mond',
-  bfrag:'anaeroben anaeroob bacteroides fragilis', atyp:'atypisch mycoplasma chlamydia chlamydophila trachomatis pneumoniae', legi:'atypisch legionella pneumophila'
+  bfrag:'anaeroben anaeroob bacteroides fragilis', cdif:'clostridioides clostridium difficile cdi anaeroob diarree',
+  atyp:'atypisch mycoplasma chlamydia chlamydophila trachomatis pneumoniae', legi:'atypisch legionella pneumophila'
 };
 const norm = x => x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const ORG_TXT = ORGS.map(o => norm([o.label, o.full, ORG_TERMS[o.id] || ''].join(' ')));
