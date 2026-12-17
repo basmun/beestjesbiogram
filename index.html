@@ -220,14 +220,41 @@ details.about summary{cursor:pointer;color:var(--accent);font-weight:600}
 details.about p{color:var(--muted)}
 #cmpSumWrap summary{cursor:pointer;color:var(--accent);font-size:.85rem;font-weight:600;margin-top:8px}
 /* spectrum op mobiel */
-.mspec{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 6px 8px 0;-webkit-overflow-scrolling:touch}
-.mspec .spec{--lab:92px;--col:24px;min-width:calc(92px + 34 * 24px)}
-.mspec .sp-head{position:static}
-.mspec .sp-org div{height:92px;font-size:.72rem}
-.mspec .sp-lab{font-size:.66rem;padding-left:6px;hyphens:auto;overflow-wrap:anywhere}
-.mcmp-spec{margin:0 0 12px}
-.mspec .sp-lab .cmpname{display:none}
 .sp-name.cut{justify-content:flex-start}
+
+
+/* staande spectra op de telefoon */
+.mchips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;margin:0 -16px 0 0;scrollbar-width:none}
+.mchips button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.mchips button{flex:none;border-radius:999px;padding:6px 12px;font-size:.84rem;font-weight:600}
+.vspec{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 6px 8px 0;display:grid;grid-auto-rows:26px;font-size:.78rem}
+.vs-h{grid-row:1;height:auto;align-self:end;display:flex;justify-content:center;padding:0 0 6px;cursor:pointer}
+.vs-h div{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-weight:700;font-size:.74rem;max-height:150px;overflow:hidden;text-overflow:ellipsis}
+.vs-h i{display:block;width:4px;height:4px}
+.vcmp .vs-h div{writing-mode:horizontal-tb;transform:none;white-space:normal;text-align:center;line-height:1.15;max-height:none}
+.vcmp .vs-h{flex-direction:column;align-items:center;gap:3px;padding:0 4px 8px}
+.vs-l{grid-column:1;display:flex;align-items:center;padding:0 4px 0 7px;font-size:.74rem;border-left:4px solid var(--c);font-style:italic;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.vs-l.plain{font-style:normal}
+.vs-l.gtop,.vs-c.gtop{border-top:1px solid var(--line)}
+.vs-l.diff{background:var(--warn-bg)}
+.vs-c{cursor:pointer}
+.vs-c.z,.vs-l.z{background:color-mix(in srgb,var(--surface2) 55%,transparent)}
+.vs-b{display:flex;flex-direction:column;margin:1px 3px;border:1px solid color-mix(in srgb,var(--c) 70%,#000 15%);border-radius:5px;overflow:hidden;z-index:1;cursor:pointer}
+.vs-b span{flex:1}
+.vs-b span.S{background:color-mix(in srgb,var(--c) 40%,#fff)}
+.vs-b span.V{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 22%,#fff) 0 4px,#fff 4px 7px)}
+.vs-b span + span{box-shadow:inset 0 1px 0 color-mix(in srgb,var(--c) 30%,transparent)}
+.vs-hd{grid-row:1;grid-column:1;align-self:end;padding:0 0 8px 8px;color:var(--muted);font-size:.7rem}
+body.mob header.hero p,body.mob header.hero .badges{display:none}
+body.mob .disclaimer{font-size:.8rem;padding:8px 12px}
+body.mob #matrix .legend.tbl{display:none}
+body.mob #matrix .legend.lspec{display:flex}
+body.mob #matrix .vt-spec,body.mob #matrix .vt-table{display:none}
+body.mob section{padding-top:18px}
+.mob-only{display:none}
+body.mob .mob-only{display:inline}
+body.mob .mob-hide{display:none}
+body.mob .legend.lspec .sw{width:24px;height:18px}
 
 /* mobiele weergave */
 .mobview{display:none}
@@ -253,6 +280,7 @@ nav.top button.mobbtn:not(.on){background:var(--surface)}
 @media (min-width:761px){ nav.top a{padding:6px 10px} }
 @media (max-width:760px){ nav.top button.mobbtn{order:-1;margin-left:0;margin-right:4px} }
 .seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface);margin:4px 0 12px}
+body.mob .seg{position:sticky;top:52px;z-index:20;box-shadow:0 2px 6px rgba(0,0,0,.06)}
 .seg button{flex:1;border:0;border-radius:0;padding:9px 6px;font-weight:600;background:transparent}
 .seg button + button{border-left:1px solid var(--line)}
 .seg button.on{background:var(--accent);color:#fff}
@@ -271,13 +299,6 @@ nav.top button.mobbtn:not(.on){background:var(--surface)}
 .mrow .nm small{display:block;color:var(--muted);font-size:.75rem}
 .mrow .pill{margin:0;flex:none;min-width:44px;text-align:center}
 .mrow .pill.I{background:repeating-linear-gradient(135deg,var(--I-bg) 0 5px,var(--R-bg) 5px 10px)}
-.mcmp .mrow{cursor:default}
-.mcmp .mrow .pill{cursor:pointer;min-width:52px;padding:4px 8px}
-.mcmp .mrow.diff{background:var(--warn-bg)}
-.mcmp .mrow .win{font-size:.7rem;color:var(--muted);width:46px;text-align:center;flex:none}
-.mcmp .mhead{display:flex;gap:10px;align-items:center;padding:8px 12px;font-size:.78rem;font-weight:700;color:var(--muted);background:var(--surface)}
-.mcmp .mhead .nm{flex:1}
-.mcmp .mhead .cmpbadge{margin:0 16px}
 .mcmp-pick{display:grid;grid-template-columns:1fr auto;gap:6px 8px;align-items:end}
 .mcmp-pick .mfield{margin:0}
 .mcmp-pick button{height:42px}
@@ -325,7 +346,7 @@ nav.top button.mobbtn:not(.on){background:var(--surface)}
 <main class="wrap">
   <div class="disclaimer" role="note">
     <strong>Alleen voor educatief gebruik.</strong>
-    Dit overzicht geeft een vereenvoudigde, gegeneraliseerde verwachting van activiteit en vervangt geen kweek met gevoeligheidsbepaling, het lokale antibiogram van je ziekenhuis, de actuele SWAB-richtlijnen of overleg met de arts-microbioloog / ziekenhuisapotheker. Doseringen zijn bewust weggelaten. Resistentie verschilt per ziekenhuis, afdeling en patiënt (o.a. BRMO-dragerschap, recent antibioticagebruik, ziekenhuisopname in het buitenland).
+    <span class="mob-only">Vervangt geen kweek, lokaal antibiogram, SWAB-richtlijn of overleg met de arts-microbioloog. Geen doseringen.</span><span class="mob-hide">Dit overzicht geeft een vereenvoudigde, gegeneraliseerde verwachting van activiteit en vervangt geen kweek met gevoeligheidsbepaling, het lokale antibiogram van je ziekenhuis, de actuele SWAB-richtlijnen of overleg met de arts-microbioloog / ziekenhuisapotheker. Doseringen zijn bewust weggelaten. Resistentie verschilt per ziekenhuis, afdeling en patiënt (o.a. BRMO-dragerschap, recent antibioticagebruik, ziekenhuisopname in het buitenland).</span>
   </div>
 
   <!-- ================= MATRIX ================= -->
@@ -335,8 +356,8 @@ nav.top button.mobbtn:not(.on){background:var(--surface)}
     <p class="muted mx-intro vt-table">Klik op een <b>verwekker</b> (kolomkop) om te zien welke middelen werken, op een <b>cel</b> voor toelichting, of op een <b>middel</b> voor het waarom. Een stipje in een cel betekent dat er een toelichting is.</p>
     <div class="legend lspec">
       <span><span class="sw sp-s"></span>Doorgaans actief</span>
-      <span><span class="sw sp-v"></span>Wisselend: afhankelijk van de gevoeligheidsbepaling of situatie</span>
-      <span><span class="sw sp-0"></span>Leeg: niet betrouwbaar, intrinsiek resistent of klinisch ongeschikt</span>
+      <span><span class="sw sp-v"></span>Wisselend<span class="mob-hide">: afhankelijk van de gevoeligheidsbepaling of situatie</span></span>
+      <span><span class="sw sp-0"></span>Leeg: niet betrouwbaar<span class="mob-hide">, intrinsiek resistent of klinisch ongeschikt</span></span>
     </div>
     <div class="legend tbl">
       <span><span class="sw" style="background:var(--S-bg);color:var(--S)">+</span>Doorgaans actief (in NL meestal &lt;~10% resistent)</span>
@@ -373,24 +394,18 @@ nav.top button.mobbtn:not(.on){background:var(--surface)}
     <div class="mobview" id="mobView">
       <div class="seg" role="tablist" aria-label="Weergave">
         <button type="button" role="tab" data-mt="spec" class="on">Spectrum</button>
-        <button type="button" role="tab" data-mt="org">Verwekker</button>
-        <button type="button" role="tab" data-mt="abx">Middel</button>
+        <button type="button" role="tab" data-mt="org">Per verwekker</button>
         <button type="button" role="tab" data-mt="cmp">Vergelijk</button>
       </div>
       <div data-mp="spec">
-        <p class="mdesc">Schuif opzij voor alle verwekkers. Gekleurd = doorgaans actief, gestreept = wisselend, leeg = niet betrouwbaar.</p>
-        <div class="mspec"><div class="spec" id="mSpec"></div></div>
+        <div class="mchips" id="mSets" role="group" aria-label="Middelgroep"></div>
+        <div class="vspec" id="mSpec"></div>
       </div>
       <div data-mp="org" hidden>
         <label class="mfield"><span>Verwekker</span><select id="mOrg"></select></label>
-        <label class="mchk"><input type="checkbox" id="mOrgActive"> Alleen werkzame middelen (+ en ±)</label>
+        <label class="mchk"><input type="checkbox" id="mOrgActive" checked> Alleen werkzame middelen</label>
         <p class="mdesc" id="mOrgDesc"></p>
         <div class="mlist" id="mOrgList"></div>
-      </div>
-      <div data-mp="abx" hidden>
-        <label class="mfield"><span>Middel</span><select id="mAbx"></select></label>
-        <p class="mdesc" id="mAbxDesc"></p>
-        <div class="mlist" id="mAbxList"></div>
       </div>
       <div data-mp="cmp" hidden>
         <div class="mcmp-pick">
@@ -398,12 +413,10 @@ nav.top button.mobbtn:not(.on){background:var(--surface)}
           <label class="mfield"><span><span class="cmpbadge b">B</span> Middel B</span><select id="mCmpB"></select></label>
           <button type="button" id="mCmpSwap" title="Wissel A en B" aria-label="Wissel A en B">⇅</button>
         </div>
-        <label class="mchk"><input type="checkbox" id="mCmpDiff"> Alleen verwekkers waar ze verschillen</label>
-        <div class="mspec mcmp-spec"><div class="spec" id="mCmpSpec"></div></div>
         <p class="mdesc" id="mCmpDesc"></p>
-        <div class="mlist mcmp" id="mCmpList"></div>
+        <div class="vspec vcmp" id="mCmpSpec"></div>
       </div>
-      <p class="small muted" style="margin-top:10px">Tik op een middel, balk of uitslag voor de toelichting.</p>
+      <p class="small muted" style="margin-top:10px">Tik op een balk, middel of verwekker voor de toelichting.</p>
     </div>
     <details class="about">
       <summary>Over dit overzicht: bronnen, afkortingen en tekens</summary>
@@ -1924,29 +1937,55 @@ function renderMobOrg(){
     return rows.length ? `<h4>${c.name}</h4>` + rows.map(a => `<button type="button" class="mrow" data-abx="${a.id}" data-org="${id}"><span class="nm">${a.name}</span>${mPill(a.vals[i], a.id, id)}</button>`).join('') : ''; }).join('') ||
     '<p class="muted small" style="padding:10px 12px;margin:0">Geen werkzame middelen in deze lijst.</p>';
 }
-function renderMobAbx(){
-  const a = abxById($('#mAbx').value);
-  $('#mAbxDesc').innerHTML = `${a.cls.name}. ${ROWNOTES[a.id] || ''} <button type="button" data-cmpwith="${a.id}" style="margin-top:4px">Vergelijk met een ander middel</button>`;
-  $('#mAbxList').innerHTML = GROUPS.map(g => `<h4>${g.label}</h4>` + ORGS.filter(o => o.g === g.id).map(o => { const v = a.vals[orgIdx[o.id]];
-    return `<button type="button" class="mrow" data-abx="${a.id}" data-org="${o.id}"><span class="nm">${orgLabel(o)}<small>${o.full}</small></span>${mPill(v, a.id, o.id)}</button>`; }).join('')).join('');
+// Middelgroepen voor de staande spectra: telkens een handvol middelen naast elkaar
+const MSETS = [
+  {t:'Penicillines', c:['pen']}, {t:'Cefalosporines', c:['ceph']}, {t:'Carbapenems en aztreonam', c:['carb','mono']},
+  {t:'Aminoglycosiden en chinolonen', c:['ag','fq']}, {t:'Macroliden, clindamycine, tetracyclines', c:['mac','linc','tet']},
+  {t:'Vancomycine, daptomycine, linezolid', c:['gly','lipo','oxa']}, {t:'Overige', c:['fol','uri','nitro','poly','rif']}];
+let mSet = 0;
+const shortName = a => a.name.replace(/\s*\(.*?\)\s*/g, ' ').trim();
+/* Staand spectrum: verwekkers onder elkaar, per middel een kolom met een balk waar het werkt. */
+function vspec(el, cols, opts){
+  opts = opts || {};
+  const n = cols.length;
+  el.style.gridTemplateColumns = `${opts.lab || 116}px repeat(${n}, minmax(0, 1fr))`;
+  el.style.gridTemplateRows = `auto repeat(${ORGS.length}, 26px)`;
+  let h = `<div class="vs-hd">${opts.corner || ''}</div>`;
+  cols.forEach((c, j) => { h += `<div class="vs-h" style="grid-column:${j + 2}" data-abx="${c.a.id}" title="${c.a.name}">${c.badge || `<i style="background:${c.a.cls.color}"></i>`}<div>${opts.full ? c.a.name : shortName(c.a)}</div></div>`; });
+  ORGS.forEach((o, i) => { const r = i + 2, top = i > 0 && ORGS[i - 1].g !== o.g ? ' gtop' : '', z = i % 2 ? ' z' : '';
+    const diff = opts.diff && opts.diff(i) ? ' diff' : '';
+    h += `<div class="vs-l${o.plain ? ' plain' : ''}${top}${z}${diff}" style="grid-row:${r};--c:${groupColor(o.g)}" data-org="${o.id}" title="${o.full}">${o.label}</div>`;
+    cols.forEach((c, j) => { h += `<div class="vs-c${top}${z}" style="grid-row:${r};grid-column:${j + 2}" data-abx="${c.a.id}" data-org="${o.id}" title="${c.a.name} × ${o.full}: ${LABELS[c.a.vals[i]]}"></div>`; }); });
+  cols.forEach((c, j) => spRuns(c.a).forEach(run => {
+    h += `<div class="vs-b" style="grid-column:${j + 2};grid-row:${run.start + 2}/${run.end + 3};--c:${c.color || c.a.cls.color}">`;
+    for (let i = run.start; i <= run.end; i++){ const o = ORGS[i], v = c.a.vals[i];
+      h += `<span class="${v}" data-abx="${c.a.id}" data-org="${o.id}" title="${c.a.name} × ${o.full}: ${LABELS[v]}${isFirst(c.a.id, o.id) ? ' (gebruikelijke eerste keus)' : ''}"></span>`; }
+    h += '</div>'; }));
+  el.innerHTML = h;
+}
+function vspecClick(e){
+  const t = e.target.closest('[data-abx][data-org]'); if (t) return showCell(t.dataset.abx, t.dataset.org, null);
+  const hd = e.target.closest('.vs-h[data-abx]'); if (hd) return showAbx(hd.dataset.abx);
+  const l = e.target.closest('.vs-l[data-org]'); if (l) return showOrg(l.dataset.org);
+}
+function renderMobSpec(){
+  $('#mSets').innerHTML = MSETS.map((m, k) => `<button type="button" data-set="${k}" class="${k === mSet ? 'on' : ''}">${m.t}</button>`).join('');
+  const cols = CLASSES.filter(c => MSETS[mSet].c.includes(c.id)).flatMap(c => c.abx).map(a => ({a}));
+  vspec($('#mSpec'), cols);
 }
 function renderMobCmp(){
   if (!cmpA) cmpA = 'amox'; if (!cmpB) cmpB = 'amoxclav';
   $('#mCmpA').value = cmpA; $('#mCmpB').value = cmpB;
-  const d = cmpDiffs(), only = $('#mCmpDiff').checked;
-  $('#mCmpDesc').innerHTML = `<span class="cmpbadge a">A</span> werkt beter bij ${d.aBetter.length} en <span class="cmpbadge b">B</span> bij ${d.bBetter.length} van de ${ORGS.length} verwekkers; beide doorgaans actief bij ${d.both.length}.`;
-  const body = GROUPS.map(g => { const rows = ORGS.filter(o => o.g === g.id).map(o => { const i = orgIdx[o.id], va = d.a.vals[i], vb = d.b.vals[i], ra = RANK[va], rb = RANK[vb];
-      if (only && ra === rb) return '';
-      return `<div class="mrow${ra !== rb ? ' diff' : ''}"><span class="nm">${orgLabel(o)}<small>${o.full}</small></span>${mPill(va, d.a.id, o.id)}${mPill(vb, d.b.id, o.id)}<span class="win">${ra > rb ? '<span class="cmpbadge a">A</span>' : rb > ra ? '<span class="cmpbadge b">B</span>' : '='}</span></div>`; }).join('');
-    return rows ? `<h4>${g.label}</h4>` + rows : ''; }).join('');
-  $('#mCmpList').innerHTML = `<div class="mhead"><span class="nm">Verwekker</span><span class="cmpbadge a">A</span><span class="cmpbadge b">B</span><span class="win">beter</span></div>` +
-    (body || '<p class="muted small" style="padding:10px 12px;margin:0">Geen verschillen.</p>');
+  const d = cmpDiffs();
+  $('#mCmpDesc').innerHTML = `<span class="cmpbadge a">A</span> werkt beter bij ${d.aBetter.length} en <span class="cmpbadge b">B</span> bij ${d.bBetter.length} van de ${ORGS.length} verwekkers (geel gemarkeerd).`;
+  vspec($('#mCmpSpec'), [{a:d.a, badge:'<span class="cmpbadge a">A</span>', color:'#2f6f9f'}, {a:d.b, badge:'<span class="cmpbadge b">B</span>', color:'#8b5598'}],
+    {lab:150, full:true, diff: i => RANK[d.a.vals[i]] !== RANK[d.b.vals[i]]});
 }
 function mobTab(t){
   mTab = t;
   document.querySelectorAll('#mobView .seg button').forEach(b => { b.classList.toggle('on', b.dataset.mt === t); b.setAttribute('aria-selected', b.dataset.mt === t); });
   document.querySelectorAll('#mobView [data-mp]').forEach(p => p.hidden = p.dataset.mp !== t);
-  if (t === 'org') renderMobOrg(); else if (t === 'abx') renderMobAbx(); else renderMobCmp();
+  if (t === 'spec') renderMobSpec(); else if (t === 'org') renderMobOrg(); else renderMobCmp();
 }
 function setMobile(on){
   document.body.classList.toggle('mob', on);
@@ -1958,8 +1997,8 @@ function setMobile(on){
 }
 
 $('#cmpA').innerHTML = abxOptions('Kies middel A…'); $('#cmpB').innerHTML = abxOptions('Kies middel B…');
-$('#mCmpA').innerHTML = abxOptions(); $('#mCmpB').innerHTML = abxOptions(); $('#mAbx').innerHTML = abxOptions(); $('#mOrg').innerHTML = orgOptions();
-$('#mOrg').value = 'ecoli'; $('#mAbx').value = 'amox';
+$('#mCmpA').innerHTML = abxOptions(); $('#mCmpB').innerHTML = abxOptions(); $('#mOrg').innerHTML = orgOptions();
+$('#mOrg').value = 'ecoli';
 renderCmpSum();
 $('#cmpOpen').onclick = () => $('#cmp').classList.contains('open') ? closeCmp() : openCmp();
 $('#cmpClose').onclick = closeCmp;
@@ -1969,10 +2008,9 @@ $('#mCmpA').onchange = e => setCmp(e.target.value, cmpB);
 $('#mCmpB').onchange = e => setCmp(cmpA, e.target.value);
 $('#cmpSwap').onclick = $('#mCmpSwap').onclick = () => setCmp(cmpB, cmpA);
 $('#cmpOnly').onclick = () => { cmpOnly = !cmpOnly; $('#cmpOnly').classList.toggle('on', cmpOnly); renderCmpRows(); };
-$('#mCmpDiff').onchange = () => renderMobCmp();
-$('#mOrg').onchange = renderMobOrg; $('#mOrgActive').onchange = renderMobOrg; $('#mAbx').onchange = renderMobAbx;
+$('#mOrg').onchange = renderMobOrg; $('#mOrgActive').onchange = renderMobOrg;
 $('#mobView .seg').addEventListener('click', e => { const b = e.target.closest('button[data-mt]'); if (b) mobTab(b.dataset.mt); });
-$('#mobView').addEventListener('click', e => { const t = e.target.closest('[data-abx][data-org]'); if (t && !t.closest('select')) showCell(t.dataset.abx, t.dataset.org, null); });
+$('#mOrgList').addEventListener('click', e => { const t = e.target.closest('[data-abx][data-org]'); if (t) showCell(t.dataset.abx, t.dataset.org, null); });
 $('#mobToggle').onclick = () => setMobile(!document.body.classList.contains('mob'));
 document.addEventListener('click', e => {
   const m = e.target.closest('[data-mob]'); if (m){ setMobile(true); $('#matrix').scrollIntoView(); return; }
@@ -2035,7 +2073,6 @@ function renderSpectrum(){
   const q = norm($('#q').value.trim()), orgHit = q ? matchOrgs(q) : [];
   el.querySelectorAll('.sp-org').forEach(d => d.classList.toggle('qhl', orgHit.includes(d.dataset.org)));
 }
-function renderMobSpec(){ $('#mSpec').innerHTML = spHead() + CLASSES.map(c => '<div class="sp-cls">' + c.abx.map((a, j) => spRow(a, j === 0 ? c.name : '', 24)).join('') + '</div>').join(''); }
 function setView(v){
   view = v; $('#matrix').classList.toggle('view-spec', v === 'spec'); $('#matrix').classList.toggle('view-table', v === 'table');
   document.querySelectorAll('.viewsw button').forEach(b => b.classList.toggle('on', b.dataset.view === v));
@@ -2048,19 +2085,14 @@ function specClick(e){
   const t = e.target.closest('[data-abx][data-org]'); if (t) return showCell(t.dataset.abx, t.dataset.org, null);
 }
 $('#spec').addEventListener('click', specClick);
-$('#mSpec').addEventListener('click', e => { const t = e.target.closest('[data-abx][data-org]'); if (t) showCell(t.dataset.abx, t.dataset.org, null); });
-$('#mCmpSpec').addEventListener('click', e => { const t = e.target.closest('[data-abx][data-org]'); if (t) showCell(t.dataset.abx, t.dataset.org, null); });
+$('#mSpec').addEventListener('click', vspecClick); $('#mCmpSpec').addEventListener('click', vspecClick);
+$('#mSets').addEventListener('click', e => { const b = e.target.closest('button[data-set]'); if (b){ mSet = +b.dataset.set; renderMobSpec(); b.scrollIntoView({inline:'nearest', block:'nearest'}); } });
 // spectrum bijwerken na elke filter- of vergelijkingswijziging
 const _applyFilters = applyFilters; applyFilters = function(){ _applyFilters(); renderSpectrum(); };
 const _renderCmpRows = renderCmpRows; renderCmpRows = function(){ _renderCmpRows(); renderSpectrum(); };
-const _renderMobCmp = renderMobCmp; renderMobCmp = function(){ _renderMobCmp(); $('#mCmpSpec').innerHTML = spHead() + spCmpBlock(24); };
-const _mobTab = mobTab; mobTab = function(t){ if (t === 'spec'){ mTab = t;
-    document.querySelectorAll('#mobView .seg button').forEach(b => { b.classList.toggle('on', b.dataset.mt === t); b.setAttribute('aria-selected', b.dataset.mt === t); });
-    document.querySelectorAll('#mobView [data-mp]').forEach(p => p.hidden = p.dataset.mp !== t); renderMobSpec(); return; }
-  _mobTab(t); };
 let _v = 'spec'; try { _v = localStorage.getItem('abx-view') || 'spec'; } catch (e) {}
 setView(_v === 'table' ? 'table' : 'spec');
-try { if (localStorage.getItem('abx-mobiel') === '1') setMobile(true); } catch (e) {}
+try { const pref = localStorage.getItem('abx-mobiel'); if (pref === '1' || (pref === null && matchMedia('(max-width: 640px)').matches)) setMobile(true); } catch (e) {}
 </script>
 </body>
 </html>
