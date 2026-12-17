@@ -51,43 +51,9 @@ input[type=search]{font:inherit;padding:7px 12px;border-radius:8px;border:1px so
 .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
 
 /* matrix */
-.mx-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface);-webkit-overflow-scrolling:touch}
-table.mx{border-collapse:separate;border-spacing:0;font-size:.82rem;min-width:100%}
-table.mx th,table.mx td{border-bottom:1px solid var(--line)}
-table.mx thead th{position:sticky;top:0;background:var(--surface);z-index:2}
-table.mx .grp th{background:var(--surface);font-weight:600;font-size:.72rem;text-align:center;padding:5px 2px;border-right:2px solid var(--surface);letter-spacing:.02em}
-table.mx .org th.o{vertical-align:bottom;padding:6px 0 8px;cursor:pointer;width:36px;min-width:36px;max-width:36px;border-right:1px solid var(--line)}
-table.mx .org th.o div{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;margin:0 auto;font-weight:600;font-style:italic;height:132px;text-align:left;font-size:.8rem}
-table.mx .org th.o.plain div{font-style:normal}
-table.mx.qsel td.c:not(.qhl) span{opacity:.28}
-table.mx.qsel.colsel td.c.hl span{opacity:1}
-table.mx .org th.o.qhl{background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 3px 0 var(--accent)!important}
 .qorgs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:-2px 0 10px}
 .qorgs button{font:inherit;font-size:.8rem;padding:3px 10px;border-radius:999px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);cursor:pointer}
 .qorgs button i{font-style:italic}
-table.mx .org th.o:hover,table.mx .org th.o.sel{background:var(--accent-soft);color:var(--accent)}
-table.mx th.rowh{position:sticky;left:0;z-index:1;background:var(--surface);text-align:left;font-weight:500;padding:5px 10px 5px 0;white-space:normal;line-height:1.25;cursor:pointer;border-right:1px solid var(--line);min-width:200px;max-width:220px}
-table.mx thead th.rowh{z-index:3}
-table.mx th.rowh .cls{display:inline-block;width:6px;height:18px;border-radius:3px;margin:0 8px 0 6px;vertical-align:middle}
-table.mx th.rowh:hover{color:var(--accent)}
-table.mx tr.clsrow th{background:var(--surface2);text-align:left;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:6px 10px;position:sticky;left:0}
-table.mx tr.clsrow td{background:var(--surface2)}
-table.mx td.c{text-align:center;padding:0;border-right:1px solid var(--line);cursor:pointer;height:30px}
-table.mx td.c span{display:flex;align-items:center;justify-content:center;height:30px;font-weight:700;font-size:.78rem}
-td.c.S span{background:var(--S-bg);color:var(--S)}
-td.c.V span{background:var(--V-bg);color:var(--V)}
-td.c.R span{background:var(--R-bg);color:var(--R)}
-td.c.I span{background:repeating-linear-gradient(135deg,var(--I-bg) 0 5px,var(--R-bg) 5px 10px);color:var(--I)}
-td.c.K span{background:var(--K-bg);color:var(--R);box-shadow:inset 0 0 0 1px rgba(168,50,31,.35)}
-td.c.N span{background:var(--N-bg);color:var(--N);font-weight:400}
-td.c.first span::before{content:"★";font-size:.55rem;margin-right:1px;position:relative;top:-5px;opacity:.9}
-td.c.note span::after{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.55;position:relative;top:-7px;left:1px}
-td.c:hover span{outline:2px solid var(--accent);outline-offset:-2px}
-td.c.cur span{outline:2px solid var(--text);outline-offset:-2px}
-table.mx.colsel td.c:not(.hl) span{opacity:.28}
-table.mx.colsel td.c.hl span{opacity:1}
-tr.hidden{display:none}
-tr.dim td.c span{opacity:.18}
 
 /* detail drawer */
 .drawer{position:fixed;left:0;right:0;bottom:0;z-index:50;transform:translateY(110%);transition:transform .22s ease}
@@ -161,22 +127,9 @@ select{font:inherit;font-size:.88rem;padding:6px 10px;border-radius:8px;border:1
 .cmp-sum .row > b{flex:none;min-width:150px}
 .cmp-sum .chips{margin:0}
 .cmp-sum .chips span{background:var(--surface2);border:1px solid var(--line)}
-table.mx tr.cmprow.clsrow th{color:var(--accent)}
-table.mx tr.cmprow th.rowh{font-weight:700}
-table.mx tr.cmprow th.rowh .cmpbadge{margin:0 8px 0 4px}
-table.mx tr.cmpdiff th{font-size:.72rem;color:var(--muted);font-weight:500;padding:3px 10px}
-table.mx tr.cmpdiff td{text-align:center;height:22px;font-size:.7rem;border-right:1px solid var(--line);padding:0}
-table.mx tr.cmpdiff td .cmpbadge{width:16px;height:16px;font-size:.62rem}
-table.mx tr.cmpdiff{border-bottom:2px solid var(--text)}
-table.mx tr.cmpdiff th,table.mx tr.cmpdiff td{border-bottom:2px solid var(--muted)}
-table.mx.cmponly tbody tr:not(.cmprow){display:none}
 
 
 /* spectrumweergave */
-.viewsw{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.viewsw button{border:0;border-radius:0;font-weight:600}
-.viewsw button + button{border-left:1px solid var(--line)}
-#matrix.view-spec .mx-scroll,#matrix.view-spec .legend.tbl,#matrix.view-spec .vt-table,#matrix.view-table .spec-wrap,#matrix.view-table .legend.lspec,#matrix.view-table .vt-spec{display:none}
 body.mob .spec-wrap{display:none!important}
 .legend.lspec .sw{width:36px}
 .sw.sp-s{background:color-mix(in srgb,#5b8fc2 38%,#fff);border:1px solid color-mix(in srgb,#5b8fc2 75%,#000 10%)}
@@ -247,9 +200,6 @@ details.about p{color:var(--muted)}
 .vs-hd{grid-row:1;grid-column:1;align-self:end;padding:0 0 8px 8px;color:var(--muted);font-size:.7rem}
 body.mob header.hero p,body.mob header.hero .badges{display:none}
 body.mob .disclaimer{font-size:.8rem;padding:8px 12px}
-body.mob #matrix .legend.tbl{display:none}
-body.mob #matrix .legend.lspec{display:flex}
-body.mob #matrix .vt-spec,body.mob #matrix .vt-table{display:none}
 body.mob section{padding-top:18px}
 .mob-only{display:none}
 body.mob .mob-only{display:inline}
@@ -261,7 +211,7 @@ body.mob .legend.lspec .sw{width:24px;height:18px}
 .mobhint{display:none}
 @media (max-width:760px){ body:not(.mob) .mobhint{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 10px;padding:10px 12px;border:1px solid var(--accent);background:var(--accent-soft);border-radius:10px;font-size:.88rem} }
 body.mob .mobview{display:block}
-body.mob .toolbar,body.mob #qOrgs,body.mob .mx-scroll,body.mob .cmp,body.mob .mx-intro,body.mob .mx-check{display:none!important}
+body.mob .toolbar,body.mob #qOrgs,body.mob .cmp,body.mob .mx-intro{display:none!important}
 body.mob .wrap{max-width:680px}
 body.mob{font-size:15px}
 body.mob header.hero{padding:16px 0 12px}
@@ -308,7 +258,6 @@ body.mob .seg{position:sticky;top:52px;z-index:20;box-shadow:0 2px 6px rgba(0,0,
   header.hero h1{font-size:1.45rem}
   .grid,.mech-grid{grid-template-columns:1fr}
   details.cls .body{padding-left:16px}
-  table.mx th.rowh{min-width:150px;max-width:150px;white-space:normal;line-height:1.2}
   input[type=search]{width:100%}
 }
 @media print{
@@ -317,7 +266,6 @@ body.mob .seg{position:sticky;top:52px;z-index:20;box-shadow:0 2px 6px rgba(0,0,
   details.cls{break-inside:avoid}
   details.cls .body{display:block}
   body{background:#fff}
-  .mx-scroll{overflow:visible}
 }
 </style>
 </head>
@@ -350,26 +298,15 @@ body.mob .seg{position:sticky;top:52px;z-index:20;box-shadow:0 2px 6px rgba(0,0,
   </div>
 
   <!-- ================= MATRIX ================= -->
-  <section id="matrix" class="view-spec">
+  <section id="matrix">
     <h2>Antibiogram</h2>
-    <p class="muted vt-spec" style="margin-bottom:6px">Per middel een balk over de verwekkers waartegen het doorgaans werkt. Leeg betekent: niet betrouwbaar. Klik op een balk of verwekker voor de uitleg.</p>
-    <p class="muted mx-intro vt-table">Klik op een <b>verwekker</b> (kolomkop) om te zien welke middelen werken, op een <b>cel</b> voor toelichting, of op een <b>middel</b> voor het waarom. Een stipje in een cel betekent dat er een toelichting is.</p>
+    <p class="muted mx-intro" style="margin-bottom:6px">Per middel een balk over de verwekkers waartegen het doorgaans werkt. Leeg betekent: niet betrouwbaar. Klik op een balk of verwekker voor de uitleg.</p>
     <div class="legend lspec">
       <span><span class="sw sp-s"></span>Doorgaans actief</span>
       <span><span class="sw sp-v"></span>Wisselend<span class="mob-hide">: afhankelijk van de gevoeligheidsbepaling of situatie</span></span>
       <span><span class="sw sp-0"></span>Leeg: niet betrouwbaar<span class="mob-hide">, intrinsiek resistent of klinisch ongeschikt</span></span>
     </div>
-    <div class="legend tbl">
-      <span><span class="sw" style="background:var(--S-bg);color:var(--S)">+</span>Doorgaans actief (in NL meestal &lt;~10% resistent)</span>
-      <span><span class="sw" style="background:var(--V-bg);color:var(--V)">±</span>Wisselend: verworven resistentie relevant, of alleen in specifieke situatie (bv. reservemiddel, alleen in combinatie)</span>
-      <span><span class="sw" style="background:var(--R-bg);color:var(--R)">−</span>Niet betrouwbaar / niet gebruiken (o.a. EUCAST '–': testen niet aanbevolen)</span>
-      <span><span class="sw" style="background:repeating-linear-gradient(135deg,var(--I-bg) 0 5px,var(--R-bg) 5px 10px);color:var(--I)">IR</span>Verwacht resistent fenotype volgens EUCAST (intrinsiek)</span>
-      <span><span class="sw" style="background:var(--K-bg);color:var(--R)">⊘</span>In vitro actief, maar klinisch ongeschikt (bereikt de infectie niet of wordt omzeild)</span>
-      <span><span class="sw" style="background:var(--N-bg);color:var(--N)">·</span>Niet van toepassing / geen rol</span>
-      <span><span class="sw" style="background:var(--S-bg);color:var(--S)">★</span>Gebruikelijke eerste keus bij gerichte therapie in NL (verwekker bekend en gevoelig)</span>
-    </div>
     <div class="toolbar">
-      <span class="viewsw" role="group" aria-label="Weergave"><button type="button" data-view="spec">Spectrum</button><button type="button" data-view="table">Tabel</button></span>
       <input type="search" id="q" placeholder="Zoek middel, groep of verwekker… (bv. gent, epidermidis)" aria-label="Zoek middel, middelgroep of verwekker">
       <button type="button" id="onlyActive" title="Verberg middelen zonder activiteit tegen de geselecteerde verwekker" disabled>Alleen werkzame middelen</button>
       <button type="button" id="cmpOpen" title="Zet twee middelen boven elkaar om hun spectrum te vergelijken">Vergelijk twee middelen</button>
@@ -383,14 +320,13 @@ body.mob .seg{position:sticky;top:52px;z-index:20;box-shadow:0 2px 6px rgba(0,0,
         <span class="cmpbadge a">A</span><select id="cmpA" aria-label="Middel A"></select>
         <button type="button" id="cmpSwap" title="Wissel A en B" aria-label="Wissel A en B">⇅</button>
         <span class="cmpbadge b">B</span><select id="cmpB" aria-label="Middel B"></select>
-        <button type="button" id="cmpOnly" title="Verberg de overige middelen in de tabel">Alleen deze twee tonen</button>
+        <button type="button" id="cmpOnly" title="Verberg de overige middelen">Alleen deze twee tonen</button>
         <button type="button" id="cmpClose">Sluiten</button>
       </div>
       <details id="cmpSumWrap"><summary>Verschillen als lijst</summary><div class="cmp-sum" id="cmpSum"></div></details>
     </div>
     <div class="qorgs small" id="qOrgs" hidden></div>
     <div class="spec-wrap"><div class="spec" id="spec"></div></div>
-    <div class="mx-scroll"><table class="mx" id="mx"></table></div>
     <div class="mobview" id="mobView">
       <div class="seg" role="tablist" aria-label="Weergave">
         <button type="button" role="tab" data-mt="spec" class="on">Spectrum</button>
@@ -1708,31 +1644,9 @@ function matchOrgs(q){
 }
 const groupColor = id => GROUPS.find(g => g.id === id).color;
 
-function renderMatrix(){
-  let h = '<thead><tr class="grp"><th class="rowh" style="background:var(--surface)"></th>';
-  GROUPS.forEach(g => { const n = ORGS.filter(o => o.g === g.id).length; h += `<th colspan="${n}" style="color:${g.color};box-shadow:inset 0 -3px 0 ${g.color}" title="${g.label}">${n > 2 ? g.label : g.label.split(' ')[0]}</th>`; });
-  h += '</tr><tr class="org"><th class="rowh" style="vertical-align:bottom;padding-bottom:8px;color:var(--muted);font-weight:500">Middel ↓ &nbsp;/&nbsp; verwekker →</th>';
-  ORGS.forEach(o => { h += `<th class="o${o.plain ? ' plain' : ''}" data-org="${o.id}" title="${o.full}" style="box-shadow:inset 0 3px 0 ${groupColor(o.g)}"><div>${o.label}</div></th>`; });
-  h += '</tr></thead><tbody>';
-  CLASSES.forEach(c => {
-    h += `<tr class="clsrow" data-cls="${c.id}"><th colspan="1">${c.name}</th><td colspan="${ORGS.length}"></td></tr>`;
-    c.abx.forEach(a => {
-      h += `<tr data-abx="${a.id}" data-cls="${c.id}"><th class="rowh" data-abx="${a.id}" title="Uitleg: ${c.name}"><span class="cls" style="background:${c.color}"></span>${a.name}</th>`;
-      a.vals.forEach((v,i) => { const key = a.id + '.' + ORGS[i].id; const note = (NOTES[key] ? ' note' : '') + (isFirst(a.id, ORGS[i].id) ? ' first' : '');
-        h += `<td class="c ${v}${note}" data-abx="${a.id}" data-org="${ORGS[i].id}" title="${a.name} × ${ORGS[i].full}: ${LABELS[v]}${isFirst(a.id, ORGS[i].id) ? ' (gebruikelijke eerste keus)' : ''}"><span>${SYM[v]}</span></td>`; });
-      h += '</tr>';
-    });
-  });
-  $('#mx').innerHTML = h + '</tbody>';
-}
-
-let selOrg = null, onlyActive = false;
+let selOrg = null, onlyActive = false, hiddenAbx = new Set();
 function selectOrg(id){
   selOrg = (selOrg === id) ? null : id;
-  const mx = $('#mx');
-  mx.querySelectorAll('th.o').forEach(th => th.classList.toggle('sel', th.dataset.org === selOrg));
-  mx.querySelectorAll('td.c').forEach(td => td.classList.toggle('hl', td.dataset.org === selOrg));
-  mx.classList.toggle('colsel', !!selOrg);
   $('#onlyActive').disabled = !selOrg;
   if (!selOrg){ onlyActive = false; $('#onlyActive').classList.remove('on'); }
   applyFilters();
@@ -1742,32 +1656,21 @@ function applyFilters(){
   const q = norm($('#q').value.trim());
   const abxHit = q ? ABX.filter(a => norm(a.name + ' ' + a.cls.name).includes(q)).map(a => a.id) : [];
   const orgHit = q ? matchOrgs(q) : [];
-  const mx = $('#mx');
-  mx.querySelectorAll('th.o').forEach(th => th.classList.toggle('qhl', orgHit.includes(th.dataset.org)));
-  mx.querySelectorAll('td.c').forEach(td => td.classList.toggle('qhl', orgHit.includes(td.dataset.org)));
-  mx.classList.toggle('qsel', orgHit.length > 0 && !selOrg);
   const box = $('#qOrgs');
   if (orgHit.length){
     box.innerHTML = '<span class="muted">Verwekker gevonden, klik voor details:</span>' + orgHit.map(id => { const o = ORGS[orgIdx[id]];
       return `<button type="button" data-org="${id}" title="${o.full}">${o.plain ? o.label : '<i>' + o.label + '</i>'} <span class="muted">· ${o.full}</span></button>`; }).join('');
     box.hidden = false;
-    const th = mx.querySelector(`th.o[data-org="${orgHit[0]}"]`), sc = mx.parentElement;
-    if (th && sc.scrollWidth > sc.clientWidth) sc.scrollTo({ left: Math.max(0, th.offsetLeft - sc.clientWidth / 2), behavior: 'smooth' });
   } else if (q && !abxHit.length){ box.innerHTML = '<span class="muted">Geen middel, middelgroep of verwekker gevonden.</span>'; box.hidden = false; }
   else box.hidden = true;
-  document.querySelectorAll('#mx tbody tr[data-abx]:not(.cmprow)').forEach(tr => {
-    const a = ABX.find(x => x.id === tr.dataset.abx);
+  hiddenAbx = new Set(ABX.filter(a => {
     let show = !q || orgHit.length > 0 || abxHit.includes(a.id);
     if (show && onlyActive && selOrg){ const v = a.vals[orgIdx[selOrg]]; show = v === 'S' || v === 'V'; }
-    tr.classList.toggle('hidden', !show);
-  });
-  document.querySelectorAll('#mx tbody tr.clsrow:not(.cmprow)').forEach(tr => {
-    const any = document.querySelectorAll(`#mx tbody tr[data-abx][data-cls="${tr.dataset.cls}"]:not(.hidden):not(.cmprow)`).length;
-    tr.classList.toggle('hidden', !any);
-  });
+    return !show; }).map(a => a.id));
   const parts = [];
   if (selOrg) parts.push('Geselecteerd: ' + ORGS[orgIdx[selOrg]].full);
   $('#selInfo').textContent = parts.join(' · ');
+  renderSpectrum();
 }
 
 const drawer = $('#drawer');
@@ -1844,12 +1747,7 @@ function renderTables(){
 }
 
 /* ======================= EVENTS ======================= */
-renderMatrix(); renderClasses(); renderMechs(); renderTables();
-$('#mx').addEventListener('click', e => {
-  const th = e.target.closest('th.o'); if (th) return selectOrg(th.dataset.org);
-  const td = e.target.closest('td.c'); if (td) return showCell(td.dataset.abx, td.dataset.org, td);
-  const rh = e.target.closest('th.rowh[data-abx]'); if (rh) return showAbx(rh.dataset.abx);
-});
+renderClasses(); renderMechs(); renderTables();
 document.addEventListener('click', e => {
   const a = e.target.closest('a[data-open]'); if (!a) return;
   const el = document.getElementById('cls-' + a.dataset.open); if (el){ el.open = true; el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
@@ -1886,27 +1784,7 @@ function cmpDiffs(){
 function setCmp(a, b){
   cmpA = a || ''; cmpB = b || '';
   ['#cmpA','#mCmpA'].forEach(s => $(s).value = cmpA); ['#cmpB','#mCmpB'].forEach(s => $(s).value = cmpB);
-  renderCmpRows(); renderCmpSum(); if (document.body.classList.contains('mob')) renderMobCmp();
-}
-function renderCmpRows(){
-  const mx = $('#mx'), tb = mx.tBodies[0];
-  tb.querySelectorAll('tr.cmprow').forEach(tr => tr.remove());
-  const rows = [['a', abxById(cmpA)], ['b', abxById(cmpB)]].filter(r => r[1]);
-  mx.classList.toggle('cmponly', cmpOnly && rows.length > 0);
-  if (!rows.length) return;
-  let h = `<tr class="clsrow cmprow" data-cls="cmp"><th colspan="1">Vergelijking</th><td colspan="${ORGS.length}"></td></tr>`;
-  rows.forEach(([k, a]) => {
-    h += `<tr class="cmprow" data-abx="${a.id}"><th class="rowh" data-abx="${a.id}" title="${a.cls.name}"><span class="cmpbadge ${k}">${k.toUpperCase()}</span>${a.name}</th>`;
-    a.vals.forEach((v,i) => { const o = ORGS[i], f = isFirst(a.id, o.id);
-      h += `<td class="c ${v}${NOTES[a.id + '.' + o.id] ? ' note' : ''}${f ? ' first' : ''}${selOrg === o.id ? ' hl' : ''}" data-abx="${a.id}" data-org="${o.id}" title="${a.name} × ${o.full}: ${LABELS[v]}${f ? ' (gebruikelijke eerste keus)' : ''}"><span>${SYM[v]}</span></td>`; });
-    h += '</tr>';
-  });
-  const d = cmpDiffs();
-  if (d){
-    h += '<tr class="cmprow cmpdiff"><th class="rowh">Werkt beter</th>' + ORGS.map((o,i) => { const ra = RANK[d.a.vals[i]], rb = RANK[d.b.vals[i]];
-      return `<td title="${o.full}: ${ra > rb ? d.a.name + ' werkt beter' : rb > ra ? d.b.name + ' werkt beter' : 'geen verschil in bruikbaarheid'}">${ra > rb ? '<span class="cmpbadge a">A</span>' : rb > ra ? '<span class="cmpbadge b">B</span>' : ''}</td>`; }).join('') + '</tr>';
-  }
-  tb.insertAdjacentHTML('afterbegin', h);
+  renderSpectrum(); renderCmpSum(); if (document.body.classList.contains('mob')) renderMobCmp();
 }
 function cmpChips(arr){ return '<div class="chips">' + arr.map(([o, va, vb]) => `<span title="${o.full}">${orgLabel(o)} <b>${SYM[va]}</b> / <b>${SYM[vb]}</b></span>`).join('') + '</div>'; }
 function renderCmpSum(){
@@ -2007,7 +1885,7 @@ $('#cmpB').onchange = e => setCmp(cmpA, e.target.value);
 $('#mCmpA').onchange = e => setCmp(e.target.value, cmpB);
 $('#mCmpB').onchange = e => setCmp(cmpA, e.target.value);
 $('#cmpSwap').onclick = $('#mCmpSwap').onclick = () => setCmp(cmpB, cmpA);
-$('#cmpOnly').onclick = () => { cmpOnly = !cmpOnly; $('#cmpOnly').classList.toggle('on', cmpOnly); renderCmpRows(); };
+$('#cmpOnly').onclick = () => { cmpOnly = !cmpOnly; $('#cmpOnly').classList.toggle('on', cmpOnly); renderSpectrum(); };
 $('#mOrg').onchange = renderMobOrg; $('#mOrgActive').onchange = renderMobOrg;
 $('#mobView .seg').addEventListener('click', e => { const b = e.target.closest('button[data-mt]'); if (b) mobTab(b.dataset.mt); });
 $('#mOrgList').addEventListener('click', e => { const t = e.target.closest('[data-abx][data-org]'); if (t) showCell(t.dataset.abx, t.dataset.org, null); });
@@ -2018,7 +1896,6 @@ document.addEventListener('click', e => {
 });
 
 /* ======================= SPECTRUMWEERGAVE ======================= */
-let view = 'spec';
 function spRuns(a){ const runs = []; let cur = null;
   a.vals.forEach((v,i) => { if (v === 'S' || v === 'V'){ if (cur && cur.end === i - 1) cur.end = i; else runs.push(cur = {start:i, end:i}); } });
   return runs; }
@@ -2063,7 +1940,7 @@ function spCmpBlock(colPx){
 }
 function renderSpectrum(){
   const el = $('#spec'); if (!el) return;
-  const hidden = new Set([...document.querySelectorAll('#mx tbody tr[data-abx].hidden:not(.cmprow)')].map(tr => tr.dataset.abx));
+  const hidden = hiddenAbx;
   const only = cmpOnly && (cmpA || cmpB);
   let h = spHead() + spCmpBlock();
   if (!only) CLASSES.forEach(c => { const abx = c.abx.filter(a => !hidden.has(a.id)); if (!abx.length) return;
@@ -2073,13 +1950,6 @@ function renderSpectrum(){
   const q = norm($('#q').value.trim()), orgHit = q ? matchOrgs(q) : [];
   el.querySelectorAll('.sp-org').forEach(d => d.classList.toggle('qhl', orgHit.includes(d.dataset.org)));
 }
-function setView(v){
-  view = v; $('#matrix').classList.toggle('view-spec', v === 'spec'); $('#matrix').classList.toggle('view-table', v === 'table');
-  document.querySelectorAll('.viewsw button').forEach(b => b.classList.toggle('on', b.dataset.view === v));
-  try { localStorage.setItem('abx-view', v); } catch (e) {}
-  renderSpectrum();
-}
-document.querySelector('.viewsw').addEventListener('click', e => { const b = e.target.closest('button[data-view]'); if (b) setView(b.dataset.view); });
 function specClick(e){
   const o = e.target.closest('.sp-org'); if (o) return selectOrg(o.dataset.org);
   const t = e.target.closest('[data-abx][data-org]'); if (t) return showCell(t.dataset.abx, t.dataset.org, null);
@@ -2087,11 +1957,7 @@ function specClick(e){
 $('#spec').addEventListener('click', specClick);
 $('#mSpec').addEventListener('click', vspecClick); $('#mCmpSpec').addEventListener('click', vspecClick);
 $('#mSets').addEventListener('click', e => { const b = e.target.closest('button[data-set]'); if (b){ mSet = +b.dataset.set; renderMobSpec(); b.scrollIntoView({inline:'nearest', block:'nearest'}); } });
-// spectrum bijwerken na elke filter- of vergelijkingswijziging
-const _applyFilters = applyFilters; applyFilters = function(){ _applyFilters(); renderSpectrum(); };
-const _renderCmpRows = renderCmpRows; renderCmpRows = function(){ _renderCmpRows(); renderSpectrum(); };
-let _v = 'spec'; try { _v = localStorage.getItem('abx-view') || 'spec'; } catch (e) {}
-setView(_v === 'table' ? 'table' : 'spec');
+renderSpectrum();
 try { const pref = localStorage.getItem('abx-mobiel'); if (pref === '1' || (pref === null && matchMedia('(max-width: 640px)').matches)) setMobile(true); } catch (e) {}
 </script>
 </body>
